@@ -1,6 +1,6 @@
 # Character state
 
-Read the latest local **Melvor Idle 2 Steam/Windows** autosave without opening windows or controlling the UI. The reader was tested with save v32 and Steam build 26886380. It also accepts v31; other save versions are rejected.
+Read the latest local **Melvor Idle 2 Steam/Windows** autosave without opening windows or controlling the UI. The reader accepts save versions v31, v32, and v33 (tested with save v32 on Steam build 26886380 and verified against a live v33 save); other save versions are rejected.
 
 Set up the environment once from the project root:
 
@@ -61,7 +61,7 @@ Limitations: Ranching animals/enclosures, internal Astrology events, Thieving di
 .\.venv\Scripts\python.exe -m unittest discover -s tools\character_state -p 'test_*.py' -v
 ```
 
-Synthetic tests cover v32 bank tab icons, v31 compatibility, XP boundaries, invalid regions, two-handed equipment, contextual/uncertain/global separation, set piece thresholds, Bonfire activation/duration, and query failures without an implicit cache fallback. Previous real-save extraction was checked against the header's total level; it was not visually verified inside the game.
+Synthetic tests cover v32/v33 bank tab icons, v31 compatibility, version guard checks (accepting v31–v33 and rejecting unsupported versions), XP boundaries, invalid regions, two-handed equipment, contextual/uncertain/global separation, set piece thresholds, Bonfire activation/duration, and query failures without an implicit cache fallback. Real-save extraction was checked against the header's total level; it was not visually verified inside the game.
 
 The reader is adapted from the MIT project [melvor2sim](https://github.com/jtwilli/melvor2sim). See [provenance and modifications](vendor/melvor2sim/PROVENANCE.md).
 

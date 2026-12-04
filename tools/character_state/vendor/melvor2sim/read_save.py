@@ -26,7 +26,8 @@ ROOT = Path(__file__).parent
 TABLES = ROOT / "data" / "tables"
 OUT = ROOT / "data" / "save"
 NS = "MelvorBase:"
-SUPPORTED_VERSION = 32
+SUPPORTED_VERSION = 33
+SUPPORTED_VERSIONS = (31, 32, 33)
 
 
 def short(i):
@@ -36,7 +37,7 @@ def short(i):
 class Reader:
     """Little-endian reader for the save's binary layout."""
 
-    def __init__(self, buf, pos=0, end=None, version=32):
+    def __init__(self, buf, pos=0, end=None, version=SUPPORTED_VERSION):
         self.buf, self.pos, self.end = buf, pos, len(buf) if end is None else end
         self.version = version
         if not 0 <= self.pos <= self.end <= len(buf):
@@ -517,12 +518,11 @@ def parse_save(path):
     r = Reader(buf)
     header = read_header(r)
     r.version = header["version"]
-    if r.version not in (31, 32):
-        raise ValueError(f"unsupported save version {r.version}; expected 31 or 32")
+    if r.version not in SUPPORTED_VERSIONS:
+        expected = ", ".join(str(v) for v in SUPPORTED_VERSIONS[:-1]) + f", or {SUPPORTED_VERSIONS[-1]}"
+        raise ValueError(f"unsupported save version {r.version}; expected {expected}")
     entities = read_entities(r)
     warnings = []
-    if header["version"] not in (31, 32):
-        warnings.append(f"save version {header['version']} != {SUPPORTED_VERSION}; layouts may have changed")
 
     state = {"save_file": path.name,"header": header, "skills": {}, "toolbelts": {}, "mastery_tasks": {},
              "value_statistics": {}, "item_statistics": {}, "object_statistics": {}}
