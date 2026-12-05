@@ -1,0 +1,4358 @@
+{
+  "guide_id": "crafting-1-60",
+  "units": {
+    "time": "seconds unless stated otherwise",
+    "experience": "skill XP",
+    "currency": "GP",
+    "materials": "item units"
+  },
+  "game_version": {
+    "game": "Melvor Idle 2: A RuneScape Adventure",
+    "version": "0.11.8-alpha",
+    "channel": "Windows Steam Early Access public",
+    "steam_build": 27079290,
+    "analysis_date": "2026-12-05",
+    "package_sha256": "7BDD9A6DBCD3C5F86F741822C30F8AEB37833F71C129F10AA1162D7E1EDD560A"
+  },
+  "assumptions": [
+    "Start at 0 Crafting XP with empty stock and zero GP. Auxiliary skill level prerequisites are met.",
+    "Base actions use no purchased modifiers, Mastery Guild rewards, tools with bonuses, potions, pets, events, Astrology or preservation and doubling.",
+    "Completed batches grant XP once. Skill XP from finished Crafting intermediates contributes to total Crafting XP. Smithing XP is recorded separately.",
+    "Sell outputs at base bank sale prices. Reuse cash after each final batch; add only necessary shortfalls as external income. Bulk purchasing, selling, menu input and auxiliary leveling have no assigned time.",
+    "For comparisons using fractional batches, charge funding when one batch has negative net sale value. Apply the whole-batch cash-flow model for total route time.",
+    "Mining uses base drop chance, guaranteed break at progress 0.9999 and no respawn step between breaks. Ignore incidental drops and gear.",
+    "Woodcutting includes all ticks per cut. Budget average stick yields from those cuts before adding time for extra Ambervine Bush hits. The table records ingredients consumed and excludes surplus leaves and random sticks from other stages.",
+    "Compare repeatable recipes available at each milestone. Favor a simple route when a switch saves less than a minute. Quest outputs and Astrology-gated recipes are conditional.",
+    "Optional combat, Hunting and Thieving durations are scenario inputs. Passive stock cases assume setup, gathering and growth do not block the prior route. Any additional supply time reduces their advantage."
+  ],
+  "xp_thresholds": {
+    "1": 0,
+    "2": 83,
+    "3": 174,
+    "4": 276,
+    "5": 388,
+    "6": 512,
+    "7": 650,
+    "8": 801,
+    "9": 969,
+    "10": 1154,
+    "11": 1358,
+    "12": 1583,
+    "13": 1832,
+    "14": 2107,
+    "15": 2410,
+    "16": 2745,
+    "17": 3115,
+    "18": 3523,
+    "19": 3973,
+    "20": 4470,
+    "21": 5018,
+    "22": 5623,
+    "23": 6291,
+    "24": 7028,
+    "25": 7841,
+    "26": 8739,
+    "27": 9730,
+    "28": 10823,
+    "29": 12030,
+    "30": 13362,
+    "31": 14832,
+    "32": 16455,
+    "33": 18246,
+    "34": 20223,
+    "35": 22405,
+    "36": 24813,
+    "37": 27472,
+    "38": 30407,
+    "39": 33646,
+    "40": 37222,
+    "41": 41170,
+    "42": 45527,
+    "43": 50338,
+    "44": 55648,
+    "45": 61510,
+    "46": 67982,
+    "47": 75126,
+    "48": 83013,
+    "49": 91719,
+    "50": 101331,
+    "51": 111943,
+    "52": 123658,
+    "53": 136592,
+    "54": 150871,
+    "55": 166634,
+    "56": 184038,
+    "57": 203252,
+    "58": 224464,
+    "59": 247884,
+    "60": 273740
+  },
+  "recipes": {
+    "BasicButterflyKit": {
+      "name": "Basic Butterfly Kit",
+      "skill": "Crafting",
+      "requirements": "Crafting 20",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "base_xp": 17,
+      "inputs": {
+        "Stick": 1,
+        "String": 3,
+        "GlassJar": 1
+      },
+      "products": {
+        "BasicButterflyKit": 1
+      },
+      "product_sale_gp": {
+        "BasicButterflyKit": 16
+      }
+    },
+    "BasicLargeBirdNet": {
+      "name": "Basic Large Bird Net",
+      "skill": "Crafting",
+      "requirements": "Crafting 53",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "base_xp": 55,
+      "inputs": {
+        "MahoganyLog": 1,
+        "String": 3,
+        "Rope": 3,
+        "RuniteBar": 1
+      },
+      "products": {
+        "BasicLargeBirdNet": 1
+      },
+      "product_sale_gp": {
+        "BasicLargeBirdNet": 58
+      }
+    },
+    "BasicPitfallTrap": {
+      "name": "Basic Pitfall Trap",
+      "skill": "Crafting",
+      "requirements": "Crafting 46",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "base_xp": 37,
+      "inputs": {
+        "AmbervineLeaf": 4,
+        "String": 2,
+        "Stick": 2,
+        "ThornbackLizardSpike": 2
+      },
+      "products": {
+        "BasicPitfallTrap": 1
+      },
+      "product_sale_gp": {
+        "BasicPitfallTrap": 45
+      }
+    },
+    "BasicSmallBirdCatcher": {
+      "name": "Basic Small Bird Catcher",
+      "skill": "Crafting",
+      "requirements": "Crafting 10",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "base_xp": 10,
+      "inputs": {
+        "OakLog": 1,
+        "String": 3,
+        "Feathers": 4
+      },
+      "products": {
+        "BasicSmallBirdCatcher": 1
+      },
+      "product_sale_gp": {
+        "BasicSmallBirdCatcher": 6
+      }
+    },
+    "Bowstring": {
+      "name": "Bowstring",
+      "skill": "Crafting",
+      "requirements": "Crafting 1",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "base_xp": 2,
+      "inputs": {
+        "Flax": 1
+      },
+      "products": {
+        "Bowstring": 1
+      },
+      "product_sale_gp": {
+        "Bowstring": 3
+      }
+    },
+    "ChainmailBody": {
+      "name": "Chainmail Body",
+      "skill": "Crafting",
+      "requirements": "Crafting 45",
+      "steps": 8,
+      "seconds_per_step": 2.0,
+      "base_xp": 154,
+      "inputs": {
+        "Leather": 8,
+        "SteelBar": 4
+      },
+      "products": {
+        "ChainmailBody": 1
+      },
+      "product_sale_gp": {
+        "ChainmailBody": 225
+      }
+    },
+    "ChainmailBoots": {
+      "name": "Chainmail Boots",
+      "skill": "Crafting",
+      "requirements": "Crafting 37",
+      "steps": 5,
+      "seconds_per_step": 2.0,
+      "base_xp": 55,
+      "inputs": {
+        "Leather": 5,
+        "SteelBar": 1
+      },
+      "products": {
+        "ChainmailBoots": 1
+      },
+      "product_sale_gp": {
+        "ChainmailBoots": 101
+      }
+    },
+    "ChainmailShield": {
+      "name": "Chainmail Shield",
+      "skill": "Crafting",
+      "requirements": "Crafting 41",
+      "steps": 6,
+      "seconds_per_step": 2.0,
+      "base_xp": 93,
+      "inputs": {
+        "Leather": 6,
+        "SteelBar": 2
+      },
+      "products": {
+        "ChainmailShield": 1
+      },
+      "product_sale_gp": {
+        "ChainmailShield": 142
+      }
+    },
+    "ChainmailVambraces": {
+      "name": "Chainmail Vambraces",
+      "skill": "Crafting",
+      "requirements": "Crafting 35",
+      "steps": 5,
+      "seconds_per_step": 2.0,
+      "base_xp": 52,
+      "inputs": {
+        "Leather": 5,
+        "SteelBar": 1
+      },
+      "products": {
+        "ChainmailVambraces": 1
+      },
+      "product_sale_gp": {
+        "ChainmailVambraces": 101
+      }
+    },
+    "ElkLeather": {
+      "name": "Elk Leather",
+      "skill": "Crafting",
+      "requirements": "Crafting 55",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "base_xp": 42,
+      "inputs": {
+        "Cowhide": 1,
+        "ElkHide": 2
+      },
+      "products": {
+        "ElkLeather": 2
+      },
+      "product_sale_gp": {
+        "ElkLeather": 141
+      }
+    },
+    "ElkLeatherBoots": {
+      "name": "Elk Leather Boots",
+      "skill": "Crafting",
+      "requirements": "Crafting 57",
+      "steps": 6,
+      "seconds_per_step": 2.0,
+      "base_xp": 89,
+      "inputs": {
+        "ElkLeather": 1
+      },
+      "products": {
+        "ElkLeatherBoots": 1
+      },
+      "product_sale_gp": {
+        "ElkLeatherBoots": 162
+      }
+    },
+    "ElkLeatherVambraces": {
+      "name": "Elk Leather Vambraces",
+      "skill": "Crafting",
+      "requirements": "Crafting 55",
+      "steps": 6,
+      "seconds_per_step": 2.0,
+      "base_xp": 85,
+      "inputs": {
+        "ElkLeather": 1
+      },
+      "products": {
+        "ElkLeatherVambraces": 1
+      },
+      "product_sale_gp": {
+        "ElkLeatherVambraces": 162
+      }
+    },
+    "EmptyLantern": {
+      "name": "Empty Lantern",
+      "skill": "Crafting",
+      "requirements": "Crafting 30",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "base_xp": 23,
+      "inputs": {
+        "MoltenGlass": 5
+      },
+      "products": {
+        "EmptyLantern": 8
+      },
+      "product_sale_gp": {
+        "EmptyLantern": 6
+      }
+    },
+    "EmptyVial": {
+      "name": "Pack of Vials",
+      "skill": "Crafting",
+      "requirements": "Crafting 10",
+      "steps": 2,
+      "seconds_per_step": 2.0,
+      "base_xp": 7,
+      "inputs": {
+        "MoltenGlass": 2
+      },
+      "products": {
+        "EmptyVial": 20
+      },
+      "product_sale_gp": {
+        "EmptyVial": 1
+      }
+    },
+    "GlassJar": {
+      "name": "Glass Jar",
+      "skill": "Crafting",
+      "requirements": "Crafting 20",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "base_xp": 8,
+      "inputs": {
+        "MoltenGlass": 2
+      },
+      "products": {
+        "GlassJar": 1
+      },
+      "product_sale_gp": {
+        "GlassJar": 7
+      }
+    },
+    "GoldBar": {
+      "name": "Gold Bar",
+      "skill": "Smithing",
+      "requirements": "Smithing 38",
+      "steps": 1,
+      "seconds_per_step": 2.5,
+      "base_xp": 9,
+      "inputs": {
+        "GoldOre": 1
+      },
+      "products": {
+        "GoldBar": 1
+      },
+      "product_sale_gp": {
+        "GoldBar": 42
+      }
+    },
+    "GoldRubyAmulet": {
+      "name": "Gold Ruby Amulet",
+      "skill": "Crafting",
+      "requirements": "Crafting 58",
+      "steps": 5,
+      "seconds_per_step": 2.0,
+      "base_xp": 116,
+      "inputs": {
+        "GoldBar": 2,
+        "Ruby": 1
+      },
+      "products": {
+        "GoldRubyAmulet": 1
+      },
+      "product_sale_gp": {
+        "GoldRubyAmulet": 318
+      }
+    },
+    "GoldRubyRing": {
+      "name": "Gold Ruby Ring",
+      "skill": "Crafting",
+      "requirements": "Crafting 58",
+      "steps": 5,
+      "seconds_per_step": 2.0,
+      "base_xp": 100,
+      "inputs": {
+        "GoldBar": 1,
+        "Ruby": 1
+      },
+      "products": {
+        "GoldRubyRing": 1
+      },
+      "product_sale_gp": {
+        "GoldRubyRing": 264
+      }
+    },
+    "GoldSapphireRing": {
+      "name": "Gold Sapphire Ring",
+      "skill": "Crafting",
+      "requirements": "Crafting 48",
+      "steps": 4,
+      "seconds_per_step": 2.0,
+      "base_xp": 64,
+      "inputs": {
+        "GoldBar": 1,
+        "Sapphire": 1
+      },
+      "products": {
+        "GoldSapphireRing": 1
+      },
+      "product_sale_gp": {
+        "GoldSapphireRing": 197
+      }
+    },
+    "HardLeatherBody": {
+      "name": "Hard Leather Body",
+      "skill": "Crafting",
+      "requirements": "Crafting 22",
+      "steps": 6,
+      "seconds_per_step": 2.0,
+      "base_xp": 48,
+      "inputs": {
+        "Leather": 7
+      },
+      "products": {
+        "HardLeatherBody": 1
+      },
+      "product_sale_gp": {
+        "HardLeatherBody": 72
+      }
+    },
+    "HardLeatherCowl": {
+      "name": "Hard Leather Cowl",
+      "skill": "Crafting",
+      "requirements": "Crafting 17",
+      "steps": 4,
+      "seconds_per_step": 2.0,
+      "base_xp": 25,
+      "inputs": {
+        "Leather": 5
+      },
+      "products": {
+        "HardLeatherCowl": 1
+      },
+      "product_sale_gp": {
+        "HardLeatherCowl": 50
+      }
+    },
+    "HardLeatherShield": {
+      "name": "Hard Leather Shield",
+      "skill": "Crafting",
+      "requirements": "Crafting 18",
+      "steps": 4,
+      "seconds_per_step": 2.0,
+      "base_xp": 26,
+      "inputs": {
+        "Leather": 5
+      },
+      "products": {
+        "HardLeatherShield": 1
+      },
+      "product_sale_gp": {
+        "HardLeatherShield": 50
+      }
+    },
+    "HardLeatherVambraces": {
+      "name": "Hard Leather Vambraces",
+      "skill": "Crafting",
+      "requirements": "Crafting 15",
+      "steps": 3,
+      "seconds_per_step": 2.0,
+      "base_xp": 18,
+      "inputs": {
+        "Leather": 4
+      },
+      "products": {
+        "HardLeatherVambraces": 1
+      },
+      "product_sale_gp": {
+        "HardLeatherVambraces": 38
+      }
+    },
+    "IronBar": {
+      "name": "Iron Bar",
+      "skill": "Smithing",
+      "requirements": "Smithing 10",
+      "steps": 1,
+      "seconds_per_step": 2.5,
+      "base_xp": 4,
+      "inputs": {
+        "IronOre": 1
+      },
+      "products": {
+        "IronBar": 1
+      },
+      "product_sale_gp": {
+        "IronBar": 12
+      }
+    },
+    "IronsteelBar": {
+      "name": "Ironsteel Bar",
+      "skill": "Smithing",
+      "requirements": "Smithing 50 + AstrologyMajorNodeUnlocked Astrology IridanMajor2",
+      "steps": 1,
+      "seconds_per_step": 2.5,
+      "base_xp": 23,
+      "inputs": {
+        "IronOre": 3,
+        "Coal": 1
+      },
+      "products": {
+        "IronsteelBar": 1
+      },
+      "product_sale_gp": {
+        "IronsteelBar": 66
+      }
+    },
+    "IronsteelPitfallTrap": {
+      "name": "Ironsteel Pitfall Trap",
+      "skill": "Crafting",
+      "requirements": "Crafting 54",
+      "steps": 3,
+      "seconds_per_step": 2.0,
+      "base_xp": 93,
+      "inputs": {
+        "SpikemossLeaf": 5,
+        "NightreedBraid": 6,
+        "Stick": 5,
+        "IronsteelSpike": 3
+      },
+      "products": {
+        "IronsteelPitfallTrap": 3
+      },
+      "product_sale_gp": {
+        "IronsteelPitfallTrap": 107
+      }
+    },
+    "IronsteelSpike": {
+      "name": "Ironsteel Spike",
+      "skill": "Smithing",
+      "requirements": "Smithing 54",
+      "steps": 3,
+      "seconds_per_step": 2.0,
+      "base_xp": 29,
+      "inputs": {
+        "IronsteelBar": 1
+      },
+      "products": {
+        "IronsteelSpike": 2
+      },
+      "product_sale_gp": {
+        "IronsteelSpike": 35
+      }
+    },
+    "Leather": {
+      "name": "Leather",
+      "skill": "Crafting",
+      "requirements": "Crafting 1",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "base_xp": 3,
+      "inputs": {
+        "Cowhide": 1
+      },
+      "products": {
+        "Leather": 2
+      },
+      "product_sale_gp": {
+        "Leather": 3
+      }
+    },
+    "LeatherBody": {
+      "name": "Leather Body",
+      "skill": "Crafting",
+      "requirements": "Crafting 11",
+      "steps": 5,
+      "seconds_per_step": 2.0,
+      "base_xp": 22,
+      "inputs": {
+        "Leather": 4
+      },
+      "products": {
+        "LeatherBody": 1
+      },
+      "product_sale_gp": {
+        "LeatherBody": 26
+      }
+    },
+    "LeatherBoots": {
+      "name": "Leather Boots",
+      "skill": "Crafting",
+      "requirements": "Crafting 3",
+      "steps": 2,
+      "seconds_per_step": 2.0,
+      "base_xp": 6,
+      "inputs": {
+        "Leather": 1
+      },
+      "products": {
+        "LeatherBoots": 1
+      },
+      "product_sale_gp": {
+        "LeatherBoots": 6
+      }
+    },
+    "LeatherShield": {
+      "name": "Leather Shield",
+      "skill": "Crafting",
+      "requirements": "Crafting 7",
+      "steps": 3,
+      "seconds_per_step": 2.0,
+      "base_xp": 11,
+      "inputs": {
+        "Leather": 2
+      },
+      "products": {
+        "LeatherShield": 1
+      },
+      "product_sale_gp": {
+        "LeatherShield": 12
+      }
+    },
+    "LeatherVambraces": {
+      "name": "Leather Vambraces",
+      "skill": "Crafting",
+      "requirements": "Crafting 1",
+      "steps": 2,
+      "seconds_per_step": 2.0,
+      "base_xp": 5,
+      "inputs": {
+        "Leather": 1
+      },
+      "products": {
+        "LeatherVambraces": 1
+      },
+      "product_sale_gp": {
+        "LeatherVambraces": 5
+      }
+    },
+    "MoltenGlass": {
+      "name": "Molten Glass",
+      "skill": "Smithing",
+      "requirements": "Smithing 2",
+      "steps": 1,
+      "seconds_per_step": 2.5,
+      "base_xp": 2,
+      "inputs": {
+        "BucketofSand": 1
+      },
+      "products": {
+        "MoltenGlass": 1
+      },
+      "product_sale_gp": {
+        "MoltenGlass": 2
+      }
+    },
+    "NightreedBraid": {
+      "name": "Nightreed Braid",
+      "skill": "Crafting",
+      "requirements": "Crafting 45",
+      "steps": 2,
+      "seconds_per_step": 2.0,
+      "base_xp": 12,
+      "inputs": {
+        "Nightreed": 1
+      },
+      "products": {
+        "NightreedBraid": 3
+      },
+      "product_sale_gp": {
+        "NightreedBraid": 4
+      }
+    },
+    "ReinforcedButterflyKit": {
+      "name": "Reinforced Butterfly Kits",
+      "skill": "Crafting",
+      "requirements": "Crafting 55",
+      "steps": 2,
+      "seconds_per_step": 2.0,
+      "base_xp": 56,
+      "inputs": {
+        "Stick": 1,
+        "Rope": 1,
+        "ReinforcedString": 2,
+        "GlassJar": 1
+      },
+      "products": {
+        "ReinforcedButterflyKit": 1
+      },
+      "product_sale_gp": {
+        "ReinforcedButterflyKit": 66
+      }
+    },
+    "ReinforcedNet": {
+      "name": "Reinforced Net",
+      "skill": "Crafting",
+      "requirements": "Crafting 49",
+      "steps": 2,
+      "seconds_per_step": 2.0,
+      "base_xp": 29,
+      "inputs": {
+        "Stick": 2,
+        "Rope": 2,
+        "ReinforcedString": 2
+      },
+      "products": {
+        "ReinforcedNet": 1
+      },
+      "product_sale_gp": {
+        "ReinforcedNet": 45
+      }
+    },
+    "ReinforcedString": {
+      "name": "Reinforced String",
+      "skill": "Crafting",
+      "requirements": "Crafting 44",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "base_xp": 5,
+      "inputs": {
+        "Flax": 3
+      },
+      "products": {
+        "ReinforcedString": 3
+      },
+      "product_sale_gp": {
+        "ReinforcedString": 6
+      }
+    },
+    "Rope": {
+      "name": "Rope",
+      "skill": "Crafting",
+      "requirements": "Crafting 23",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "base_xp": 3,
+      "inputs": {
+        "Wool": 2
+      },
+      "products": {
+        "Rope": 3
+      },
+      "product_sale_gp": {
+        "Rope": 5
+      }
+    },
+    "Ruby": {
+      "name": "Ruby",
+      "skill": "Crafting",
+      "requirements": "Crafting 47",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "base_xp": 18,
+      "inputs": {
+        "UncutRuby": 1
+      },
+      "products": {
+        "Ruby": 1
+      },
+      "product_sale_gp": {
+        "Ruby": 64
+      }
+    },
+    "RuniteBar": {
+      "name": "Runite Bar",
+      "skill": "Smithing",
+      "requirements": "Smithing 55",
+      "steps": 1,
+      "seconds_per_step": 2.5,
+      "base_xp": 25,
+      "inputs": {
+        "RuniteOre": 1,
+        "Coal": 6
+      },
+      "products": {
+        "RuniteBar": 1
+      },
+      "product_sale_gp": {
+        "RuniteBar": 137
+      }
+    },
+    "Sapphire": {
+      "name": "Sapphire",
+      "skill": "Crafting",
+      "requirements": "Crafting 32",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "base_xp": 10,
+      "inputs": {
+        "UncutSapphire": 1
+      },
+      "products": {
+        "Sapphire": 1
+      },
+      "product_sale_gp": {
+        "Sapphire": 54
+      }
+    },
+    "SilverBar": {
+      "name": "Silver Bar",
+      "skill": "Smithing",
+      "requirements": "Smithing 18",
+      "steps": 1,
+      "seconds_per_step": 2.5,
+      "base_xp": 5,
+      "inputs": {
+        "SilverOre": 1
+      },
+      "products": {
+        "SilverBar": 1
+      },
+      "product_sale_gp": {
+        "SilverBar": 24
+      }
+    },
+    "SilverRubyRing": {
+      "name": "Silver Ruby Ring",
+      "skill": "Crafting",
+      "requirements": "Crafting 47",
+      "steps": 5,
+      "seconds_per_step": 2.0,
+      "base_xp": 72,
+      "inputs": {
+        "SilverBar": 1,
+        "Ruby": 1
+      },
+      "products": {
+        "SilverRubyRing": 1
+      },
+      "product_sale_gp": {
+        "SilverRubyRing": 221
+      }
+    },
+    "SteelBar": {
+      "name": "Steel Bar",
+      "skill": "Smithing",
+      "requirements": "Smithing 25",
+      "steps": 1,
+      "seconds_per_step": 2.5,
+      "base_xp": 7,
+      "inputs": {
+        "IronOre": 1,
+        "Coal": 1
+      },
+      "products": {
+        "SteelBar": 1
+      },
+      "product_sale_gp": {
+        "SteelBar": 29
+      }
+    },
+    "SteelDagger": {
+      "name": "Steel Dagger",
+      "skill": "Smithing",
+      "requirements": "Smithing 25",
+      "steps": 3,
+      "seconds_per_step": 2.0,
+      "base_xp": 23,
+      "inputs": {
+        "SteelBar": 1
+      },
+      "products": {
+        "SteelDagger": 1
+      },
+      "product_sale_gp": {
+        "SteelDagger": 73
+      }
+    },
+    "String": {
+      "name": "String",
+      "skill": "Crafting",
+      "requirements": "Crafting 3",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "base_xp": 1,
+      "inputs": {
+        "Flax": 1
+      },
+      "products": {
+        "String": 3
+      },
+      "product_sale_gp": {
+        "String": 1
+      }
+    },
+    "StuddedLeatherBoots": {
+      "name": "Studded Leather Boots",
+      "skill": "Crafting",
+      "requirements": "Crafting 27",
+      "steps": 4,
+      "seconds_per_step": 2.0,
+      "base_xp": 31,
+      "inputs": {
+        "Leather": 2,
+        "IronBar": 1
+      },
+      "products": {
+        "StuddedLeatherBoots": 1
+      },
+      "product_sale_gp": {
+        "StuddedLeatherBoots": 69
+      }
+    },
+    "StuddedLeatherVambraces": {
+      "name": "Studded Leather Vambraces",
+      "skill": "Crafting",
+      "requirements": "Crafting 25",
+      "steps": 4,
+      "seconds_per_step": 2.0,
+      "base_xp": 30,
+      "inputs": {
+        "Leather": 2,
+        "IronBar": 1
+      },
+      "products": {
+        "StuddedLeatherVambraces": 1
+      },
+      "product_sale_gp": {
+        "StuddedLeatherVambraces": 69
+      }
+    },
+    "UnpoweredOrb": {
+      "name": "Unpowered Orb",
+      "skill": "Crafting",
+      "requirements": "Crafting 5",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "base_xp": 6,
+      "inputs": {
+        "MoltenGlass": 3
+      },
+      "products": {
+        "UnpoweredOrb": 1
+      },
+      "product_sale_gp": {
+        "UnpoweredOrb": 9
+      }
+    }
+  },
+  "supply": {
+    "shop_gp_per_unit": {
+      "Cowhide": 40,
+      "BucketofSand": 5
+    },
+    "net_gp_per_hour_assumed": 15000,
+    "steel_dagger_funding_example": {
+      "sale_gp_per_batch": 73,
+      "seconds_per_batch": 16.79479114,
+      "gp_per_hour": 15647.708733578213,
+      "mining_level": 25,
+      "smithing_level": 25
+    },
+    "mining": {
+      "Stone": {
+        "source": "Stone",
+        "requirements": "Mining 1",
+        "seconds_per_hit": 1.5,
+        "break_chance": 0.4,
+        "units_per_break": 1,
+        "guaranteed_break_by_hit": 3,
+        "expected_seconds_per_unit": 2.94
+      },
+      "IronOre": {
+        "source": "IronOre",
+        "requirements": "Mining 10",
+        "seconds_per_hit": 1.5,
+        "break_chance": 0.24,
+        "units_per_break": 1,
+        "guaranteed_break_by_hit": 5,
+        "expected_seconds_per_unit": 4.66529664
+      },
+      "Coal": {
+        "source": "Coal",
+        "requirements": "Mining 25",
+        "seconds_per_hit": 1.5,
+        "break_chance": 0.33,
+        "units_per_break": 1,
+        "guaranteed_break_by_hit": 4,
+        "expected_seconds_per_unit": 3.6294945
+      },
+      "SilverOre": {
+        "source": "SilverOre",
+        "requirements": "Mining 18",
+        "seconds_per_hit": 1.5,
+        "break_chance": 0.22,
+        "units_per_break": 1,
+        "guaranteed_break_by_hit": 5,
+        "expected_seconds_per_unit": 4.84965384
+      },
+      "GoldOre": {
+        "source": "GoldOre",
+        "requirements": "Mining 38",
+        "seconds_per_hit": 1.5,
+        "break_chance": 0.18,
+        "units_per_break": 1,
+        "guaranteed_break_by_hit": 6,
+        "expected_seconds_per_unit": 5.799944404800001
+      },
+      "UncutTopaz": {
+        "source": "Topaz",
+        "requirements": "Mining 12",
+        "seconds_per_hit": 1.5,
+        "break_chance": 0.08,
+        "units_per_break": 1,
+        "guaranteed_break_by_hit": 13,
+        "expected_seconds_per_unit": 12.407754812953284
+      },
+      "UncutSapphire": {
+        "source": "Sapphire",
+        "requirements": "Mining 32",
+        "seconds_per_hit": 1.5,
+        "break_chance": 0.07,
+        "units_per_break": 1,
+        "guaranteed_break_by_hit": 15,
+        "expected_seconds_per_unit": 14.213552956036834
+      },
+      "UncutRuby": {
+        "source": "Ruby",
+        "requirements": "Mining 47",
+        "seconds_per_hit": 1.5,
+        "break_chance": 0.05,
+        "units_per_break": 1,
+        "guaranteed_break_by_hit": 20,
+        "expected_seconds_per_unit": 19.24542232774373
+      },
+      "RuniteOre": {
+        "source": "RuniteOre",
+        "requirements": "Mining 55",
+        "seconds_per_hit": 1.5,
+        "break_chance": 0.1,
+        "units_per_break": 1,
+        "guaranteed_break_by_hit": 10,
+        "expected_seconds_per_unit": 9.769823398500002
+      },
+      "AdamantiteOre": {
+        "source": "AdamantiteOre",
+        "requirements": "Mining 45",
+        "seconds_per_hit": 1.5,
+        "break_chance": 0.125,
+        "units_per_break": 1,
+        "guaranteed_break_by_hit": 8,
+        "expected_seconds_per_unit": 7.8766930103302
+      },
+      "MithrilOre": {
+        "source": "MithrilOre",
+        "requirements": "Mining 35",
+        "seconds_per_hit": 1.5,
+        "break_chance": 0.15,
+        "units_per_break": 1,
+        "guaranteed_break_by_hit": 7,
+        "expected_seconds_per_unit": 6.7942291171874984
+      }
+    },
+    "woodcutting": {
+      "Flax": {
+        "source": "FlaxBush",
+        "requirements": "Woodcutting 5",
+        "seconds_per_unit": 2.0,
+        "stick_drops_per_hit": 0.25
+      },
+      "AmbervineLeaf": {
+        "source": "AmbervineBush",
+        "requirements": "Woodcutting 20",
+        "seconds_per_unit": 2.0,
+        "stick_drops_per_hit": 0.5
+      },
+      "SpikemossLeaf": {
+        "source": "SpikemossShrub",
+        "requirements": "Woodcutting 50",
+        "seconds_per_unit": 2.0,
+        "stick_drops_per_hit": 0.75
+      },
+      "OakLog": {
+        "source": "WoodDebris",
+        "requirements": "Woodcutting 10",
+        "seconds_per_unit": 3.0,
+        "stick_drops_per_hit": 0
+      },
+      "MahoganyLog": {
+        "source": "MahoganyTree",
+        "requirements": "Woodcutting 55",
+        "seconds_per_unit": 10.0,
+        "stick_drops_per_hit": 0
+      }
+    },
+    "comparison_source_assumptions": {
+      "Cowhide": [
+        "Shop",
+        0,
+        40
+      ],
+      "BucketofSand": [
+        "Shop",
+        0,
+        5
+      ],
+      "Feathers": [
+        "Combat",
+        1.0909090909090908,
+        0
+      ],
+      "ElkHide": [
+        "Hunting",
+        35,
+        0
+      ],
+      "ThornbackLizardSpike": [
+        "Hunting",
+        12,
+        0
+      ],
+      "HarpyFeather": [
+        "Hunting",
+        20,
+        0
+      ],
+      "GreenDragonhide": [
+        "Combat",
+        90,
+        0
+      ],
+      "Wool": [
+        "Thieving",
+        30,
+        0
+      ],
+      "Nightreed": [
+        "Farming / Combat",
+        10,
+        0
+      ]
+    },
+    "magic_cow": {
+      "seconds_per_cycle_assumed": 20,
+      "cowhide_per_kill_expected": 3.6585365853658534,
+      "loot_table_chance": 1,
+      "cowhide_weight": 20,
+      "total_table_weight": 41,
+      "cowhide_quantity_on_drop": [
+        5,
+        10
+      ]
+    },
+    "wild_elk": {
+      "hunting_level": 47,
+      "base_elk_hide_per_capture": 4,
+      "trap_type": "Snare",
+      "tool": "Animal Whistle",
+      "elk_ranching_level": 55,
+      "ranching_unlock_species": "TameElk",
+      "ranching_base_hide_per_animal_cycle": 1,
+      "ranching_base_cycle_seconds": 3600
+    },
+    "sheep": {
+      "ranching_level": 1,
+      "base_wool_per_animal_cycle": 4,
+      "base_cycle_seconds": 3600,
+      "purchase_gp_per_animal": 13000
+    },
+    "nightreed": {
+      "farming_level": 45,
+      "seed_units_per_plot": 3,
+      "base_yield_per_plot": 200,
+      "growth_seconds": 16200,
+      "spitterfish_seed_chance": 0.264
+    }
+  },
+  "comparisons": [
+    {
+      "recipe": "Bowstring",
+      "unlock_level": 1,
+      "source_overrides": {},
+      "final_recipe_xp_per_hour": 3600.0,
+      "chain_xp_per_hour": 1800.0,
+      "chain_seconds_per_final_batch": 4.0,
+      "chain": {
+        "actions": {
+          "Bowstring": 1
+        },
+        "raw_materials": {
+          "Flax": 1
+        },
+        "intermediate_stock": {},
+        "seconds_by_activity": {
+          "Crafting": 2.0,
+          "Woodcutting": 2.0
+        },
+        "xp_by_skill": {
+          "Crafting": 2
+        },
+        "outputs": {
+          "Bowstring": 1
+        },
+        "shop_gp": 0,
+        "output_sale_gp": 3,
+        "seconds_excluding_gp": 4.0
+      }
+    },
+    {
+      "recipe": "LeatherVambraces",
+      "unlock_level": 1,
+      "source_overrides": {},
+      "final_recipe_xp_per_hour": 4500.0,
+      "chain_xp_per_hour": 2720.93023255814,
+      "chain_seconds_per_final_batch": 8.6,
+      "chain": {
+        "actions": {
+          "Leather": 0.5,
+          "LeatherVambraces": 1
+        },
+        "raw_materials": {
+          "Cowhide": 0.5
+        },
+        "intermediate_stock": {},
+        "seconds_by_activity": {
+          "Crafting": 5.0
+        },
+        "xp_by_skill": {
+          "Crafting": 6.5
+        },
+        "outputs": {
+          "LeatherVambraces": 1
+        },
+        "shop_gp": 20.0,
+        "output_sale_gp": 5,
+        "seconds_excluding_gp": 5.0
+      }
+    },
+    {
+      "recipe": "BasicSmallBirdCatcher",
+      "unlock_level": 10,
+      "source_overrides": {},
+      "final_recipe_xp_per_hour": 18000.0,
+      "chain_xp_per_hour": 2963.265306122449,
+      "chain_seconds_per_final_batch": 13.363636363636363,
+      "chain": {
+        "actions": {
+          "String": 1.0,
+          "BasicSmallBirdCatcher": 1
+        },
+        "raw_materials": {
+          "OakLog": 1,
+          "Flax": 1.0,
+          "Feathers": 4
+        },
+        "intermediate_stock": {},
+        "seconds_by_activity": {
+          "Crafting": 4.0,
+          "Woodcutting": 5.0,
+          "Combat": 4.363636363636363
+        },
+        "xp_by_skill": {
+          "Crafting": 11.0
+        },
+        "outputs": {
+          "BasicSmallBirdCatcher": 1
+        },
+        "shop_gp": 0,
+        "output_sale_gp": 6,
+        "seconds_excluding_gp": 13.363636363636363
+      }
+    },
+    {
+      "recipe": "EmptyVial",
+      "unlock_level": 10,
+      "source_overrides": {},
+      "final_recipe_xp_per_hour": 6300.0,
+      "chain_xp_per_hour": 2800.0,
+      "chain_seconds_per_final_batch": 9.0,
+      "chain": {
+        "actions": {
+          "MoltenGlass": 2.0,
+          "EmptyVial": 1
+        },
+        "raw_materials": {
+          "BucketofSand": 2.0
+        },
+        "intermediate_stock": {},
+        "seconds_by_activity": {
+          "Smithing": 5.0,
+          "Crafting": 4.0
+        },
+        "xp_by_skill": {
+          "Smithing": 4.0,
+          "Crafting": 7
+        },
+        "outputs": {
+          "EmptyVial": 20
+        },
+        "shop_gp": 10.0,
+        "output_sale_gp": 20,
+        "seconds_excluding_gp": 9.0
+      }
+    },
+    {
+      "recipe": "BasicButterflyKit",
+      "unlock_level": 20,
+      "source_overrides": {},
+      "final_recipe_xp_per_hour": 30600.0,
+      "chain_xp_per_hour": 6685.714285714285,
+      "chain_seconds_per_final_batch": 14.0,
+      "chain": {
+        "actions": {
+          "String": 1.0,
+          "MoltenGlass": 2.0,
+          "GlassJar": 1.0,
+          "BasicButterflyKit": 1
+        },
+        "raw_materials": {
+          "Stick": 1,
+          "Flax": 1.0,
+          "BucketofSand": 2.0
+        },
+        "intermediate_stock": {},
+        "seconds_by_activity": {
+          "Crafting": 6.0,
+          "Smithing": 5.0,
+          "Woodcutting": 3.0
+        },
+        "xp_by_skill": {
+          "Crafting": 26.0,
+          "Smithing": 4.0
+        },
+        "outputs": {
+          "BasicButterflyKit": 1
+        },
+        "shop_gp": 10.0,
+        "output_sale_gp": 16,
+        "seconds_excluding_gp": 14.0
+      }
+    },
+    {
+      "recipe": "HardLeatherBody",
+      "unlock_level": 22,
+      "source_overrides": {},
+      "final_recipe_xp_per_hour": 14400.0,
+      "chain_xp_per_hour": 5962.627406568517,
+      "chain_seconds_per_final_batch": 35.32,
+      "chain": {
+        "actions": {
+          "Leather": 3.5,
+          "HardLeatherBody": 1
+        },
+        "raw_materials": {
+          "Cowhide": 3.5
+        },
+        "intermediate_stock": {},
+        "seconds_by_activity": {
+          "Crafting": 19.0
+        },
+        "xp_by_skill": {
+          "Crafting": 58.5
+        },
+        "outputs": {
+          "HardLeatherBody": 1
+        },
+        "shop_gp": 140.0,
+        "output_sale_gp": 72,
+        "seconds_excluding_gp": 19.0
+      }
+    },
+    {
+      "recipe": "StuddedLeatherBoots",
+      "unlock_level": 27,
+      "source_overrides": {},
+      "final_recipe_xp_per_hour": 13950.0,
+      "chain_xp_per_hour": 7130.666167153403,
+      "chain_seconds_per_final_batch": 17.16529664,
+      "chain": {
+        "actions": {
+          "Leather": 1.0,
+          "IronBar": 1.0,
+          "StuddedLeatherBoots": 1
+        },
+        "raw_materials": {
+          "Cowhide": 1.0,
+          "IronOre": 1.0
+        },
+        "intermediate_stock": {},
+        "seconds_by_activity": {
+          "Crafting": 10.0,
+          "Smithing": 2.5,
+          "Mining": 4.66529664
+        },
+        "xp_by_skill": {
+          "Crafting": 34.0,
+          "Smithing": 4.0
+        },
+        "outputs": {
+          "StuddedLeatherBoots": 1
+        },
+        "shop_gp": 40.0,
+        "output_sale_gp": 69,
+        "seconds_excluding_gp": 17.16529664
+      }
+    },
+    {
+      "recipe": "EmptyLantern",
+      "unlock_level": 30,
+      "source_overrides": {},
+      "final_recipe_xp_per_hour": 41400.0,
+      "chain_xp_per_hour": 5710.3448275862065,
+      "chain_seconds_per_final_batch": 14.5,
+      "chain": {
+        "actions": {
+          "MoltenGlass": 5.0,
+          "EmptyLantern": 1
+        },
+        "raw_materials": {
+          "BucketofSand": 5.0
+        },
+        "intermediate_stock": {},
+        "seconds_by_activity": {
+          "Smithing": 12.5,
+          "Crafting": 2.0
+        },
+        "xp_by_skill": {
+          "Smithing": 10.0,
+          "Crafting": 23
+        },
+        "outputs": {
+          "EmptyLantern": 8
+        },
+        "shop_gp": 25.0,
+        "output_sale_gp": 48,
+        "seconds_excluding_gp": 14.5
+      }
+    },
+    {
+      "recipe": "ChainmailBoots",
+      "unlock_level": 37,
+      "source_overrides": {},
+      "final_recipe_xp_per_hour": 19800.0,
+      "chain_xp_per_hour": 8722.691289835348,
+      "chain_seconds_per_final_batch": 25.79479114,
+      "chain": {
+        "actions": {
+          "Leather": 2.5,
+          "SteelBar": 1.0,
+          "ChainmailBoots": 1
+        },
+        "raw_materials": {
+          "Cowhide": 2.5,
+          "IronOre": 1.0,
+          "Coal": 1.0
+        },
+        "intermediate_stock": {},
+        "seconds_by_activity": {
+          "Crafting": 15.0,
+          "Smithing": 2.5,
+          "Mining": 8.294791140000001
+        },
+        "xp_by_skill": {
+          "Crafting": 62.5,
+          "Smithing": 7.0
+        },
+        "outputs": {
+          "ChainmailBoots": 1
+        },
+        "shop_gp": 100.0,
+        "output_sale_gp": 101,
+        "seconds_excluding_gp": 25.79479114
+      }
+    },
+    {
+      "recipe": "ChainmailShield",
+      "unlock_level": 41,
+      "source_overrides": {},
+      "final_recipe_xp_per_hour": 27900.0,
+      "chain_xp_per_hour": 9275.1673256604,
+      "chain_seconds_per_final_batch": 39.58958228,
+      "chain": {
+        "actions": {
+          "Leather": 3.0,
+          "SteelBar": 2.0,
+          "ChainmailShield": 1
+        },
+        "raw_materials": {
+          "Cowhide": 3.0,
+          "IronOre": 2.0,
+          "Coal": 2.0
+        },
+        "intermediate_stock": {},
+        "seconds_by_activity": {
+          "Crafting": 18.0,
+          "Smithing": 5.0,
+          "Mining": 16.589582280000002
+        },
+        "xp_by_skill": {
+          "Crafting": 102.0,
+          "Smithing": 14.0
+        },
+        "outputs": {
+          "ChainmailShield": 1
+        },
+        "shop_gp": 120.0,
+        "output_sale_gp": 142,
+        "seconds_excluding_gp": 39.58958228
+      }
+    },
+    {
+      "recipe": "ChainmailBody",
+      "unlock_level": 45,
+      "source_overrides": {},
+      "final_recipe_xp_per_hour": 34650.0,
+      "chain_xp_per_hour": 8895.615238951998,
+      "chain_seconds_per_final_batch": 67.17916456,
+      "chain": {
+        "actions": {
+          "Leather": 4.0,
+          "SteelBar": 4.0,
+          "ChainmailBody": 1
+        },
+        "raw_materials": {
+          "Cowhide": 4.0,
+          "IronOre": 4.0,
+          "Coal": 4.0
+        },
+        "intermediate_stock": {},
+        "seconds_by_activity": {
+          "Crafting": 24.0,
+          "Smithing": 10.0,
+          "Mining": 33.179164560000004
+        },
+        "xp_by_skill": {
+          "Crafting": 166.0,
+          "Smithing": 28.0
+        },
+        "outputs": {
+          "ChainmailBody": 1
+        },
+        "shop_gp": 160.0,
+        "output_sale_gp": 225,
+        "seconds_excluding_gp": 67.17916456
+      }
+    },
+    {
+      "recipe": "NightreedBraid",
+      "unlock_level": 45,
+      "source_overrides": {
+        "Nightreed": [
+          "Farming",
+          0,
+          0
+        ]
+      },
+      "final_recipe_xp_per_hour": 10800.0,
+      "chain_xp_per_hour": 10800.0,
+      "chain_seconds_per_final_batch": 4.0,
+      "chain": {
+        "actions": {
+          "NightreedBraid": 1
+        },
+        "raw_materials": {
+          "Nightreed": 1
+        },
+        "intermediate_stock": {},
+        "seconds_by_activity": {
+          "Crafting": 4.0
+        },
+        "xp_by_skill": {
+          "Crafting": 12
+        },
+        "outputs": {
+          "NightreedBraid": 3
+        },
+        "shop_gp": 0,
+        "output_sale_gp": 12,
+        "seconds_excluding_gp": 4.0
+      }
+    },
+    {
+      "recipe": "BasicPitfallTrap",
+      "unlock_level": 46,
+      "source_overrides": {},
+      "final_recipe_xp_per_hour": 66600.0,
+      "chain_xp_per_hour": 3698.1818181818185,
+      "chain_seconds_per_final_batch": 36.666666666666664,
+      "chain": {
+        "actions": {
+          "String": 0.6666666666666666,
+          "BasicPitfallTrap": 1
+        },
+        "raw_materials": {
+          "AmbervineLeaf": 4,
+          "Flax": 0.6666666666666666,
+          "Stick": 2,
+          "ThornbackLizardSpike": 2
+        },
+        "intermediate_stock": {},
+        "seconds_by_activity": {
+          "Crafting": 3.333333333333333,
+          "Hunting": 24,
+          "Woodcutting": 9.333333333333334
+        },
+        "xp_by_skill": {
+          "Crafting": 37.666666666666664
+        },
+        "outputs": {
+          "BasicPitfallTrap": 1
+        },
+        "shop_gp": 0,
+        "output_sale_gp": 45,
+        "seconds_excluding_gp": 36.666666666666664
+      }
+    },
+    {
+      "recipe": "SilverRubyRing",
+      "unlock_level": 47,
+      "source_overrides": {},
+      "final_recipe_xp_per_hour": 25920.0,
+      "chain_xp_per_hour": 8394.85323443374,
+      "chain_seconds_per_final_batch": 38.59507616774373,
+      "chain": {
+        "actions": {
+          "SilverBar": 1.0,
+          "Ruby": 1.0,
+          "SilverRubyRing": 1
+        },
+        "raw_materials": {
+          "SilverOre": 1.0,
+          "UncutRuby": 1.0
+        },
+        "intermediate_stock": {},
+        "seconds_by_activity": {
+          "Smithing": 2.5,
+          "Crafting": 12.0,
+          "Mining": 24.095076167743727
+        },
+        "xp_by_skill": {
+          "Smithing": 5.0,
+          "Crafting": 90.0
+        },
+        "outputs": {
+          "SilverRubyRing": 1
+        },
+        "shop_gp": 0,
+        "output_sale_gp": 221,
+        "seconds_excluding_gp": 38.59507616774373
+      }
+    },
+    {
+      "recipe": "GoldSapphireRing",
+      "unlock_level": 48,
+      "source_overrides": {},
+      "final_recipe_xp_per_hour": 28800.0,
+      "chain_xp_per_hour": 8193.5202800079,
+      "chain_seconds_per_final_batch": 32.51349736083684,
+      "chain": {
+        "actions": {
+          "GoldBar": 1.0,
+          "Sapphire": 1.0,
+          "GoldSapphireRing": 1
+        },
+        "raw_materials": {
+          "GoldOre": 1.0,
+          "UncutSapphire": 1.0
+        },
+        "intermediate_stock": {},
+        "seconds_by_activity": {
+          "Smithing": 2.5,
+          "Crafting": 10.0,
+          "Mining": 20.013497360836833
+        },
+        "xp_by_skill": {
+          "Smithing": 9.0,
+          "Crafting": 74.0
+        },
+        "outputs": {
+          "GoldSapphireRing": 1
+        },
+        "shop_gp": 0,
+        "output_sale_gp": 197,
+        "seconds_excluding_gp": 32.51349736083684
+      }
+    },
+    {
+      "recipe": "ReinforcedNet",
+      "unlock_level": 49,
+      "source_overrides": {
+        "Wool": [
+          "Ranching",
+          0,
+          0
+        ]
+      },
+      "final_recipe_xp_per_hour": 26100.0,
+      "chain_xp_per_hour": 9757.894736842107,
+      "chain_seconds_per_final_batch": 12.666666666666666,
+      "chain": {
+        "actions": {
+          "Rope": 0.6666666666666666,
+          "ReinforcedString": 0.6666666666666666,
+          "ReinforcedNet": 1
+        },
+        "raw_materials": {
+          "Stick": 2,
+          "Wool": 1.3333333333333333,
+          "Flax": 2.0
+        },
+        "intermediate_stock": {},
+        "seconds_by_activity": {
+          "Crafting": 6.666666666666666,
+          "Woodcutting": 6.0
+        },
+        "xp_by_skill": {
+          "Crafting": 34.333333333333336
+        },
+        "outputs": {
+          "ReinforcedNet": 1
+        },
+        "shop_gp": 0.0,
+        "output_sale_gp": 45,
+        "seconds_excluding_gp": 12.666666666666666
+      }
+    },
+    {
+      "recipe": "BasicLargeBirdNet",
+      "unlock_level": 53,
+      "source_overrides": {},
+      "final_recipe_xp_per_hour": 99000.0,
+      "chain_xp_per_hour": 1895.6366286315636,
+      "chain_seconds_per_final_batch": 112.04679039850001,
+      "chain": {
+        "actions": {
+          "String": 1.0,
+          "Rope": 1.0,
+          "RuniteBar": 1.0,
+          "BasicLargeBirdNet": 1
+        },
+        "raw_materials": {
+          "MahoganyLog": 1,
+          "Flax": 1.0,
+          "Wool": 2.0,
+          "RuniteOre": 1.0,
+          "Coal": 6.0
+        },
+        "intermediate_stock": {},
+        "seconds_by_activity": {
+          "Crafting": 6.0,
+          "Smithing": 2.5,
+          "Woodcutting": 12.0,
+          "Thieving": 60.0,
+          "Mining": 31.5467903985
+        },
+        "xp_by_skill": {
+          "Crafting": 59.0,
+          "Smithing": 25.0
+        },
+        "outputs": {
+          "BasicLargeBirdNet": 1
+        },
+        "shop_gp": 0.0,
+        "output_sale_gp": 58,
+        "seconds_excluding_gp": 112.04679039850001
+      }
+    },
+    {
+      "recipe": "IronsteelPitfallTrap",
+      "unlock_level": 54,
+      "source_overrides": {
+        "Nightreed": [
+          "Farming",
+          0,
+          0
+        ]
+      },
+      "final_recipe_xp_per_hour": 55800.0,
+      "chain_xp_per_hour": 6665.814540713929,
+      "chain_seconds_per_final_batch": 63.18807663,
+      "chain": {
+        "actions": {
+          "NightreedBraid": 2.0,
+          "IronsteelBar": 1.5,
+          "IronsteelSpike": 1.5,
+          "IronsteelPitfallTrap": 1
+        },
+        "raw_materials": {
+          "SpikemossLeaf": 5,
+          "Nightreed": 2.0,
+          "Stick": 5,
+          "IronOre": 4.5,
+          "Coal": 1.5
+        },
+        "intermediate_stock": {},
+        "seconds_by_activity": {
+          "Crafting": 14.0,
+          "Smithing": 12.75,
+          "Mining": 26.43807663,
+          "Woodcutting": 10.0
+        },
+        "xp_by_skill": {
+          "Crafting": 117.0,
+          "Smithing": 78.0
+        },
+        "outputs": {
+          "IronsteelPitfallTrap": 3
+        },
+        "shop_gp": 0.0,
+        "output_sale_gp": 321,
+        "seconds_excluding_gp": 63.18807663
+      }
+    },
+    {
+      "recipe": "ElkLeatherVambraces",
+      "unlock_level": 55,
+      "source_overrides": {},
+      "final_recipe_xp_per_hour": 25500.0,
+      "chain_xp_per_hour": 7950.0,
+      "chain_seconds_per_final_batch": 48.0,
+      "chain": {
+        "actions": {
+          "ElkLeather": 0.5,
+          "ElkLeatherVambraces": 1
+        },
+        "raw_materials": {
+          "Cowhide": 0.5,
+          "ElkHide": 1.0
+        },
+        "intermediate_stock": {},
+        "seconds_by_activity": {
+          "Crafting": 13.0,
+          "Hunting": 35.0
+        },
+        "xp_by_skill": {
+          "Crafting": 106.0
+        },
+        "outputs": {
+          "ElkLeatherVambraces": 1
+        },
+        "shop_gp": 20.0,
+        "output_sale_gp": 162,
+        "seconds_excluding_gp": 48.0
+      }
+    },
+    {
+      "recipe": "ElkLeatherVambraces",
+      "unlock_level": 55,
+      "source_overrides": {
+        "ElkHide": [
+          "Ranching",
+          0,
+          0
+        ]
+      },
+      "final_recipe_xp_per_hour": 25500.0,
+      "chain_xp_per_hour": 29353.846153846152,
+      "chain_seconds_per_final_batch": 13.0,
+      "chain": {
+        "actions": {
+          "ElkLeather": 0.5,
+          "ElkLeatherVambraces": 1
+        },
+        "raw_materials": {
+          "Cowhide": 0.5,
+          "ElkHide": 1.0
+        },
+        "intermediate_stock": {},
+        "seconds_by_activity": {
+          "Crafting": 13.0
+        },
+        "xp_by_skill": {
+          "Crafting": 106.0
+        },
+        "outputs": {
+          "ElkLeatherVambraces": 1
+        },
+        "shop_gp": 20.0,
+        "output_sale_gp": 162,
+        "seconds_excluding_gp": 13.0
+      }
+    },
+    {
+      "recipe": "ReinforcedButterflyKit",
+      "unlock_level": 55,
+      "source_overrides": {},
+      "final_recipe_xp_per_hour": 50400.0,
+      "chain_xp_per_hour": 6648.648648648648,
+      "chain_seconds_per_final_batch": 37.0,
+      "chain": {
+        "actions": {
+          "Rope": 0.3333333333333333,
+          "ReinforcedString": 0.6666666666666666,
+          "MoltenGlass": 2.0,
+          "GlassJar": 1.0,
+          "ReinforcedButterflyKit": 1
+        },
+        "raw_materials": {
+          "Stick": 1,
+          "Wool": 0.6666666666666666,
+          "Flax": 2.0,
+          "BucketofSand": 2.0
+        },
+        "intermediate_stock": {},
+        "seconds_by_activity": {
+          "Crafting": 8.0,
+          "Smithing": 5.0,
+          "Thieving": 20.0,
+          "Woodcutting": 4.0
+        },
+        "xp_by_skill": {
+          "Crafting": 68.33333333333333,
+          "Smithing": 4.0
+        },
+        "outputs": {
+          "ReinforcedButterflyKit": 1
+        },
+        "shop_gp": 10.0,
+        "output_sale_gp": 66,
+        "seconds_excluding_gp": 37.0
+      }
+    },
+    {
+      "recipe": "ReinforcedButterflyKit",
+      "unlock_level": 55,
+      "source_overrides": {
+        "Wool": [
+          "Ranching",
+          0,
+          0
+        ]
+      },
+      "final_recipe_xp_per_hour": 50400.0,
+      "chain_xp_per_hour": 14470.588235294115,
+      "chain_seconds_per_final_batch": 17.0,
+      "chain": {
+        "actions": {
+          "Rope": 0.3333333333333333,
+          "ReinforcedString": 0.6666666666666666,
+          "MoltenGlass": 2.0,
+          "GlassJar": 1.0,
+          "ReinforcedButterflyKit": 1
+        },
+        "raw_materials": {
+          "Stick": 1,
+          "Wool": 0.6666666666666666,
+          "Flax": 2.0,
+          "BucketofSand": 2.0
+        },
+        "intermediate_stock": {},
+        "seconds_by_activity": {
+          "Crafting": 8.0,
+          "Smithing": 5.0,
+          "Woodcutting": 4.0
+        },
+        "xp_by_skill": {
+          "Crafting": 68.33333333333333,
+          "Smithing": 4.0
+        },
+        "outputs": {
+          "ReinforcedButterflyKit": 1
+        },
+        "shop_gp": 10.0,
+        "output_sale_gp": 66,
+        "seconds_excluding_gp": 17.0
+      }
+    },
+    {
+      "recipe": "GoldRubyRing",
+      "unlock_level": 58,
+      "source_overrides": {},
+      "final_recipe_xp_per_hour": 36000.0,
+      "chain_xp_per_hour": 10742.09281893983,
+      "chain_seconds_per_final_batch": 39.54536673254373,
+      "chain": {
+        "actions": {
+          "GoldBar": 1.0,
+          "Ruby": 1.0,
+          "GoldRubyRing": 1
+        },
+        "raw_materials": {
+          "GoldOre": 1.0,
+          "UncutRuby": 1.0
+        },
+        "intermediate_stock": {},
+        "seconds_by_activity": {
+          "Smithing": 2.5,
+          "Crafting": 12.0,
+          "Mining": 25.04536673254373
+        },
+        "xp_by_skill": {
+          "Smithing": 9.0,
+          "Crafting": 118.0
+        },
+        "outputs": {
+          "GoldRubyRing": 1
+        },
+        "shop_gp": 0,
+        "output_sale_gp": 264,
+        "seconds_excluding_gp": 39.54536673254373
+      }
+    },
+    {
+      "recipe": "GoldRubyAmulet",
+      "unlock_level": 58,
+      "source_overrides": {},
+      "final_recipe_xp_per_hour": 41760.0,
+      "chain_xp_per_hour": 10082.492694325529,
+      "chain_seconds_per_final_batch": 47.84531113734373,
+      "chain": {
+        "actions": {
+          "GoldBar": 2.0,
+          "Ruby": 1.0,
+          "GoldRubyAmulet": 1
+        },
+        "raw_materials": {
+          "GoldOre": 2.0,
+          "UncutRuby": 1.0
+        },
+        "intermediate_stock": {},
+        "seconds_by_activity": {
+          "Smithing": 5.0,
+          "Crafting": 12.0,
+          "Mining": 30.845311137343728
+        },
+        "xp_by_skill": {
+          "Smithing": 18.0,
+          "Crafting": 134.0
+        },
+        "outputs": {
+          "GoldRubyAmulet": 1
+        },
+        "shop_gp": 0,
+        "output_sale_gp": 318,
+        "seconds_excluding_gp": 47.84531113734373
+      }
+    }
+  ],
+  "routes": {
+    "recommended": {
+      "stages": [
+        {
+          "actions": {
+            "Leather": 14,
+            "LeatherVambraces": 27
+          },
+          "raw_materials": {
+            "Cowhide": 14
+          },
+          "intermediate_stock": {
+            "Leather": 1
+          },
+          "seconds_by_activity": {
+            "Crafting": 136.0,
+            "GP income": 103.2
+          },
+          "xp_by_skill": {
+            "Crafting": 177
+          },
+          "outputs": {
+            "LeatherVambraces": 27
+          },
+          "shop_gp": 560,
+          "output_sale_gp": 135,
+          "seconds_excluding_gp": 136.0,
+          "start_level": 1,
+          "end_level": 3,
+          "recipe": "LeatherVambraces",
+          "start_xp": 0,
+          "end_xp": 177,
+          "target_xp": 174,
+          "total_seconds": 239.2,
+          "effective_xp_per_hour": 2663.879598662207,
+          "final_batches": 27,
+          "starting_intermediates": {},
+          "wallet_before": 0,
+          "wallet_after": 5,
+          "gp_earned_elsewhere": 430
+        },
+        {
+          "actions": {
+            "Leather": 32,
+            "LeatherBoots": 64
+          },
+          "raw_materials": {
+            "Cowhide": 32
+          },
+          "intermediate_stock": {
+            "Leather": 1
+          },
+          "seconds_by_activity": {
+            "Crafting": 320.0,
+            "GP income": 215.28
+          },
+          "xp_by_skill": {
+            "Crafting": 480
+          },
+          "outputs": {
+            "LeatherBoots": 64
+          },
+          "shop_gp": 1280,
+          "output_sale_gp": 384,
+          "seconds_excluding_gp": 320.0,
+          "start_level": 3,
+          "end_level": 7,
+          "recipe": "LeatherBoots",
+          "start_xp": 177,
+          "end_xp": 657,
+          "target_xp": 650,
+          "total_seconds": 535.28,
+          "effective_xp_per_hour": 3228.217007921088,
+          "final_batches": 64,
+          "starting_intermediates": {
+            "Leather": 1
+          },
+          "wallet_before": 5,
+          "wallet_after": 6,
+          "gp_earned_elsewhere": 897
+        },
+        {
+          "actions": {
+            "Leather": 51,
+            "LeatherShield": 51
+          },
+          "raw_materials": {
+            "Cowhide": 51
+          },
+          "intermediate_stock": {
+            "Leather": 1
+          },
+          "seconds_by_activity": {
+            "Crafting": 408.0,
+            "GP income": 344.16
+          },
+          "xp_by_skill": {
+            "Crafting": 714
+          },
+          "outputs": {
+            "LeatherShield": 51
+          },
+          "shop_gp": 2040,
+          "output_sale_gp": 612,
+          "seconds_excluding_gp": 408.0,
+          "start_level": 7,
+          "end_level": 11,
+          "recipe": "LeatherShield",
+          "start_xp": 657,
+          "end_xp": 1371,
+          "target_xp": 1358,
+          "total_seconds": 752.1600000000001,
+          "effective_xp_per_hour": 3417.358008934269,
+          "final_batches": 51,
+          "starting_intermediates": {
+            "Leather": 1
+          },
+          "wallet_before": 6,
+          "wallet_after": 12,
+          "gp_earned_elsewhere": 1434
+        },
+        {
+          "actions": {
+            "Leather": 76,
+            "LeatherBody": 38
+          },
+          "raw_materials": {
+            "Cowhide": 76
+          },
+          "intermediate_stock": {
+            "Leather": 1
+          },
+          "seconds_by_activity": {
+            "Crafting": 532.0,
+            "GP income": 495.84000000000003
+          },
+          "xp_by_skill": {
+            "Crafting": 1064
+          },
+          "outputs": {
+            "LeatherBody": 38
+          },
+          "shop_gp": 3040,
+          "output_sale_gp": 988,
+          "seconds_excluding_gp": 532.0,
+          "start_level": 11,
+          "end_level": 15,
+          "recipe": "LeatherBody",
+          "start_xp": 1371,
+          "end_xp": 2435,
+          "target_xp": 2410,
+          "total_seconds": 1027.8400000000001,
+          "effective_xp_per_hour": 3726.6500622665,
+          "final_batches": 38,
+          "starting_intermediates": {
+            "Leather": 1
+          },
+          "wallet_before": 12,
+          "wallet_after": 26,
+          "gp_earned_elsewhere": 2066
+        },
+        {
+          "actions": {
+            "Leather": 58,
+            "HardLeatherVambraces": 29
+          },
+          "raw_materials": {
+            "Cowhide": 58
+          },
+          "intermediate_stock": {
+            "Leather": 1
+          },
+          "seconds_by_activity": {
+            "Crafting": 290.0,
+            "GP income": 295.2
+          },
+          "xp_by_skill": {
+            "Crafting": 696
+          },
+          "outputs": {
+            "HardLeatherVambraces": 29
+          },
+          "shop_gp": 2320,
+          "output_sale_gp": 1102,
+          "seconds_excluding_gp": 290.0,
+          "start_level": 15,
+          "end_level": 17,
+          "recipe": "HardLeatherVambraces",
+          "start_xp": 2435,
+          "end_xp": 3131,
+          "target_xp": 3115,
+          "total_seconds": 585.2,
+          "effective_xp_per_hour": 4281.613123718386,
+          "final_batches": 29,
+          "starting_intermediates": {
+            "Leather": 1
+          },
+          "wallet_before": 26,
+          "wallet_after": 38,
+          "gp_earned_elsewhere": 1230
+        },
+        {
+          "actions": {
+            "Leather": 32,
+            "HardLeatherCowl": 13
+          },
+          "raw_materials": {
+            "Cowhide": 32
+          },
+          "intermediate_stock": {},
+          "seconds_by_activity": {
+            "Crafting": 168.0,
+            "GP income": 154.07999999999998
+          },
+          "xp_by_skill": {
+            "Crafting": 421
+          },
+          "outputs": {
+            "HardLeatherCowl": 13
+          },
+          "shop_gp": 1280,
+          "output_sale_gp": 650,
+          "seconds_excluding_gp": 168.0,
+          "start_level": 17,
+          "end_level": 18,
+          "recipe": "HardLeatherCowl",
+          "start_xp": 3131,
+          "end_xp": 3552,
+          "target_xp": 3523,
+          "total_seconds": 322.08,
+          "effective_xp_per_hour": 4705.663189269747,
+          "final_batches": 13,
+          "starting_intermediates": {
+            "Leather": 1
+          },
+          "wallet_before": 38,
+          "wallet_after": 50,
+          "gp_earned_elsewhere": 642
+        },
+        {
+          "actions": {
+            "Leather": 70,
+            "HardLeatherShield": 28
+          },
+          "raw_materials": {
+            "Cowhide": 70
+          },
+          "intermediate_stock": {},
+          "seconds_by_activity": {
+            "Crafting": 364.0,
+            "GP income": 336.0
+          },
+          "xp_by_skill": {
+            "Crafting": 938
+          },
+          "outputs": {
+            "HardLeatherShield": 28
+          },
+          "shop_gp": 2800,
+          "output_sale_gp": 1400,
+          "seconds_excluding_gp": 364.0,
+          "start_level": 18,
+          "end_level": 20,
+          "recipe": "HardLeatherShield",
+          "start_xp": 3552,
+          "end_xp": 4490,
+          "target_xp": 4470,
+          "total_seconds": 700.0,
+          "effective_xp_per_hour": 4824.0,
+          "final_batches": 28,
+          "starting_intermediates": {},
+          "wallet_before": 50,
+          "wallet_after": 50,
+          "gp_earned_elsewhere": 1400
+        },
+        {
+          "actions": {
+            "String": 129,
+            "MoltenGlass": 258,
+            "GlassJar": 129,
+            "BasicButterflyKit": 129
+          },
+          "raw_materials": {
+            "Stick": 129,
+            "Flax": 129,
+            "BucketofSand": 258
+          },
+          "intermediate_stock": {},
+          "seconds_by_activity": {
+            "Crafting": 774.0,
+            "Smithing": 645.0,
+            "Woodcutting": 387.0,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 3354,
+            "Smithing": 516
+          },
+          "outputs": {
+            "BasicButterflyKit": 129
+          },
+          "shop_gp": 1290,
+          "output_sale_gp": 2064,
+          "seconds_excluding_gp": 1806.0,
+          "start_level": 20,
+          "end_level": 25,
+          "recipe": "BasicButterflyKit",
+          "start_xp": 4490,
+          "end_xp": 7844,
+          "target_xp": 7841,
+          "total_seconds": 1806.0,
+          "effective_xp_per_hour": 6685.714285714286,
+          "final_batches": 129,
+          "starting_intermediates": {},
+          "wallet_before": 50,
+          "wallet_after": 824,
+          "gp_earned_elsewhere": 0
+        },
+        {
+          "actions": {
+            "Leather": 58,
+            "IronBar": 58,
+            "StuddedLeatherVambraces": 58
+          },
+          "raw_materials": {
+            "Cowhide": 58,
+            "IronOre": 58
+          },
+          "intermediate_stock": {},
+          "seconds_by_activity": {
+            "Crafting": 580.0,
+            "Smithing": 145.0,
+            "Mining": 270.58720512,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 1914,
+            "Smithing": 232
+          },
+          "outputs": {
+            "StuddedLeatherVambraces": 58
+          },
+          "shop_gp": 2320,
+          "output_sale_gp": 4002,
+          "seconds_excluding_gp": 995.58720512,
+          "start_level": 25,
+          "end_level": 27,
+          "recipe": "StuddedLeatherVambraces",
+          "start_xp": 7844,
+          "end_xp": 9758,
+          "target_xp": 9730,
+          "total_seconds": 995.58720512,
+          "effective_xp_per_hour": 6920.9406916488915,
+          "final_batches": 58,
+          "starting_intermediates": {},
+          "wallet_before": 824,
+          "wallet_after": 2506,
+          "gp_earned_elsewhere": 0
+        },
+        {
+          "actions": {
+            "Leather": 372,
+            "IronBar": 372,
+            "StuddedLeatherBoots": 372
+          },
+          "raw_materials": {
+            "Cowhide": 372,
+            "IronOre": 372
+          },
+          "intermediate_stock": {},
+          "seconds_by_activity": {
+            "Crafting": 3720.0,
+            "Smithing": 930.0,
+            "Mining": 1735.49035008,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 12648,
+            "Smithing": 1488
+          },
+          "outputs": {
+            "StuddedLeatherBoots": 372
+          },
+          "shop_gp": 14880,
+          "output_sale_gp": 25668,
+          "seconds_excluding_gp": 6385.49035008,
+          "start_level": 27,
+          "end_level": 35,
+          "recipe": "StuddedLeatherBoots",
+          "start_xp": 9758,
+          "end_xp": 22406,
+          "target_xp": 22405,
+          "total_seconds": 6385.49035008,
+          "effective_xp_per_hour": 7130.666167153404,
+          "final_batches": 372,
+          "starting_intermediates": {},
+          "wallet_before": 2506,
+          "wallet_after": 13294,
+          "gp_earned_elsewhere": 0
+        },
+        {
+          "actions": {
+            "Leather": 215,
+            "SteelBar": 86,
+            "ChainmailVambraces": 86
+          },
+          "raw_materials": {
+            "Cowhide": 215,
+            "IronOre": 86,
+            "Coal": 86
+          },
+          "intermediate_stock": {},
+          "seconds_by_activity": {
+            "Crafting": 1290.0,
+            "Smithing": 215.0,
+            "Mining": 713.35203804,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 5117,
+            "Smithing": 602
+          },
+          "outputs": {
+            "ChainmailVambraces": 86
+          },
+          "shop_gp": 8600,
+          "output_sale_gp": 8686,
+          "seconds_excluding_gp": 2218.35203804,
+          "start_level": 35,
+          "end_level": 37,
+          "recipe": "ChainmailVambraces",
+          "start_xp": 22406,
+          "end_xp": 27523,
+          "target_xp": 27472,
+          "total_seconds": 2218.35203804,
+          "effective_xp_per_hour": 8304.00210792325,
+          "final_batches": 86,
+          "starting_intermediates": {},
+          "wallet_before": 13294,
+          "wallet_after": 13380,
+          "gp_earned_elsewhere": 0
+        },
+        {
+          "actions": {
+            "Leather": 548,
+            "SteelBar": 219,
+            "ChainmailBoots": 219
+          },
+          "raw_materials": {
+            "Cowhide": 548,
+            "IronOre": 219,
+            "Coal": 219
+          },
+          "intermediate_stock": {
+            "Leather": 1
+          },
+          "seconds_by_activity": {
+            "Crafting": 3286.0,
+            "Smithing": 547.5,
+            "Mining": 1816.55925966,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 13689,
+            "Smithing": 1533
+          },
+          "outputs": {
+            "ChainmailBoots": 219
+          },
+          "shop_gp": 21920,
+          "output_sale_gp": 22119,
+          "seconds_excluding_gp": 5650.05925966,
+          "start_level": 37,
+          "end_level": 41,
+          "recipe": "ChainmailBoots",
+          "start_xp": 27523,
+          "end_xp": 41212,
+          "target_xp": 41170,
+          "total_seconds": 5650.05925966,
+          "effective_xp_per_hour": 8722.103209049443,
+          "final_batches": 219,
+          "starting_intermediates": {},
+          "wallet_before": 13380,
+          "wallet_after": 13579,
+          "gp_earned_elsewhere": 0
+        },
+        {
+          "actions": {
+            "Leather": 5391,
+            "SteelBar": 3594,
+            "ChainmailShield": 1797
+          },
+          "raw_materials": {
+            "Cowhide": 5391,
+            "IronOre": 3594,
+            "Coal": 3594
+          },
+          "intermediate_stock": {
+            "Leather": 1
+          },
+          "seconds_by_activity": {
+            "Crafting": 32346.0,
+            "Smithing": 8985.0,
+            "Mining": 29811.479357160002,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 183294,
+            "Smithing": 25158
+          },
+          "outputs": {
+            "ChainmailShield": 1797
+          },
+          "shop_gp": 215640,
+          "output_sale_gp": 255174,
+          "seconds_excluding_gp": 71142.47935716,
+          "start_level": 41,
+          "end_level": 58,
+          "recipe": "ChainmailShield",
+          "start_xp": 41212,
+          "end_xp": 224506,
+          "target_xp": 224464,
+          "total_seconds": 71142.47935716,
+          "effective_xp_per_hour": 9275.1673256604,
+          "final_batches": 1797,
+          "starting_intermediates": {
+            "Leather": 1
+          },
+          "wallet_before": 13579,
+          "wallet_after": 53113,
+          "gp_earned_elsewhere": 0
+        },
+        {
+          "actions": {
+            "GoldBar": 418,
+            "Ruby": 418,
+            "GoldRubyRing": 418
+          },
+          "raw_materials": {
+            "GoldOre": 418,
+            "UncutRuby": 418
+          },
+          "intermediate_stock": {
+            "Leather": 1
+          },
+          "seconds_by_activity": {
+            "Smithing": 1045.0,
+            "Crafting": 5016.0,
+            "Mining": 10468.963294203279,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Smithing": 3762,
+            "Crafting": 49324
+          },
+          "outputs": {
+            "GoldRubyRing": 418
+          },
+          "shop_gp": 0,
+          "output_sale_gp": 110352,
+          "seconds_excluding_gp": 16529.963294203277,
+          "start_level": 58,
+          "end_level": 60,
+          "recipe": "GoldRubyRing",
+          "start_xp": 224506,
+          "end_xp": 273830,
+          "target_xp": 273740,
+          "total_seconds": 16529.963294203277,
+          "effective_xp_per_hour": 10742.092818939831,
+          "final_batches": 418,
+          "starting_intermediates": {
+            "Leather": 1
+          },
+          "wallet_before": 53113,
+          "wallet_after": 163465,
+          "gp_earned_elsewhere": 0
+        }
+      ],
+      "total_seconds": 108889.69150426328,
+      "total_xp": 273830,
+      "final_intermediates": {
+        "Leather": 1
+      },
+      "seconds_by_activity": {
+        "Crafting": 49230.0,
+        "GP income": 1943.76,
+        "Smithing": 12512.5,
+        "Woodcutting": 387.0,
+        "Mining": 44816.43150426328
+      },
+      "raw_materials": {
+        "Cowhide": 6917,
+        "Stick": 129,
+        "Flax": 129,
+        "BucketofSand": 258,
+        "IronOre": 4329,
+        "Coal": 3899,
+        "GoldOre": 418,
+        "UncutRuby": 418
+      },
+      "actions": {
+        "Leather": 6917,
+        "LeatherVambraces": 27,
+        "LeatherBoots": 64,
+        "LeatherShield": 51,
+        "LeatherBody": 38,
+        "HardLeatherVambraces": 29,
+        "HardLeatherCowl": 13,
+        "HardLeatherShield": 28,
+        "String": 129,
+        "MoltenGlass": 258,
+        "GlassJar": 129,
+        "BasicButterflyKit": 129,
+        "IronBar": 430,
+        "StuddedLeatherVambraces": 58,
+        "StuddedLeatherBoots": 372,
+        "SteelBar": 3899,
+        "ChainmailVambraces": 86,
+        "ChainmailBoots": 219,
+        "ChainmailShield": 1797,
+        "GoldBar": 418,
+        "Ruby": 418,
+        "GoldRubyRing": 418
+      },
+      "outputs": {
+        "LeatherVambraces": 27,
+        "LeatherBoots": 64,
+        "LeatherShield": 51,
+        "LeatherBody": 38,
+        "HardLeatherVambraces": 29,
+        "HardLeatherCowl": 13,
+        "HardLeatherShield": 28,
+        "BasicButterflyKit": 129,
+        "StuddedLeatherVambraces": 58,
+        "StuddedLeatherBoots": 372,
+        "ChainmailVambraces": 86,
+        "ChainmailBoots": 219,
+        "ChainmailShield": 1797,
+        "GoldRubyRing": 418
+      },
+      "xp_by_skill": {
+        "Crafting": 273830,
+        "Smithing": 33291
+      },
+      "shop_gp": 277970,
+      "output_sale_gp": 433336,
+      "gp_earned_elsewhere": 8099,
+      "wallet_after": 163465,
+      "condition": "Shop Cowhide at 40 GP, auxiliary skills available, and recycled sale proceeds."
+    },
+    "chainmail_to_60": {
+      "stages": [
+        {
+          "actions": {
+            "Leather": 6840,
+            "SteelBar": 4560,
+            "ChainmailShield": 2280
+          },
+          "raw_materials": {
+            "Cowhide": 6840,
+            "IronOre": 4560,
+            "Coal": 4560
+          },
+          "intermediate_stock": {
+            "Leather": 1
+          },
+          "seconds_by_activity": {
+            "Crafting": 41040.0,
+            "Smithing": 11400.0,
+            "Mining": 37824.247598400005,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 232560,
+            "Smithing": 31920
+          },
+          "outputs": {
+            "ChainmailShield": 2280
+          },
+          "shop_gp": 273600,
+          "output_sale_gp": 323760,
+          "seconds_excluding_gp": 90264.2475984,
+          "start_level": 41,
+          "end_level": 60,
+          "recipe": "ChainmailShield",
+          "start_xp": 41212,
+          "end_xp": 273772,
+          "target_xp": 273740,
+          "total_seconds": 90264.2475984,
+          "effective_xp_per_hour": 9275.1673256604,
+          "final_batches": 2280,
+          "starting_intermediates": {
+            "Leather": 1
+          },
+          "wallet_before": 13579,
+          "wallet_after": 63739,
+          "gp_earned_elsewhere": 0
+        }
+      ],
+      "total_seconds": 111481.4964513,
+      "total_xp": 273772,
+      "final_intermediates": {
+        "Leather": 1
+      },
+      "seconds_by_activity": {
+        "Crafting": 52908.0,
+        "GP income": 1943.76,
+        "Smithing": 13882.5,
+        "Woodcutting": 387.0,
+        "Mining": 42360.23645130001
+      },
+      "raw_materials": {
+        "Cowhide": 8366,
+        "Stick": 129,
+        "Flax": 129,
+        "BucketofSand": 258,
+        "IronOre": 5295,
+        "Coal": 4865
+      },
+      "actions": {
+        "Leather": 8366,
+        "LeatherVambraces": 27,
+        "LeatherBoots": 64,
+        "LeatherShield": 51,
+        "LeatherBody": 38,
+        "HardLeatherVambraces": 29,
+        "HardLeatherCowl": 13,
+        "HardLeatherShield": 28,
+        "String": 129,
+        "MoltenGlass": 258,
+        "GlassJar": 129,
+        "BasicButterflyKit": 129,
+        "IronBar": 430,
+        "StuddedLeatherVambraces": 58,
+        "StuddedLeatherBoots": 372,
+        "SteelBar": 4865,
+        "ChainmailVambraces": 86,
+        "ChainmailBoots": 219,
+        "ChainmailShield": 2280
+      },
+      "outputs": {
+        "LeatherVambraces": 27,
+        "LeatherBoots": 64,
+        "LeatherShield": 51,
+        "LeatherBody": 38,
+        "HardLeatherVambraces": 29,
+        "HardLeatherCowl": 13,
+        "HardLeatherShield": 28,
+        "BasicButterflyKit": 129,
+        "StuddedLeatherVambraces": 58,
+        "StuddedLeatherBoots": 372,
+        "ChainmailVambraces": 86,
+        "ChainmailBoots": 219,
+        "ChainmailShield": 2280
+      },
+      "xp_by_skill": {
+        "Crafting": 273772,
+        "Smithing": 36291
+      },
+      "shop_gp": 335930,
+      "output_sale_gp": 391570,
+      "gp_earned_elsewhere": 8099,
+      "wallet_after": 63739,
+      "condition": "Skip Mining 47 and Smithing 38 for the finish.",
+      "shared_prefix": {
+        "route": "recommended",
+        "stage_count": 12
+      }
+    },
+    "sand_and_lanterns": {
+      "stages": [
+        {
+          "actions": {
+            "String": 342,
+            "MoltenGlass": 684,
+            "GlassJar": 342,
+            "BasicButterflyKit": 342
+          },
+          "raw_materials": {
+            "Stick": 342,
+            "Flax": 342,
+            "BucketofSand": 684
+          },
+          "intermediate_stock": {},
+          "seconds_by_activity": {
+            "Crafting": 2052.0,
+            "Smithing": 1710.0,
+            "Woodcutting": 1026.0,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 8892,
+            "Smithing": 1368
+          },
+          "outputs": {
+            "BasicButterflyKit": 342
+          },
+          "shop_gp": 3420,
+          "output_sale_gp": 5472,
+          "seconds_excluding_gp": 4788.0,
+          "start_level": 20,
+          "end_level": 30,
+          "recipe": "BasicButterflyKit",
+          "start_xp": 4474,
+          "end_xp": 13366,
+          "target_xp": 13362,
+          "total_seconds": 4788.0,
+          "effective_xp_per_hour": 6685.714285714286,
+          "final_batches": 342,
+          "starting_intermediates": {},
+          "wallet_before": 4750,
+          "wallet_after": 6802,
+          "gp_earned_elsewhere": 0
+        },
+        {
+          "actions": {
+            "MoltenGlass": 56605,
+            "EmptyLantern": 11321
+          },
+          "raw_materials": {
+            "BucketofSand": 56605
+          },
+          "intermediate_stock": {},
+          "seconds_by_activity": {
+            "Smithing": 141512.5,
+            "Crafting": 22642.0,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Smithing": 113210,
+            "Crafting": 260383
+          },
+          "outputs": {
+            "EmptyLantern": 90568
+          },
+          "shop_gp": 283025,
+          "output_sale_gp": 543408,
+          "seconds_excluding_gp": 164154.5,
+          "start_level": 30,
+          "end_level": 60,
+          "recipe": "EmptyLantern",
+          "start_xp": 13366,
+          "end_xp": 273749,
+          "target_xp": 273740,
+          "total_seconds": 164154.5,
+          "effective_xp_per_hour": 5710.344827586207,
+          "final_batches": 11321,
+          "starting_intermediates": {},
+          "wallet_before": 6802,
+          "wallet_after": 267185,
+          "gp_earned_elsewhere": 0
+        }
+      ],
+      "total_seconds": 175247.54,
+      "total_xp": 273749,
+      "final_intermediates": {},
+      "seconds_by_activity": {
+        "Crafting": 27234.0,
+        "Woodcutting": 1414.0,
+        "GP income": 47.04,
+        "Smithing": 146552.5
+      },
+      "raw_materials": {
+        "Flax": 536,
+        "BucketofSand": 58621,
+        "Stick": 342
+      },
+      "actions": {
+        "Bowstring": 194,
+        "MoltenGlass": 58621,
+        "UnpoweredOrb": 128,
+        "EmptyVial": 474,
+        "String": 342,
+        "GlassJar": 342,
+        "BasicButterflyKit": 342,
+        "EmptyLantern": 11321
+      },
+      "outputs": {
+        "Bowstring": 194,
+        "UnpoweredOrb": 128,
+        "EmptyVial": 9480,
+        "BasicButterflyKit": 342,
+        "EmptyLantern": 90568
+      },
+      "xp_by_skill": {
+        "Crafting": 273749,
+        "Smithing": 117242
+      },
+      "shop_gp": 293105,
+      "output_sale_gp": 560094,
+      "gp_earned_elsewhere": 196,
+      "wallet_after": 267185,
+      "condition": "Use Woodcutting 20 and Smithing 2. Skip all ore and hides.",
+      "shared_prefix": {
+        "route": "sand_and_kits",
+        "stage_count": 3
+      }
+    },
+    "sand_and_kits": {
+      "stages": [
+        {
+          "actions": {
+            "Bowstring": 194
+          },
+          "raw_materials": {
+            "Flax": 194
+          },
+          "intermediate_stock": {},
+          "seconds_by_activity": {
+            "Crafting": 388.0,
+            "Woodcutting": 388.0,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 388
+          },
+          "outputs": {
+            "Bowstring": 194
+          },
+          "shop_gp": 0,
+          "output_sale_gp": 582,
+          "seconds_excluding_gp": 776.0,
+          "start_level": 1,
+          "end_level": 5,
+          "recipe": "Bowstring",
+          "start_xp": 0,
+          "end_xp": 388,
+          "target_xp": 388,
+          "total_seconds": 776.0,
+          "effective_xp_per_hour": 1800.0,
+          "final_batches": 194,
+          "starting_intermediates": {},
+          "wallet_before": 0,
+          "wallet_after": 582,
+          "gp_earned_elsewhere": 0
+        },
+        {
+          "actions": {
+            "MoltenGlass": 384,
+            "UnpoweredOrb": 128
+          },
+          "raw_materials": {
+            "BucketofSand": 384
+          },
+          "intermediate_stock": {},
+          "seconds_by_activity": {
+            "Smithing": 960.0,
+            "Crafting": 256.0,
+            "GP income": 46.8
+          },
+          "xp_by_skill": {
+            "Smithing": 768,
+            "Crafting": 768
+          },
+          "outputs": {
+            "UnpoweredOrb": 128
+          },
+          "shop_gp": 1920,
+          "output_sale_gp": 1152,
+          "seconds_excluding_gp": 1216.0,
+          "start_level": 5,
+          "end_level": 10,
+          "recipe": "UnpoweredOrb",
+          "start_xp": 388,
+          "end_xp": 1156,
+          "target_xp": 1154,
+          "total_seconds": 1262.8,
+          "effective_xp_per_hour": 2189.4203357617994,
+          "final_batches": 128,
+          "starting_intermediates": {},
+          "wallet_before": 582,
+          "wallet_after": 9,
+          "gp_earned_elsewhere": 195
+        },
+        {
+          "actions": {
+            "MoltenGlass": 948,
+            "EmptyVial": 474
+          },
+          "raw_materials": {
+            "BucketofSand": 948
+          },
+          "intermediate_stock": {},
+          "seconds_by_activity": {
+            "Smithing": 2370.0,
+            "Crafting": 1896.0,
+            "GP income": 0.24000000000000002
+          },
+          "xp_by_skill": {
+            "Smithing": 1896,
+            "Crafting": 3318
+          },
+          "outputs": {
+            "EmptyVial": 9480
+          },
+          "shop_gp": 4740,
+          "output_sale_gp": 9480,
+          "seconds_excluding_gp": 4266.0,
+          "start_level": 10,
+          "end_level": 20,
+          "recipe": "EmptyVial",
+          "start_xp": 1156,
+          "end_xp": 4474,
+          "target_xp": 4470,
+          "total_seconds": 4266.24,
+          "effective_xp_per_hour": 2799.842484248425,
+          "final_batches": 474,
+          "starting_intermediates": {},
+          "wallet_before": 9,
+          "wallet_after": 4750,
+          "gp_earned_elsewhere": 1
+        },
+        {
+          "actions": {
+            "String": 10357,
+            "MoltenGlass": 20714,
+            "GlassJar": 10357,
+            "BasicButterflyKit": 10357
+          },
+          "raw_materials": {
+            "Stick": 10357,
+            "Flax": 10357,
+            "BucketofSand": 20714
+          },
+          "intermediate_stock": {},
+          "seconds_by_activity": {
+            "Crafting": 62142.0,
+            "Smithing": 51785.0,
+            "Woodcutting": 31071.0,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 269282,
+            "Smithing": 41428
+          },
+          "outputs": {
+            "BasicButterflyKit": 10357
+          },
+          "shop_gp": 103570,
+          "output_sale_gp": 165712,
+          "seconds_excluding_gp": 144998.0,
+          "start_level": 20,
+          "end_level": 60,
+          "recipe": "BasicButterflyKit",
+          "start_xp": 4474,
+          "end_xp": 273756,
+          "target_xp": 273740,
+          "total_seconds": 144998.0,
+          "effective_xp_per_hour": 6685.714285714286,
+          "final_batches": 10357,
+          "starting_intermediates": {},
+          "wallet_before": 4750,
+          "wallet_after": 66892,
+          "gp_earned_elsewhere": 0
+        }
+      ],
+      "total_seconds": 151303.04,
+      "total_xp": 273756,
+      "final_intermediates": {},
+      "seconds_by_activity": {
+        "Crafting": 64682.0,
+        "Woodcutting": 31459.0,
+        "GP income": 47.04,
+        "Smithing": 55115.0
+      },
+      "raw_materials": {
+        "Flax": 10551,
+        "BucketofSand": 22046,
+        "Stick": 10357
+      },
+      "actions": {
+        "Bowstring": 194,
+        "MoltenGlass": 22046,
+        "UnpoweredOrb": 128,
+        "EmptyVial": 474,
+        "String": 10357,
+        "GlassJar": 10357,
+        "BasicButterflyKit": 10357
+      },
+      "outputs": {
+        "Bowstring": 194,
+        "UnpoweredOrb": 128,
+        "EmptyVial": 9480,
+        "BasicButterflyKit": 10357
+      },
+      "xp_by_skill": {
+        "Crafting": 273756,
+        "Smithing": 44092
+      },
+      "shop_gp": 110230,
+      "output_sale_gp": 176926,
+      "gp_earned_elsewhere": 196,
+      "wallet_after": 66892,
+      "condition": "Use Woodcutting 20 and Smithing 2. Skip all ore and hides."
+    },
+    "magic_cow": {
+      "stages": [
+        {
+          "actions": {
+            "Leather": 14,
+            "LeatherVambraces": 27
+          },
+          "raw_materials": {
+            "Cowhide": 14
+          },
+          "intermediate_stock": {
+            "Leather": 1
+          },
+          "seconds_by_activity": {
+            "Crafting": 136.0,
+            "Combat": 76.53333333333333,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 177
+          },
+          "outputs": {
+            "LeatherVambraces": 27
+          },
+          "shop_gp": 0,
+          "output_sale_gp": 135,
+          "seconds_excluding_gp": 212.53333333333333,
+          "start_level": 1,
+          "end_level": 3,
+          "recipe": "LeatherVambraces",
+          "start_xp": 0,
+          "end_xp": 177,
+          "target_xp": 174,
+          "total_seconds": 212.53333333333333,
+          "effective_xp_per_hour": 2998.1179422835635,
+          "final_batches": 27,
+          "starting_intermediates": {},
+          "wallet_before": 0,
+          "wallet_after": 135,
+          "gp_earned_elsewhere": 0
+        },
+        {
+          "actions": {
+            "Leather": 32,
+            "LeatherBoots": 64
+          },
+          "raw_materials": {
+            "Cowhide": 32
+          },
+          "intermediate_stock": {
+            "Leather": 1
+          },
+          "seconds_by_activity": {
+            "Crafting": 320.0,
+            "Combat": 174.93333333333334,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 480
+          },
+          "outputs": {
+            "LeatherBoots": 64
+          },
+          "shop_gp": 0,
+          "output_sale_gp": 384,
+          "seconds_excluding_gp": 494.93333333333334,
+          "start_level": 3,
+          "end_level": 7,
+          "recipe": "LeatherBoots",
+          "start_xp": 177,
+          "end_xp": 657,
+          "target_xp": 650,
+          "total_seconds": 494.93333333333334,
+          "effective_xp_per_hour": 3491.3793103448274,
+          "final_batches": 64,
+          "starting_intermediates": {
+            "Leather": 1
+          },
+          "wallet_before": 135,
+          "wallet_after": 519,
+          "gp_earned_elsewhere": 0
+        },
+        {
+          "actions": {
+            "Leather": 51,
+            "LeatherShield": 51
+          },
+          "raw_materials": {
+            "Cowhide": 51
+          },
+          "intermediate_stock": {
+            "Leather": 1
+          },
+          "seconds_by_activity": {
+            "Crafting": 408.0,
+            "Combat": 278.8,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 714
+          },
+          "outputs": {
+            "LeatherShield": 51
+          },
+          "shop_gp": 0,
+          "output_sale_gp": 612,
+          "seconds_excluding_gp": 686.8,
+          "start_level": 7,
+          "end_level": 11,
+          "recipe": "LeatherShield",
+          "start_xp": 657,
+          "end_xp": 1371,
+          "target_xp": 1358,
+          "total_seconds": 686.8,
+          "effective_xp_per_hour": 3742.574257425743,
+          "final_batches": 51,
+          "starting_intermediates": {
+            "Leather": 1
+          },
+          "wallet_before": 519,
+          "wallet_after": 1131,
+          "gp_earned_elsewhere": 0
+        },
+        {
+          "actions": {
+            "Leather": 76,
+            "LeatherBody": 38
+          },
+          "raw_materials": {
+            "Cowhide": 76
+          },
+          "intermediate_stock": {
+            "Leather": 1
+          },
+          "seconds_by_activity": {
+            "Crafting": 532.0,
+            "Combat": 415.4666666666667,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 1064
+          },
+          "outputs": {
+            "LeatherBody": 38
+          },
+          "shop_gp": 0,
+          "output_sale_gp": 988,
+          "seconds_excluding_gp": 947.4666666666667,
+          "start_level": 11,
+          "end_level": 15,
+          "recipe": "LeatherBody",
+          "start_xp": 1371,
+          "end_xp": 2435,
+          "target_xp": 2410,
+          "total_seconds": 947.4666666666667,
+          "effective_xp_per_hour": 4042.780748663102,
+          "final_batches": 38,
+          "starting_intermediates": {
+            "Leather": 1
+          },
+          "wallet_before": 1131,
+          "wallet_after": 2119,
+          "gp_earned_elsewhere": 0
+        },
+        {
+          "actions": {
+            "Leather": 58,
+            "HardLeatherVambraces": 29
+          },
+          "raw_materials": {
+            "Cowhide": 58
+          },
+          "intermediate_stock": {
+            "Leather": 1
+          },
+          "seconds_by_activity": {
+            "Crafting": 290.0,
+            "Combat": 317.06666666666666,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 696
+          },
+          "outputs": {
+            "HardLeatherVambraces": 29
+          },
+          "shop_gp": 0,
+          "output_sale_gp": 1102,
+          "seconds_excluding_gp": 607.0666666666666,
+          "start_level": 15,
+          "end_level": 17,
+          "recipe": "HardLeatherVambraces",
+          "start_xp": 2435,
+          "end_xp": 3131,
+          "target_xp": 3115,
+          "total_seconds": 607.0666666666666,
+          "effective_xp_per_hour": 4127.388535031848,
+          "final_batches": 29,
+          "starting_intermediates": {
+            "Leather": 1
+          },
+          "wallet_before": 2119,
+          "wallet_after": 3221,
+          "gp_earned_elsewhere": 0
+        },
+        {
+          "actions": {
+            "Leather": 32,
+            "HardLeatherCowl": 13
+          },
+          "raw_materials": {
+            "Cowhide": 32
+          },
+          "intermediate_stock": {},
+          "seconds_by_activity": {
+            "Crafting": 168.0,
+            "Combat": 174.93333333333334,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 421
+          },
+          "outputs": {
+            "HardLeatherCowl": 13
+          },
+          "shop_gp": 0,
+          "output_sale_gp": 650,
+          "seconds_excluding_gp": 342.93333333333334,
+          "start_level": 17,
+          "end_level": 18,
+          "recipe": "HardLeatherCowl",
+          "start_xp": 3131,
+          "end_xp": 3552,
+          "target_xp": 3523,
+          "total_seconds": 342.93333333333334,
+          "effective_xp_per_hour": 4419.517884914463,
+          "final_batches": 13,
+          "starting_intermediates": {
+            "Leather": 1
+          },
+          "wallet_before": 3221,
+          "wallet_after": 3871,
+          "gp_earned_elsewhere": 0
+        },
+        {
+          "actions": {
+            "Leather": 70,
+            "HardLeatherShield": 28
+          },
+          "raw_materials": {
+            "Cowhide": 70
+          },
+          "intermediate_stock": {},
+          "seconds_by_activity": {
+            "Crafting": 364.0,
+            "Combat": 382.6666666666667,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 938
+          },
+          "outputs": {
+            "HardLeatherShield": 28
+          },
+          "shop_gp": 0,
+          "output_sale_gp": 1400,
+          "seconds_excluding_gp": 746.6666666666667,
+          "start_level": 18,
+          "end_level": 20,
+          "recipe": "HardLeatherShield",
+          "start_xp": 3552,
+          "end_xp": 4490,
+          "target_xp": 4470,
+          "total_seconds": 746.6666666666667,
+          "effective_xp_per_hour": 4522.499999999999,
+          "final_batches": 28,
+          "starting_intermediates": {},
+          "wallet_before": 3871,
+          "wallet_after": 5271,
+          "gp_earned_elsewhere": 0
+        },
+        {
+          "actions": {
+            "String": 2194,
+            "MoltenGlass": 4388,
+            "GlassJar": 2194,
+            "BasicButterflyKit": 2194
+          },
+          "raw_materials": {
+            "Stick": 2194,
+            "Flax": 2194,
+            "BucketofSand": 4388
+          },
+          "intermediate_stock": {},
+          "seconds_by_activity": {
+            "Crafting": 13164.0,
+            "Smithing": 10970.0,
+            "Woodcutting": 6582.0,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 57044,
+            "Smithing": 8776
+          },
+          "outputs": {
+            "BasicButterflyKit": 2194
+          },
+          "shop_gp": 21940,
+          "output_sale_gp": 35104,
+          "seconds_excluding_gp": 30716.0,
+          "start_level": 20,
+          "end_level": 45,
+          "recipe": "BasicButterflyKit",
+          "start_xp": 4490,
+          "end_xp": 61534,
+          "target_xp": 61510,
+          "total_seconds": 30716.0,
+          "effective_xp_per_hour": 6685.714285714286,
+          "final_batches": 2194,
+          "starting_intermediates": {},
+          "wallet_before": 5271,
+          "wallet_after": 18435,
+          "gp_earned_elsewhere": 0
+        },
+        {
+          "actions": {
+            "Leather": 328,
+            "SteelBar": 328,
+            "ChainmailBody": 82
+          },
+          "raw_materials": {
+            "Cowhide": 328,
+            "IronOre": 328,
+            "Coal": 328
+          },
+          "intermediate_stock": {},
+          "seconds_by_activity": {
+            "Crafting": 1968.0,
+            "Smithing": 820.0,
+            "Combat": 1793.0666666666666,
+            "Mining": 2720.6914939199996,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 13612,
+            "Smithing": 2296
+          },
+          "outputs": {
+            "ChainmailBody": 82
+          },
+          "shop_gp": 0,
+          "output_sale_gp": 18450,
+          "seconds_excluding_gp": 7301.758160586666,
+          "start_level": 45,
+          "end_level": 47,
+          "recipe": "ChainmailBody",
+          "start_xp": 61534,
+          "end_xp": 75146,
+          "target_xp": 75126,
+          "total_seconds": 7301.758160586666,
+          "effective_xp_per_hour": 6711.150783452241,
+          "final_batches": 82,
+          "starting_intermediates": {},
+          "wallet_before": 18435,
+          "wallet_after": 36885,
+          "gp_earned_elsewhere": 0
+        },
+        {
+          "actions": {
+            "SilverBar": 1660,
+            "Ruby": 1660,
+            "SilverRubyRing": 1660
+          },
+          "raw_materials": {
+            "SilverOre": 1660,
+            "UncutRuby": 1660
+          },
+          "intermediate_stock": {},
+          "seconds_by_activity": {
+            "Smithing": 4150.0,
+            "Crafting": 19920.0,
+            "Mining": 39997.82643845459,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Smithing": 8300,
+            "Crafting": 149400
+          },
+          "outputs": {
+            "SilverRubyRing": 1660
+          },
+          "shop_gp": 0,
+          "output_sale_gp": 366860,
+          "seconds_excluding_gp": 64067.82643845459,
+          "start_level": 47,
+          "end_level": 58,
+          "recipe": "SilverRubyRing",
+          "start_xp": 75146,
+          "end_xp": 224546,
+          "target_xp": 224464,
+          "total_seconds": 64067.82643845459,
+          "effective_xp_per_hour": 8394.85323443374,
+          "final_batches": 1660,
+          "starting_intermediates": {},
+          "wallet_before": 36885,
+          "wallet_after": 403745,
+          "gp_earned_elsewhere": 0
+        },
+        {
+          "actions": {
+            "GoldBar": 417,
+            "Ruby": 417,
+            "GoldRubyRing": 417
+          },
+          "raw_materials": {
+            "GoldOre": 417,
+            "UncutRuby": 417
+          },
+          "intermediate_stock": {},
+          "seconds_by_activity": {
+            "Smithing": 1042.5,
+            "Crafting": 5004.0,
+            "Mining": 10443.917927470735,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Smithing": 3753,
+            "Crafting": 49206
+          },
+          "outputs": {
+            "GoldRubyRing": 417
+          },
+          "shop_gp": 0,
+          "output_sale_gp": 110088,
+          "seconds_excluding_gp": 16490.417927470735,
+          "start_level": 58,
+          "end_level": 60,
+          "recipe": "GoldRubyRing",
+          "start_xp": 224546,
+          "end_xp": 273752,
+          "target_xp": 273740,
+          "total_seconds": 16490.417927470735,
+          "effective_xp_per_hour": 10742.09281893983,
+          "final_batches": 417,
+          "starting_intermediates": {},
+          "wallet_before": 403745,
+          "wallet_after": 513833,
+          "gp_earned_elsewhere": 0
+        }
+      ],
+      "total_seconds": 122614.40252651199,
+      "total_xp": 273752,
+      "final_intermediates": {},
+      "seconds_by_activity": {
+        "Crafting": 42274.0,
+        "Combat": 3613.4666666666667,
+        "GP income": 0.0,
+        "Smithing": 16982.5,
+        "Woodcutting": 6582.0,
+        "Mining": 53162.435859845325
+      },
+      "raw_materials": {
+        "Cowhide": 661,
+        "Stick": 2194,
+        "Flax": 2194,
+        "BucketofSand": 4388,
+        "IronOre": 328,
+        "Coal": 328,
+        "SilverOre": 1660,
+        "UncutRuby": 2077,
+        "GoldOre": 417
+      },
+      "actions": {
+        "Leather": 661,
+        "LeatherVambraces": 27,
+        "LeatherBoots": 64,
+        "LeatherShield": 51,
+        "LeatherBody": 38,
+        "HardLeatherVambraces": 29,
+        "HardLeatherCowl": 13,
+        "HardLeatherShield": 28,
+        "String": 2194,
+        "MoltenGlass": 4388,
+        "GlassJar": 2194,
+        "BasicButterflyKit": 2194,
+        "SteelBar": 328,
+        "ChainmailBody": 82,
+        "SilverBar": 1660,
+        "Ruby": 2077,
+        "SilverRubyRing": 1660,
+        "GoldBar": 417,
+        "GoldRubyRing": 417
+      },
+      "outputs": {
+        "LeatherVambraces": 27,
+        "LeatherBoots": 64,
+        "LeatherShield": 51,
+        "LeatherBody": 38,
+        "HardLeatherVambraces": 29,
+        "HardLeatherCowl": 13,
+        "HardLeatherShield": 28,
+        "BasicButterflyKit": 2194,
+        "ChainmailBody": 82,
+        "SilverRubyRing": 1660,
+        "GoldRubyRing": 417
+      },
+      "xp_by_skill": {
+        "Crafting": 273752,
+        "Smithing": 23125
+      },
+      "shop_gp": 21940,
+      "output_sale_gp": 535773,
+      "gp_earned_elsewhere": 0,
+      "wallet_after": 513833,
+      "condition": "Magic Cow supplies all Cowhide at an assumed 20 seconds per kill cycle. Ignore cash and coproducts from combat."
+    },
+    "passive_wool": {
+      "stages": [
+        {
+          "actions": {
+            "Leather": 3690,
+            "SteelBar": 2460,
+            "ChainmailShield": 1230
+          },
+          "raw_materials": {
+            "Cowhide": 3690,
+            "IronOre": 2460,
+            "Coal": 2460
+          },
+          "intermediate_stock": {
+            "Leather": 1
+          },
+          "seconds_by_activity": {
+            "Crafting": 22140.0,
+            "Smithing": 6150.0,
+            "Mining": 20405.1862044,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 125460,
+            "Smithing": 17220
+          },
+          "outputs": {
+            "ChainmailShield": 1230
+          },
+          "shop_gp": 147600,
+          "output_sale_gp": 174660,
+          "seconds_excluding_gp": 48695.1862044,
+          "start_level": 41,
+          "end_level": 55,
+          "recipe": "ChainmailShield",
+          "start_xp": 41212,
+          "end_xp": 166672,
+          "target_xp": 166634,
+          "total_seconds": 48695.1862044,
+          "effective_xp_per_hour": 9275.1673256604,
+          "final_batches": 1230,
+          "starting_intermediates": {
+            "Leather": 1
+          },
+          "wallet_before": 13579,
+          "wallet_after": 40639,
+          "gp_earned_elsewhere": 0
+        },
+        {
+          "actions": {
+            "Rope": 523,
+            "ReinforcedString": 1045,
+            "MoltenGlass": 3134,
+            "GlassJar": 1567,
+            "ReinforcedButterflyKit": 1567
+          },
+          "raw_materials": {
+            "Stick": 1567,
+            "Wool": 1046,
+            "Flax": 3135,
+            "BucketofSand": 3134
+          },
+          "intermediate_stock": {
+            "Leather": 1,
+            "Rope": 2,
+            "ReinforcedString": 1
+          },
+          "seconds_by_activity": {
+            "Crafting": 12538.0,
+            "Smithing": 7835.0,
+            "Woodcutting": 6270.0,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 107082,
+            "Smithing": 6268
+          },
+          "outputs": {
+            "ReinforcedButterflyKit": 1567
+          },
+          "shop_gp": 15670,
+          "output_sale_gp": 103422,
+          "seconds_excluding_gp": 26643.0,
+          "start_level": 55,
+          "end_level": 60,
+          "recipe": "ReinforcedButterflyKit",
+          "start_xp": 166672,
+          "end_xp": 273754,
+          "target_xp": 273740,
+          "total_seconds": 26643.0,
+          "effective_xp_per_hour": 14468.911158653305,
+          "final_batches": 1567,
+          "starting_intermediates": {
+            "Leather": 1
+          },
+          "wallet_before": 40639,
+          "wallet_after": 128391,
+          "gp_earned_elsewhere": 0
+        }
+      ],
+      "total_seconds": 96555.4350573,
+      "total_xp": 273754,
+      "final_intermediates": {
+        "Leather": 1,
+        "Rope": 2,
+        "ReinforcedString": 1
+      },
+      "seconds_by_activity": {
+        "Crafting": 46546.0,
+        "GP income": 1943.76,
+        "Smithing": 16467.5,
+        "Woodcutting": 6657.0,
+        "Mining": 24941.175057300003
+      },
+      "raw_materials": {
+        "Cowhide": 5216,
+        "Stick": 1696,
+        "Flax": 3264,
+        "BucketofSand": 3392,
+        "IronOre": 3195,
+        "Coal": 2765,
+        "Wool": 1046
+      },
+      "actions": {
+        "Leather": 5216,
+        "LeatherVambraces": 27,
+        "LeatherBoots": 64,
+        "LeatherShield": 51,
+        "LeatherBody": 38,
+        "HardLeatherVambraces": 29,
+        "HardLeatherCowl": 13,
+        "HardLeatherShield": 28,
+        "String": 129,
+        "MoltenGlass": 3392,
+        "GlassJar": 1696,
+        "BasicButterflyKit": 129,
+        "IronBar": 430,
+        "StuddedLeatherVambraces": 58,
+        "StuddedLeatherBoots": 372,
+        "SteelBar": 2765,
+        "ChainmailVambraces": 86,
+        "ChainmailBoots": 219,
+        "ChainmailShield": 1230,
+        "Rope": 523,
+        "ReinforcedString": 1045,
+        "ReinforcedButterflyKit": 1567
+      },
+      "outputs": {
+        "LeatherVambraces": 27,
+        "LeatherBoots": 64,
+        "LeatherShield": 51,
+        "LeatherBody": 38,
+        "HardLeatherVambraces": 29,
+        "HardLeatherCowl": 13,
+        "HardLeatherShield": 28,
+        "BasicButterflyKit": 129,
+        "StuddedLeatherVambraces": 58,
+        "StuddedLeatherBoots": 372,
+        "ChainmailVambraces": 86,
+        "ChainmailBoots": 219,
+        "ChainmailShield": 1230,
+        "ReinforcedButterflyKit": 1567
+      },
+      "xp_by_skill": {
+        "Crafting": 273754,
+        "Smithing": 27859
+      },
+      "shop_gp": 225600,
+      "output_sale_gp": 345892,
+      "gp_earned_elsewhere": 8099,
+      "wallet_after": 128391,
+      "condition": "Wool is available by Crafting 55 without blocking the route.",
+      "shared_prefix": {
+        "route": "recommended",
+        "stage_count": 12
+      }
+    },
+    "surplus_elk_hide": {
+      "stages": [
+        {
+          "actions": {
+            "Leather": 3690,
+            "SteelBar": 2460,
+            "ChainmailShield": 1230
+          },
+          "raw_materials": {
+            "Cowhide": 3690,
+            "IronOre": 2460,
+            "Coal": 2460
+          },
+          "intermediate_stock": {
+            "Leather": 1
+          },
+          "seconds_by_activity": {
+            "Crafting": 22140.0,
+            "Smithing": 6150.0,
+            "Mining": 20405.1862044,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 125460,
+            "Smithing": 17220
+          },
+          "outputs": {
+            "ChainmailShield": 1230
+          },
+          "shop_gp": 147600,
+          "output_sale_gp": 174660,
+          "seconds_excluding_gp": 48695.1862044,
+          "start_level": 41,
+          "end_level": 55,
+          "recipe": "ChainmailShield",
+          "start_xp": 41212,
+          "end_xp": 166672,
+          "target_xp": 166634,
+          "total_seconds": 48695.1862044,
+          "effective_xp_per_hour": 9275.1673256604,
+          "final_batches": 1230,
+          "starting_intermediates": {
+            "Leather": 1
+          },
+          "wallet_before": 13579,
+          "wallet_after": 40639,
+          "gp_earned_elsewhere": 0
+        },
+        {
+          "actions": {
+            "ElkLeather": 173,
+            "ElkLeatherVambraces": 345
+          },
+          "raw_materials": {
+            "Cowhide": 173,
+            "ElkHide": 346
+          },
+          "intermediate_stock": {
+            "Leather": 1,
+            "ElkLeather": 1
+          },
+          "seconds_by_activity": {
+            "Crafting": 4486.0,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 36591
+          },
+          "outputs": {
+            "ElkLeatherVambraces": 345
+          },
+          "shop_gp": 6920,
+          "output_sale_gp": 55890,
+          "seconds_excluding_gp": 4486.0,
+          "start_level": 55,
+          "end_level": 57,
+          "recipe": "ElkLeatherVambraces",
+          "start_xp": 166672,
+          "end_xp": 203263,
+          "target_xp": 203252,
+          "total_seconds": 4486.0,
+          "effective_xp_per_hour": 29364.15514935354,
+          "final_batches": 345,
+          "starting_intermediates": {
+            "Leather": 1
+          },
+          "wallet_before": 40639,
+          "wallet_after": 89609,
+          "gp_earned_elsewhere": 0
+        },
+        {
+          "actions": {
+            "ElkLeather": 320,
+            "ElkLeatherBoots": 641
+          },
+          "raw_materials": {
+            "Cowhide": 320,
+            "ElkHide": 640
+          },
+          "intermediate_stock": {
+            "Leather": 1
+          },
+          "seconds_by_activity": {
+            "Crafting": 8332.0,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 70489
+          },
+          "outputs": {
+            "ElkLeatherBoots": 641
+          },
+          "shop_gp": 12800,
+          "output_sale_gp": 103842,
+          "seconds_excluding_gp": 8332.0,
+          "start_level": 57,
+          "end_level": 60,
+          "recipe": "ElkLeatherBoots",
+          "start_xp": 203263,
+          "end_xp": 273752,
+          "target_xp": 273740,
+          "total_seconds": 8332.0,
+          "effective_xp_per_hour": 30456.1209793567,
+          "final_batches": 641,
+          "starting_intermediates": {
+            "Leather": 1,
+            "ElkLeather": 1
+          },
+          "wallet_before": 89609,
+          "wallet_after": 180651,
+          "gp_earned_elsewhere": 0
+        }
+      ],
+      "total_seconds": 82730.4350573,
+      "total_xp": 273752,
+      "final_intermediates": {
+        "Leather": 1
+      },
+      "seconds_by_activity": {
+        "Crafting": 46826.0,
+        "GP income": 1943.76,
+        "Smithing": 8632.5,
+        "Woodcutting": 387.0,
+        "Mining": 24941.175057300003
+      },
+      "raw_materials": {
+        "Cowhide": 5709,
+        "Stick": 129,
+        "Flax": 129,
+        "BucketofSand": 258,
+        "IronOre": 3195,
+        "Coal": 2765,
+        "ElkHide": 986
+      },
+      "actions": {
+        "Leather": 5216,
+        "LeatherVambraces": 27,
+        "LeatherBoots": 64,
+        "LeatherShield": 51,
+        "LeatherBody": 38,
+        "HardLeatherVambraces": 29,
+        "HardLeatherCowl": 13,
+        "HardLeatherShield": 28,
+        "String": 129,
+        "MoltenGlass": 258,
+        "GlassJar": 129,
+        "BasicButterflyKit": 129,
+        "IronBar": 430,
+        "StuddedLeatherVambraces": 58,
+        "StuddedLeatherBoots": 372,
+        "SteelBar": 2765,
+        "ChainmailVambraces": 86,
+        "ChainmailBoots": 219,
+        "ChainmailShield": 1230,
+        "ElkLeather": 493,
+        "ElkLeatherVambraces": 345,
+        "ElkLeatherBoots": 641
+      },
+      "outputs": {
+        "LeatherVambraces": 27,
+        "LeatherBoots": 64,
+        "LeatherShield": 51,
+        "LeatherBody": 38,
+        "HardLeatherVambraces": 29,
+        "HardLeatherCowl": 13,
+        "HardLeatherShield": 28,
+        "BasicButterflyKit": 129,
+        "StuddedLeatherVambraces": 58,
+        "StuddedLeatherBoots": 372,
+        "ChainmailVambraces": 86,
+        "ChainmailBoots": 219,
+        "ChainmailShield": 1230,
+        "ElkLeatherVambraces": 345,
+        "ElkLeatherBoots": 641
+      },
+      "xp_by_skill": {
+        "Crafting": 273752,
+        "Smithing": 21591
+      },
+      "shop_gp": 229650,
+      "output_sale_gp": 402202,
+      "gp_earned_elsewhere": 8099,
+      "wallet_after": 180651,
+      "condition": "Elk Hide is available by Crafting 55 without blocking the route.",
+      "shared_prefix": {
+        "route": "recommended",
+        "stage_count": 12
+      }
+    },
+    "surplus_nightreed": {
+      "stages": [
+        {
+          "actions": {
+            "Leather": 597,
+            "SteelBar": 398,
+            "ChainmailShield": 199
+          },
+          "raw_materials": {
+            "Cowhide": 597,
+            "IronOre": 398,
+            "Coal": 398
+          },
+          "intermediate_stock": {
+            "Leather": 1
+          },
+          "seconds_by_activity": {
+            "Crafting": 3582.0,
+            "Smithing": 995.0,
+            "Mining": 3301.32687372,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 20298,
+            "Smithing": 2786
+          },
+          "outputs": {
+            "ChainmailShield": 199
+          },
+          "shop_gp": 23880,
+          "output_sale_gp": 28258,
+          "seconds_excluding_gp": 7878.32687372,
+          "start_level": 41,
+          "end_level": 45,
+          "recipe": "ChainmailShield",
+          "start_xp": 41212,
+          "end_xp": 61510,
+          "target_xp": 61510,
+          "total_seconds": 7878.32687372,
+          "effective_xp_per_hour": 9275.1673256604,
+          "final_batches": 199,
+          "starting_intermediates": {
+            "Leather": 1
+          },
+          "wallet_before": 13579,
+          "wallet_after": 17957,
+          "gp_earned_elsewhere": 0
+        },
+        {
+          "actions": {
+            "NightreedBraid": 13580
+          },
+          "raw_materials": {
+            "Nightreed": 13580
+          },
+          "intermediate_stock": {
+            "Leather": 1
+          },
+          "seconds_by_activity": {
+            "Crafting": 54320.0,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Crafting": 162960
+          },
+          "outputs": {
+            "NightreedBraid": 40740
+          },
+          "shop_gp": 0,
+          "output_sale_gp": 162960,
+          "seconds_excluding_gp": 54320.0,
+          "start_level": 45,
+          "end_level": 58,
+          "recipe": "NightreedBraid",
+          "start_xp": 61510,
+          "end_xp": 224470,
+          "target_xp": 224464,
+          "total_seconds": 54320.0,
+          "effective_xp_per_hour": 10800.0,
+          "final_batches": 13580,
+          "starting_intermediates": {
+            "Leather": 1
+          },
+          "wallet_before": 17957,
+          "wallet_after": 180917,
+          "gp_earned_elsewhere": 0
+        },
+        {
+          "actions": {
+            "GoldBar": 418,
+            "Ruby": 418,
+            "GoldRubyRing": 418
+          },
+          "raw_materials": {
+            "GoldOre": 418,
+            "UncutRuby": 418
+          },
+          "intermediate_stock": {
+            "Leather": 1
+          },
+          "seconds_by_activity": {
+            "Smithing": 1045.0,
+            "Crafting": 5016.0,
+            "Mining": 10468.963294203279,
+            "GP income": 0.0
+          },
+          "xp_by_skill": {
+            "Smithing": 3762,
+            "Crafting": 49324
+          },
+          "outputs": {
+            "GoldRubyRing": 418
+          },
+          "shop_gp": 0,
+          "output_sale_gp": 110352,
+          "seconds_excluding_gp": 16529.963294203277,
+          "start_level": 58,
+          "end_level": 60,
+          "recipe": "GoldRubyRing",
+          "start_xp": 224470,
+          "end_xp": 273794,
+          "target_xp": 273740,
+          "total_seconds": 16529.963294203277,
+          "effective_xp_per_hour": 10742.092818939831,
+          "final_batches": 418,
+          "starting_intermediates": {
+            "Leather": 1
+          },
+          "wallet_before": 180917,
+          "wallet_after": 291269,
+          "gp_earned_elsewhere": 0
+        }
+      ],
+      "total_seconds": 99945.53902082329,
+      "total_xp": 273794,
+      "final_intermediates": {
+        "Leather": 1
+      },
+      "seconds_by_activity": {
+        "Crafting": 74786.0,
+        "GP income": 1943.76,
+        "Smithing": 4522.5,
+        "Woodcutting": 387.0,
+        "Mining": 18306.279020823276
+      },
+      "raw_materials": {
+        "Cowhide": 2123,
+        "Stick": 129,
+        "Flax": 129,
+        "BucketofSand": 258,
+        "IronOre": 1133,
+        "Coal": 703,
+        "Nightreed": 13580,
+        "GoldOre": 418,
+        "UncutRuby": 418
+      },
+      "actions": {
+        "Leather": 2123,
+        "LeatherVambraces": 27,
+        "LeatherBoots": 64,
+        "LeatherShield": 51,
+        "LeatherBody": 38,
+        "HardLeatherVambraces": 29,
+        "HardLeatherCowl": 13,
+        "HardLeatherShield": 28,
+        "String": 129,
+        "MoltenGlass": 258,
+        "GlassJar": 129,
+        "BasicButterflyKit": 129,
+        "IronBar": 430,
+        "StuddedLeatherVambraces": 58,
+        "StuddedLeatherBoots": 372,
+        "SteelBar": 703,
+        "ChainmailVambraces": 86,
+        "ChainmailBoots": 219,
+        "ChainmailShield": 199,
+        "NightreedBraid": 13580,
+        "GoldBar": 418,
+        "Ruby": 418,
+        "GoldRubyRing": 418
+      },
+      "outputs": {
+        "LeatherVambraces": 27,
+        "LeatherBoots": 64,
+        "LeatherShield": 51,
+        "LeatherBody": 38,
+        "HardLeatherVambraces": 29,
+        "HardLeatherCowl": 13,
+        "HardLeatherShield": 28,
+        "BasicButterflyKit": 129,
+        "StuddedLeatherVambraces": 58,
+        "StuddedLeatherBoots": 372,
+        "ChainmailVambraces": 86,
+        "ChainmailBoots": 219,
+        "ChainmailShield": 199,
+        "NightreedBraid": 40740,
+        "GoldRubyRing": 418
+      },
+      "xp_by_skill": {
+        "Crafting": 273794,
+        "Smithing": 10919
+      },
+      "shop_gp": 86210,
+      "output_sale_gp": 369380,
+      "gp_earned_elsewhere": 8099,
+      "wallet_after": 291269,
+      "condition": "Nightreed is available by Crafting 45 without blocking the route.",
+      "shared_prefix": {
+        "route": "recommended",
+        "stage_count": 12
+      }
+    }
+  },
+  "break_even": {
+    "wool_seconds_per_unit_vs_recommended_finish": 11.791832167268907,
+    "elk_hide_seconds_per_unit_vs_recommended_finish": 26.530686051686896,
+    "nightreed_seconds_per_unit_vs_recommended_finish": 0.6586268397231215,
+    "seconds_saved_switching_to_studded_shield_at_31": 37.538179299997864
+  },
+  "upgrades": {
+    "CraftingStationI": {
+      "level": 5,
+      "gp": 2000,
+      "normal_logs": 50,
+      "skip_step_chance": 0.03,
+      "crafting_seconds_saved_if_bought_at_level_7": 797.6243682342053,
+      "seconds_to_fund_and_gather_at_base": 630.0
+    }
+  },
+  "sources": [
+    {
+      "title": "Steam public branch",
+      "url": "https://steamdb.info/app/3218350/depots/#branches",
+      "steam_build": 27079290,
+      "accessed_on": "2026-12-05",
+      "scope": "Public Steam build and release date."
+    },
+    {
+      "title": "v0.11.8-alpha patch notes",
+      "url": "https://steamdb.info/patchnotes/27079290/",
+      "steam_build": 27079290,
+      "accessed_on": "2026-12-05",
+      "scope": "Release notes, including the Crafting subcategory UI fix and Thieving Fortune fix."
+    },
+    {
+      "title": "Crafting calculator",
+      "url": "https://melvor2.com/calculators/crafting/",
+      "steam_build": 26886380,
+      "accessed_on": "2026-12-05",
+      "scope": "Recipe and step cross-check. The installed build supplies the inputs."
+    },
+    {
+      "title": "XP table",
+      "url": "https://melvor2.com/xp-table/",
+      "steam_build": 26886380,
+      "accessed_on": "2026-12-05",
+      "scope": "Cross-check of the installed standard XP curve through level 60."
+    },
+    {
+      "title": "Cowhide",
+      "url": "https://melvor2.com/items/cowhide/",
+      "steam_build": 26886380,
+      "accessed_on": "2026-12-05",
+      "scope": "Shop, Hunting, Ranching, combat and Thieving sources."
+    },
+    {
+      "title": "Bucket of Sand",
+      "url": "https://db.melvor.aevv.net/item/BucketofSand",
+      "steam_build": 26886380,
+      "accessed_on": "2026-12-05",
+      "scope": "Shop price, Molten Glass and Craftsman loot."
+    },
+    {
+      "title": "Magic Cow",
+      "url": "https://melvor2.com/monsters/magic-cow/",
+      "steam_build": 26886380,
+      "accessed_on": "2026-12-05",
+      "scope": "Where to fight it and drop-table cross-check."
+    },
+    {
+      "title": "Elk Hide",
+      "url": "https://melvor2.com/items/elk-hide/",
+      "steam_build": 26724394,
+      "accessed_on": "2026-12-05",
+      "scope": "Hunting, Ranching, combat and Thieving sources."
+    },
+    {
+      "title": "Wool",
+      "url": "https://melvor2.com/items/wool/",
+      "steam_build": 26724394,
+      "accessed_on": "2026-12-05",
+      "scope": "Sheep and Thieving sources."
+    },
+    {
+      "title": "Nightreed",
+      "url": "https://melvor2.com/items/nightreed/",
+      "steam_build": 26724394,
+      "accessed_on": "2026-12-05",
+      "scope": "Farming and combat sources."
+    },
+    {
+      "title": "Nightreed Seed",
+      "url": "https://melvor2.com/items/nightreed-seed/",
+      "steam_build": 26724394,
+      "accessed_on": "2026-12-05",
+      "scope": "Spitterfish seed source."
+    },
+    {
+      "title": "Crafting Station and shop overview",
+      "url": "https://melvor2.com/guides/melvor-idle-2-crafting-guide/",
+      "steam_build": 26886380,
+      "accessed_on": "2026-12-05",
+      "scope": "Stations and shop exchanges. The installed build supplies the rank gates and effects."
+    }
+  ]
+}

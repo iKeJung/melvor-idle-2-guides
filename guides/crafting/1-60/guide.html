@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Crafting 1–60 in Melvor Idle 2, with materials, full-chain XP rates, and alternatives for different supplies.">
+  <title>Crafting 1–60 · Melvor Idle 2</title>
+  <link rel="stylesheet" href="../../assets/guide.css">
+  <script src="../../assets/guide.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-content">Skip to guide content</a>
+<header class="guide-cover">
+  <div class="guide-wrap">
+    <div class="guide-masthead">
+      <span class="guide-wordmark">Melvor Idle 2</span>
+      <a href="../../index.html">Route library</a>
+    </div>
+    <div class="guide-heading">
+      <div>
+        <h1>Crafting from level 1 to 60</h1>
+        <p class="guide-lead"><strong>Leather armour to 20, Basic Butterfly Kits to 25, studded and chainmail armour to 58, then Gold Ruby Rings to 60.</strong></p>
+        <p class="guide-context">Buy Cowhide at 40 GP and use sales to fund the next batch. This route assumes Woodcutting 20, Mining 47 and Smithing 38 are available when needed.</p>
+      </div>
+      <dl class="guide-facts">
+        <div><dt>Gathering and crafting time</dt><dd>≈ 30 h 15 min</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+<main class="guide-wrap guide-layout">
+  <aside class="guide-sidebar">
+    <p id="guide-contents">On this page</p>
+    <nav aria-labelledby="guide-contents">
+      <a class="guide-primary" href="#route">Recommended route</a>
+      <details class="guide-jump" open>
+        <summary>More sections and files</summary>
+        <div class="guide-secondary">
+          <a href="#materials">Materials</a>
+          <a href="#alternatives">Alternative routes</a>
+          <a href="#adjustments">Adjustments and bonuses</a>
+          <a href="#method">Calculations and comparison</a>
+          <a href="#sources">Sources</a>
+        </div>
+        <div class="guide-resources">
+          <a href="calculations.json">Calculations JSON</a>
+          <button class="print-button" type="button" onclick="window.print()" hidden>Print / save as PDF</button>
+        </div>
+      </details>
+    </nav>
+  </aside>
+  <article class="guide-article" id="guide-content" tabindex="-1">
+    <section id="route">
+      <h2>Recommended route</h2>
+      <p>Use the recipe in each row until you reach the next level shown. The batch counts start at 0 Crafting XP, carry over XP and spare Leather, and include Crafting XP from tanning, making trap parts and cutting gems.</p>
+      <div class="table-wrap table-wrap--wide" role="region" aria-label="Recommended route by level" tabindex="0"><table>
+        <thead><tr><th scope="col">Levels</th><th scope="col">Final recipe</th><th scope="col" class="num">Batches</th><th scope="col" class="num">Effective XP/h</th><th scope="col" class="num">Time</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="level-range">1 → 3</th><td>Leather Vambraces</td><td class="num">27</td><td class="num">2,664</td><td class="num">4 min</td></tr>
+          <tr><th scope="row" class="level-range">3 → 7</th><td>Leather Boots</td><td class="num">64</td><td class="num">3,228</td><td class="num">9 min</td></tr>
+          <tr><th scope="row" class="level-range">7 → 11</th><td>Leather Shield</td><td class="num">51</td><td class="num">3,417</td><td class="num">13 min</td></tr>
+          <tr><th scope="row" class="level-range">11 → 15</th><td>Leather Body</td><td class="num">38</td><td class="num">3,727</td><td class="num">17 min</td></tr>
+          <tr><th scope="row" class="level-range">15 → 17</th><td>Hard Leather Vambraces</td><td class="num">29</td><td class="num">4,282</td><td class="num">10 min</td></tr>
+          <tr><th scope="row" class="level-range">17 → 18</th><td>Hard Leather Cowl</td><td class="num">13</td><td class="num">4,706</td><td class="num">5 min</td></tr>
+          <tr><th scope="row" class="level-range">18 → 20</th><td>Hard Leather Shield</td><td class="num">28</td><td class="num">4,824</td><td class="num">12 min</td></tr>
+          <tr><th scope="row" class="level-range">20 → 25</th><td>Basic Butterfly Kit</td><td class="num">129</td><td class="num">6,686</td><td class="num">30 min</td></tr>
+          <tr><th scope="row" class="level-range">25 → 27</th><td>Studded Leather Vambraces</td><td class="num">58</td><td class="num">6,921</td><td class="num">17 min</td></tr>
+          <tr><th scope="row" class="level-range">27 → 35</th><td>Studded Leather Boots</td><td class="num">372</td><td class="num">7,131</td><td class="num">1 h 46 min</td></tr>
+          <tr><th scope="row" class="level-range">35 → 37</th><td>Chainmail Vambraces</td><td class="num">86</td><td class="num">8,304</td><td class="num">37 min</td></tr>
+          <tr><th scope="row" class="level-range">37 → 41</th><td>Chainmail Boots</td><td class="num">219</td><td class="num">8,722</td><td class="num">1 h 34 min</td></tr>
+          <tr><th scope="row" class="level-range">41 → 58</th><td>Chainmail Shield</td><td class="num">1,797</td><td class="num">9,275</td><td class="num">19 h 46 min</td></tr>
+          <tr><th scope="row" class="level-range">58 → 60</th><td>Gold Ruby Ring</td><td class="num">418</td><td class="num">10,742</td><td class="num">4 h 35 min</td></tr>
+          <tr class="total"><th scope="row" colspan="4">Total with gathering, processing and GP income</th><td class="num">30 h 15 min</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Unlocks and shopping</h3>
+      <ul>
+        <li><strong>Before Crafting 1.</strong> Reach Woodcutting 5 to unlock Crafting and Flax Bush. Buy Cowhide in Shop → Items &amp; Materials → Materials. Use the Leather recipe in Crafting to tan it. One hide gives 2 Leather and 3 Crafting XP.</li>
+        <li><strong>At Crafting 20.</strong> Use Woodcutting 20 for Ambervine Bush and Smithing 2 for Molten Glass. In Crafting, make String and Glass Jars, then combine them with Sticks to make Basic Butterfly Kits.</li>
+        <li><strong>At Crafting 25 and 35.</strong> Use Mining and Smithing 10 for Iron Bars, then 25 for Steel Bars. Tan the Cowhide and add the relevant bars in Crafting. Keep making Studded Leather Boots from 27 to 35. Changing to Studded Leather Shield at 31 saves about 38 seconds in this model.</li>
+        <li><strong>At Crafting 58.</strong> Mine Uncut Ruby from Ruby Vein at Mining 47 and mine Gold Ore at Mining 38. Smelt Gold Bars at Smithing 38 and cut the gems in Crafting, then make Gold Ruby Rings. If either metal or gem is out of reach, keep making Chainmail Shields to 60.</li>
+      </ul>
+      <p><strong>Budget about 8,100 GP of outside income.</strong> Buy Cowhide in batches and sell the finished gear as you go. The first 20 levels use 333 Cowhide worth 13,320 GP before sales. The full route moves 277,970 GP through the shop, mostly funded by selling the route's own output. As a funding example, mining, smelting and selling Steel Daggers from scratch models about 15,650 GP/h with Mining and Smithing 25. The time above prices outside money at 15,000 GP/h, about 32 minutes in total.</p>
+    </section>
+
+    <section id="materials">
+      <h2>Materials by stage</h2>
+      <div class="table-wrap" role="region" aria-label="Raw ingredients and ending XP by stage" tabindex="0"><table>
+        <thead><tr><th scope="col">Levels</th><th scope="col">Raw ingredients to source</th><th scope="col" class="num">Ending Crafting XP</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="level-range">1 → 3</th><td>14 Cowhide</td><td class="num">177</td></tr>
+          <tr><th scope="row" class="level-range">3 → 7</th><td>32 Cowhide</td><td class="num">657</td></tr>
+          <tr><th scope="row" class="level-range">7 → 11</th><td>51 Cowhide</td><td class="num">1,371</td></tr>
+          <tr><th scope="row" class="level-range">11 → 15</th><td>76 Cowhide</td><td class="num">2,435</td></tr>
+          <tr><th scope="row" class="level-range">15 → 17</th><td>58 Cowhide</td><td class="num">3,131</td></tr>
+          <tr><th scope="row" class="level-range">17 → 18</th><td>32 Cowhide</td><td class="num">3,552</td></tr>
+          <tr><th scope="row" class="level-range">18 → 20</th><td>70 Cowhide</td><td class="num">4,490</td></tr>
+          <tr><th scope="row" class="level-range">20 → 25</th><td>129 Sticks, 129 Flax, 258 Buckets of Sand</td><td class="num">7,844</td></tr>
+          <tr><th scope="row" class="level-range">25 → 27</th><td>58 Cowhide, 58 Iron Ore</td><td class="num">9,758</td></tr>
+          <tr><th scope="row" class="level-range">27 → 35</th><td>372 Cowhide, 372 Iron Ore</td><td class="num">22,406</td></tr>
+          <tr><th scope="row" class="level-range">35 → 37</th><td>215 Cowhide, 86 Iron Ore, 86 Coal</td><td class="num">27,523</td></tr>
+          <tr><th scope="row" class="level-range">37 → 41</th><td>548 Cowhide, 219 Iron Ore, 219 Coal</td><td class="num">41,212</td></tr>
+          <tr><th scope="row" class="level-range">41 → 58</th><td>5,391 Cowhide, 3,594 Iron Ore, 3,594 Coal</td><td class="num">224,506</td></tr>
+          <tr><th scope="row" class="level-range">58 → 60</th><td>418 Gold Ore, 418 Uncut Rubies</td><td class="num">273,830</td></tr>
+        </tbody>
+      </table></div>
+      <div class="guide-columns">
+        <div>
+          <h3>Entire route</h3>
+          <ul>
+            <li>Buy or source 6,917 Cowhide.</li>
+            <li>Mine 4,329 Iron Ore and 3,899 Coal. Make 430 Iron Bars and 3,899 Steel Bars.</li>
+            <li>Mine 418 Gold Ore and 418 Uncut Ruby for the final 418 rings.</li>
+            <li>Buy 258 Buckets of Sand. Gather 129 Flax and 129 Sticks for the kits.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Preparing the kits</h3>
+          <ol>
+            <li>Cut Flax Bushes until you have 129 Flax. Those cuts also yield about 65 Sticks. Finish gathering Sticks at Ambervine Bush.</li>
+            <li>Smelt 258 Molten Glass from the sand. Craft 129 Glass Jars and 129 batches of String for 387 String.</li>
+            <li>Craft 129 Basic Butterfly Kits. Keep any you want for Hunting and sell the rest.</li>
+          </ol>
+        </div>
+      </div>
+      <p class="small">Level 60 starts at 273,740 XP. The listed batches reach 273,830 XP with 1 Leather left over. With preservation, doubling or extra XP, stop each recipe at the target level and recalculate the remaining batches from your current XP.</p>
+    </section>
+
+    <section id="alternatives">
+      <h2>Alternative routes</h2>
+      <h3>Keep using chainmail at level 58</h3>
+      <p>For a route that needs only Mining and Smithing 25, make <strong>2,280 Chainmail Shields from 41 to 60</strong>. That stage needs 6,840 Cowhide, 4,560 Iron Ore and 4,560 Coal. Total 1–60 time is <strong>30 h 58 min</strong>, about 43 minutes longer.</p>
+      <h3>Skip hides and ore</h3>
+      <p>With Woodcutting 20 and Smithing 2, use Flax and Bucket of Sand to reach 60. Sell the Bowstrings to fund most of the orb stage and set aside another 196 GP in the zero-bank model. Sell some Packs of Vials or kits to keep buying sand.</p>
+      <div class="table-wrap table-wrap--wide" role="region" aria-label="Route without Cowhide or mined ore" tabindex="0"><table>
+        <thead><tr><th scope="col">Levels</th><th scope="col">Final recipe</th><th scope="col" class="num">Batches</th><th scope="col" class="num">Effective XP/h</th><th scope="col" class="num">Time</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="level-range">1 → 5</th><td>Bowstring</td><td class="num">194</td><td class="num">1,800</td><td class="num">13 min</td></tr>
+          <tr><th scope="row" class="level-range">5 → 10</th><td>Unpowered Orb</td><td class="num">128</td><td class="num">2,189</td><td class="num">21 min</td></tr>
+          <tr><th scope="row" class="level-range">10 → 20</th><td>Pack of Vials</td><td class="num">474</td><td class="num">2,800</td><td class="num">1 h 11 min</td></tr>
+          <tr><th scope="row" class="level-range">20 → 60</th><td>Basic Butterfly Kit</td><td class="num">10,357</td><td class="num">6,686</td><td class="num">40 h 17 min</td></tr>
+          <tr class="total"><th scope="row" colspan="4">Total through level 60</th><td class="num">42 h 02 min</td></tr>
+        </tbody>
+      </table></div>
+      <p>If you prefer a single ingredient after 30, make 342 Basic Butterfly Kits from 20 to 30, then 11,321 batches of Empty Lanterns using 56,605 Molten Glass. That version takes <strong>48 h 41 min</strong> from level 1. Each lantern batch gives 8 lanterns that sell for 48 GP in total against 25 GP for sand.</p>
+      <h3>Use materials you can supply in parallel</h3>
+      <ul>
+        <li><strong>Elk Hide at 55.</strong> With 986 Elk Hide available by level 55, buy 493 Cowhide, tan 986 Elk Leather, make 345 Elk Leather Vambraces to 57 and 641 Elk Leather Boots to 60. The full route takes <strong>22 h 59 min</strong> before any extra hide supply time. It still beats the recommended finish if the hides add less than 26.5 seconds each on average. Wild Elk at Hunting 47 uses an Animal Whistle and a Snare and has a base reward of 4 Elk Hide. Time the complete hunt, including surveying, tracking, failed attempts and trap supplies. A Ranching 55 elk pen also requires a Tame Elk capture. Nightwing and the Locked Ranchers Chest offer incidental hides.</li>
+        <li><strong>Wool at 55.</strong> With 1,046 Wool available by level 55, make 1,567 Reinforced Butterfly Kits using 523 Rope batches, 1,045 Reinforced String batches and 1,567 Glass Jars. Gather 3,135 Flax and 1,567 Sticks and smelt 3,134 Molten Glass. The full route takes <strong>26 h 49 min</strong> with unblocked Wool, and the switch beats the recommended finish below 11.8 seconds of extra supply time per unit of Wool. Sheep have a base yield of 4 Wool per hour per animal at full satisfaction. Crafting Stall at Thieving 55 and Locked Ranchers Chest at 33 can supply Wool and other ingredients, with success and delays depending on the setup.</li>
+        <li><strong>Nightreed at 45.</strong> Nightreed Braid gives 10,800 XP/h with Nightreed ready. Stop making Chainmail Shields at 45. Then 13,580 Nightreed covers 45 to 58, giving a <strong>27 h 46 min</strong> total to 60 before supply delays. Farming 45 yields 200 per healthy plot at base rates, using 3 Nightreed Seeds and 4 h 30 min of growth. The full stage takes 68 base harvests and 204 seeds. Plant ahead and use the harvests that fit the route. The whole substitution can afford only 0.66 s of extra supply time per Nightreed before chainmail wins again.</li>
+      </ul>
+      <p class="small">The optional times assume the supplies are ready while other stages run. Count setup, active gathering and any wait that blocks Crafting. Spitterfish can supply Nightreed Seeds. Cows &amp; Sheep Pasture and Elk Enclosure have separate unlocks and costs.</p>
+      <h3>Get Cowhide outside the shop</h3>
+      <p>Magic Cow in Corrupted Farmlands drops an expected 3.66 Cowhide per kill before combat modifiers. At an assumed 20-second cycle, including respawn and consumable upkeep, the modeled route takes <strong>34 h 04 min</strong>. Use the same leather stages to 20, Basic Butterfly Kits to 45, Chainmail Body to 47, Silver Ruby Ring to 58 and Gold Ruby Ring to 60. This scenario needs 661 Cowhide. Its time depends on your combat setup. Wild Cow at Hunting 5 and cows at Ranching 15 also provide Cowhide. Plan any Ranching yield around production you can overlap with other stages.</p>
+    </section>
+
+    <section id="adjustments">
+      <h2>Adjustments and bonuses</h2>
+      <ul>
+        <li><strong>Crafting Station I.</strong> At Crafting 5, 50 Normal Logs and 2,000 GP buy 3% step skip. In the recommended route, buying it at 7 cuts about 13 minutes from the remaining Crafting actions. Gathering the logs and earning new GP take about 11 minutes at base rates. The benefit is larger if you already have the materials and GP. A one-step recipe such as Leather or Empty Lantern has no step to skip.</li>
+        <li><strong>Later stations.</strong> Station II at 10 adds 2% output doubling. Station III at 25 adds 3% step skip and 2% input preservation. Station IV at 40 adds 3% doubling. Station V at 55 adds 3% step skip. Each requires the preceding station. The route times exclude purchases and bonuses. Doubling on intermediate Leather can reduce the tanning needed and the XP earned from tanning.</li>
+        <li><strong>Mastery Guild and gear.</strong> Apprentice Crafter adds 10% Crafting XP. Journeyman Crafter adds one base output to Leather Tanning recipes. Crafting Gloves I at 40 cost 300 Agility Marks and add 2% doubling. The Craftman's Monocle from the Craftsman in Thieving can shorten Crafting intervals and preserve materials. Count unlock and supply time if you pursue a bonus specifically for this route.</li>
+        <li><strong>Stock and milestones.</strong> Subtract existing inputs before buying or mining. If you already have Leather, gems or String, remove the time and XP of the batch that would have produced them. Cedric's Crafting Counter requires Skilled Crafter. Its glass exchanges grant items through the shop, so use the Crafting recipe when you need Crafting XP.</li>
+      </ul>
+    </section>
+
+    <section id="method">
+      <h2>Calculations and comparison</h2>
+      <p><strong>Effective XP/h = 3,600 × Crafting XP across the chain ÷ total chain seconds.</strong> Intermediates contribute Crafting XP where applicable. The model carries spare ingredients and XP between stages and rounds production to whole batches.</p>
+      <h3>Worked example for one Chainmail Shield</h3>
+      <ol>
+        <li>Buy 3 Cowhide at 40 GP each and tan 6 Leather in 6 seconds for 9 Crafting XP.</li>
+        <li>Mine 2 Iron Ore and 2 Coal in 16.59 seconds on average. The base mining model counts all 1.5-second hits and the guaranteed break when the progress bar fills.</li>
+        <li>Smelt 2 Steel Bars in 5 seconds for 14 Smithing XP. Craft the shield in six 2-second steps for 93 Crafting XP.</li>
+        <li>Sell the shield for 142 GP to fund the next 120 GP of hides. The full chain gives <strong>102 Crafting XP in 39.59 seconds, or about 9,275 XP/h</strong>.</li>
+      </ol>
+      <p>Empty Lantern alone gives 41,400 XP/h when the glass is ready. Add 12.5 seconds of smelting for each batch and that drops to 5,710 XP/h from sand. The kit comparison counts the Flax and Stick from the same bush cuts before adding time to gather any extra Sticks.</p>
+      <div class="table-wrap table-wrap--wide" role="region" aria-label="Crafting recipe and full-chain XP rates" tabindex="0"><table>
+        <thead><tr><th scope="col">Recipe</th><th scope="col" class="num">Crafting level</th><th scope="col" class="num">Final recipe XP/h</th><th scope="col" class="num">Chain XP/h</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Basic Butterfly Kit</th><td class="num">20</td><td class="num">30,600</td><td class="num">6,686</td></tr>
+          <tr><th scope="row">Hard Leather Body</th><td class="num">22</td><td class="num">14,400</td><td class="num">5,963</td></tr>
+          <tr><th scope="row">Empty Lantern</th><td class="num">30</td><td class="num">41,400</td><td class="num">5,710</td></tr>
+          <tr><th scope="row">Chainmail Shield</th><td class="num">41</td><td class="num">27,900</td><td class="num">9,275</td></tr>
+          <tr><th scope="row">Chainmail Body</th><td class="num">45</td><td class="num">34,650</td><td class="num">8,896</td></tr>
+          <tr><th scope="row">Nightreed Braid with unblocked harvest</th><td class="num">45</td><td class="num">10,800</td><td class="num">10,800</td></tr>
+          <tr><th scope="row">Basic Pitfall Trap</th><td class="num">46</td><td class="num">66,600</td><td class="num">3,698</td></tr>
+          <tr><th scope="row">Silver Ruby Ring</th><td class="num">47</td><td class="num">25,920</td><td class="num">8,395</td></tr>
+          <tr><th scope="row">Gold Sapphire Ring</th><td class="num">48</td><td class="num">28,800</td><td class="num">8,194</td></tr>
+          <tr><th scope="row">Basic Large Bird Net</th><td class="num">53</td><td class="num">99,000</td><td class="num">1,896</td></tr>
+          <tr><th scope="row">Reinforced Butterfly Kit with unblocked Wool</th><td class="num">55</td><td class="num">50,400</td><td class="num">14,471</td></tr>
+          <tr><th scope="row">Reinforced Butterfly Kit with active Wool supply</th><td class="num">55</td><td class="num">50,400</td><td class="num">6,649</td></tr>
+          <tr><th scope="row">Elk Leather Vambraces with unblocked hides</th><td class="num">55</td><td class="num">25,500</td><td class="num">29,354</td></tr>
+          <tr><th scope="row">Gold Ruby Ring</th><td class="num">58</td><td class="num">36,000</td><td class="num">10,742</td></tr>
+          <tr><th scope="row">Gold Ruby Amulet</th><td class="num">58</td><td class="num">41,760</td><td class="num">10,082</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">The active Wool comparison charges an assumed 30 seconds per Wool. Basic Pitfall Trap charges an assumed 12 seconds per Thornback Lizard Spike including the hunting chain. Before using a Hunting or Thieving option, time your own supply session. Recipes with special access, such as Astral Jewellery and Star Forge inputs for Ironsteel Pitfall Traps, require their own unlocks. Quest recipes can replace some XP when available.</p>
+    </section>
+
+    <section id="sources">
+      <h2>Version and sources</h2>
+      <p>Windows Steam Early Access <strong>v0.11.8-alpha, public build 27079290</strong>, checked 2026-12-05. The installed game package supplies the recipes, inputs, base probabilities, prices and unlocks. The installed game code supplies the XP curve, step skip behavior and mining progress rule. Community pages cover earlier Early Access builds and serve as cross-checks.</p>
+      <ul>
+        <li><a href="https://steamdb.info/app/3218350/depots/#branches">Steam public branch</a>. Build 27079290. Public Steam build and release date.</li>
+        <li><a href="https://steamdb.info/patchnotes/27079290/">v0.11.8-alpha patch notes</a>. Build 27079290. Release notes, including the Crafting subcategory UI fix and Thieving Fortune fix.</li>
+        <li><a href="https://melvor2.com/calculators/crafting/">Crafting calculator</a>. Build 26886380. Recipe and step cross-check. The installed build supplies the inputs.</li>
+        <li><a href="https://melvor2.com/xp-table/">XP table</a>. Build 26886380. Cross-check of the installed standard XP curve through level 60.</li>
+        <li><a href="https://melvor2.com/items/cowhide/">Cowhide</a>. Build 26886380. Shop, Hunting, Ranching, combat and Thieving sources.</li>
+        <li><a href="https://db.melvor.aevv.net/item/BucketofSand">Bucket of Sand</a>. Build 26886380. Shop price, Molten Glass and Craftsman loot.</li>
+        <li><a href="https://melvor2.com/monsters/magic-cow/">Magic Cow</a>. Build 26886380. Where to fight it and drop-table cross-check.</li>
+        <li><a href="https://melvor2.com/items/elk-hide/">Elk Hide</a>. Build 26724394. Hunting, Ranching, combat and Thieving sources.</li>
+        <li><a href="https://melvor2.com/items/wool/">Wool</a>. Build 26724394. Sheep and Thieving sources.</li>
+        <li><a href="https://melvor2.com/items/nightreed/">Nightreed</a>. Build 26724394. Farming and combat sources.</li>
+        <li><a href="https://melvor2.com/items/nightreed-seed/">Nightreed Seed</a>. Build 26724394. Spitterfish seed source.</li>
+        <li><a href="https://melvor2.com/guides/melvor-idle-2-crafting-guide/">Crafting Station and shop overview</a>. Build 26886380. Stations and shop exchanges. The installed build supplies the rank gates and effects.</li>
+      </ul>
+      <p class="small">Times are modeled from the installed build. Random drops and player-specific rates vary. Auxiliary leveling, menu time and unmodeled bonuses are outside the estimates.</p>
+    </section>
+  </article>
+</main>
+</body>
+</html>
