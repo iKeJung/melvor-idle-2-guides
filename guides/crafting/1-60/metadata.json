@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "id": "crafting-1-60",
+  "game": "Melvor Idle 2",
+  "skill": "Crafting",
+  "slug": "crafting",
+  "level_start": 1,
+  "level_end": 60,
+  "title": "Crafting from level 1 to 60",
+  "summary": "Level with purchased Cowhide, leather and chainmail armour, then Gold Ruby Rings. Includes full-chain times and routes with fewer prerequisites.",
+  "updated_on": "2026-12-05",
+  "status": "reference",
+  "artifact": "guide.html",
+  "calculations": "calculations.json",
+  "tags": [
+    "gathering included",
+    "base rates"
+  ]
+}
