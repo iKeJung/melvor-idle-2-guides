@@ -27,6 +27,7 @@
           <span id="character-name">Reading character…</span>
           <span id="save-information"></span>
           <button type="button" id="refresh-save" class="quiet-button" disabled>Refresh save</button>
+          <p id="save-message" class="save-message" role="status"></p>
         </div>
       </div>
     </div>
@@ -34,7 +35,7 @@
   <main id="combat-content" class="combat-wrap workspace" tabindex="-1">
     <section class="setup" aria-labelledby="setup-title">
       <h2 id="setup-title">Simulation setup</h2>
-      <form id="combat-form">
+      <form id="combat-form" novalidate>
         <fieldset id="simulation-fields" disabled>
           <div class="field">
             <label for="skill">Training skill</label>
@@ -52,9 +53,10 @@
           <div class="field">
             <label for="hours">Session length</label>
             <div class="unit-input">
-              <input id="hours" name="hours" type="number" step="any" value="1" required aria-describedby="session-unit">
+              <input id="hours" name="hours" type="number" step="any" value="1" required aria-describedby="session-unit hours-error">
               <span id="session-unit">hours</span>
             </div>
+            <p id="hours-error" class="field-error" role="status"></p>
           </div>
           <details class="more-options" id="more-options">
             <summary>Encounter, prayer and samples</summary>
@@ -71,7 +73,8 @@
             </div>
             <div class="field">
               <label for="samples">Sample limit</label>
-              <input id="samples" name="samples" type="number" min="20" value="200" required>
+              <input id="samples" name="samples" type="number" min="20" value="200" required aria-describedby="samples-hint">
+              <small id="samples-hint">Maximum kills sampled per enemy and stance. Higher limits can improve precision and take longer.</small>
             </div>
           </details>
           <button type="submit" id="run-simulation" class="run-button">Run simulation</button>
@@ -82,22 +85,33 @@
     </section>
     <section class="results" aria-labelledby="results-title">
       <div class="results-heading">
-        <div>
-          <h2 id="results-title" tabindex="-1">Encounter ranking</h2>
-          <p id="result-context" class="result-context" hidden></p>
-        </div>
+        <h2 id="results-title" tabindex="-1">Encounter ranking</h2>
         <div id="result-exports" class="result-exports" hidden>
           <button type="button" class="text-button" id="download-csv" aria-label="Download results as CSV">CSV</button>
           <button type="button" class="text-button" id="download-json" aria-label="Download results as JSON">JSON</button>
         </div>
+        <details id="result-context" class="result-context" hidden>
+          <summary id="result-context-summary"></summary>
+          <p id="result-options"></p>
+        </details>
+        <p id="result-status" class="result-status" role="status"></p>
       </div>
       <div id="result-content" aria-busy="true">
+        <div id="leading-result" class="leading-result" hidden></div>
+        <section id="pinned-reference" class="pinned-reference" aria-labelledby="reference-title" hidden>
+          <div class="reference-heading">
+            <h3 id="reference-title" tabindex="-1">Pinned reference</h3>
+            <button type="button" id="clear-reference" class="text-button">Clear reference</button>
+          </div>
+          <p id="reference-encounter"></p>
+          <p id="reference-context" class="result-context"></p>
+          <div id="reference-comparison" role="status"></div>
+        </section>
         <div id="empty-results" class="result-empty">
           <p id="empty-message">Reading your local save…</p>
           <div class="skeleton" aria-hidden="true"></div>
         </div>
         <div id="ranked-results" hidden>
-          <div id="leading-result" class="leading-result" hidden></div>
           <div class="result-controls">
             <div class="result-filters">
               <label class="checkbox" for="only-session">

@@ -51,6 +51,8 @@ Run `.\compare-combat.ps1 -Open` to open the local comparison page. With the ser
 
 Choose a training skill, loadout, stance and session length. Open the additional options to target an encounter or area or change the prayer and sample settings. Run a simulation to refresh the save, then sort the results by XP, GP or kills per hour. For dungeons, kills per hour counts enemies defeated and the encounter details show dungeon clears per hour. The leading encounter shows XP/h for each skill it trains. Enable **XP by skill** to see the same breakdown throughout the ranking, or expand any encounter for all skill rates, estimated XP for a session that fits, resource use and measured combat history. The page opens the last report for the current character when available.
 
+The ranking identifies the simulated settings and autosave, and warns when either differs from the current setup. Encounter rows show why a fight falls outside the requested session. Select **Pin as reference** on the leader or in an expanded row to compare it with the ranking leader after changing the sort or running another simulation. The reference stays in the open tab for that character.
+
 Terminal examples:
 
 ```powershell

@@ -3,12 +3,17 @@
 const get = (id) => document.getElementById(id);
 const whole = new Intl.NumberFormat("en", { maximumFractionDigits: 0 });
 const decimal = new Intl.NumberFormat("en", { maximumFractionDigits: 2 });
+const signedWhole = new Intl.NumberFormat("en", { maximumFractionDigits: 0, signDisplay: "exceptZero" });
 const date = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
 const fields = get("simulation-fields");
 const form = get("combat-form");
+const hoursInput = get("hours");
 const pageSize = 12;
+const expandedEncounters = new Set();
 let save;
 let lastResult;
+let leadingEncounter;
+let reference;
 let visibleLimit = pageSize;
 let rankingInitialized = false;
 
@@ -29,6 +34,11 @@ function shownText(id, value) {
   get(id).hidden = !value;
 }
 
+function setMessage(id, message) {
+  const element = get(id);
+  if (element.textContent !== message) element.textContent = message;
+}
+
 async function request(url, options) {
   let response;
   try {
@@ -41,6 +51,12 @@ async function request(url, options) {
   return payload;
 }
 
+function resolveStance(stances, value) {
+  return stances.find(([id, name]) => [id, id.split(":").at(-1), name].some(
+    (candidate) => candidate.toLowerCase() === value?.toLowerCase(),
+  ))?.[0] || value;
+}
+
 function updateStances(preferred) {
   const loadout = save.loadouts.find((entry) => entry.id === get("loadout").value);
   const selected = loadout ? [loadout] : save.loadouts;
@@ -49,10 +65,7 @@ function updateStances(preferred) {
   const savedName = loadout && stances.get(loadout.saved_stance);
   if (savedName || !loadout) options.push(["saved", savedName ? `${savedName} (saved)` : "Saved stances only"]);
   options.push(...stances);
-  const canonical = [...stances].find(([key, name]) => [key, key.split(":").at(-1), name].some(
-    (candidate) => candidate.toLowerCase() === preferred?.toLowerCase(),
-  ));
-  selectOptions(get("stance"), options, canonical?.[0] || preferred);
+  selectOptions(get("stance"), options, resolveStance([...stances], preferred));
   shownText("loadout-hint", loadout?.weapon || "");
 }
 
@@ -69,28 +82,46 @@ function selectedOptions() {
   };
 }
 
+function resolveLoadout(loadouts, value) {
+  if (!value) return "";
+  const match = loadouts.find((row) => [row.id, row.name, row.current ? "current" : null].some(
+    (candidate) => candidate && candidate.toLowerCase() === value.toLowerCase(),
+  ));
+  return match ? match.id || "" : value;
+}
+
 function setWorkspace(data, previous) {
   save = data;
   get("character-name").textContent = data.character;
   get("save-information").textContent = `${date.format(new Date(data.save_modified_at))} · Build ${data.game_build ?? "unknown"}`;
   const defaults = data.defaults;
-  const matches = data.loadouts.find((row) => [row.id, row.name, row.current ? "current" : null].some(
-    (candidate) => candidate && candidate.toLowerCase() === defaults.loadout?.toLowerCase(),
-  ));
-  selectOptions(get("skill"), data.skills.map((skill) => [skill, skill === "Combat" ? "All primary skills" : skill]), previous?.skill || defaults.skill);
-  selectOptions(get("loadout"), [["", "All saved loadouts"], ...data.loadouts.map((row) => [row.id || "", `${row.name}${row.current ? " (current)" : ""}`])], previous?.loadout ?? matches?.id);
+  selectOptions(get("skill"), data.skills.map((skill) => [skill, trainingLabel(skill)]), previous?.skill || defaults.skill);
+  selectOptions(get("loadout"), [["", "All saved loadouts"], ...data.loadouts.map((row) => [row.id || "", `${row.name}${row.current ? " (current)" : ""}`])], previous?.loadout ?? resolveLoadout(data.loadouts, defaults.loadout));
   updateStances(previous?.stance ?? (defaults.saved_stance ? "saved" : defaults.stance));
   get("target").value = previous?.target ?? defaults.target ?? "";
-  get("hours").value = previous?.hours || defaults.hours;
-  get("samples").value = previous?.samples || defaults.samples;
+  hoursInput.value = Number.isNaN(previous?.hours) ? "" : previous?.hours ?? defaults.hours;
+  get("samples").value = Number.isNaN(previous?.samples) ? "" : previous?.samples ?? defaults.samples;
   get("prayer").value = (previous?.no_prayer ?? defaults.no_prayer) ? "none" : "both";
   if (!previous && (defaults.no_prayer || defaults.target)) get("more-options").open = true;
+}
+
+function validateHours() {
+  const hours = hoursInput.valueAsNumber;
+  const valid = Number.isFinite(hours) && hours > 0;
+  setMessage("hours-error", valid ? "" : "Enter a duration greater than 0 hours.");
+  if (valid) hoursInput.removeAttribute("aria-invalid");
+  else hoursInput.setAttribute("aria-invalid", "true");
+  return valid;
 }
 
 function metric(row, report, key = "xp") {
   if (key === "kills") return row.kills_per_hour;
   if (key !== "xp") return row[`${key}_gp_per_hour`];
   return report.skill === "Combat" ? row.combat_xp_per_hour : row.xp_per_hour[report.skill] || 0;
+}
+
+function trainingLabel(skill) {
+  return skill === "Combat" ? "All primary skills" : skill;
 }
 
 function rateLabel(report, key = "xp") {
@@ -106,8 +137,29 @@ function setupLabel(row) {
 
 function suppliesDuration(row) {
   if (row.stock_hours == null) return "None used";
-  if (row.stock_hours >= 1) return `${decimal.format(row.stock_hours)} h`;
-  return `${whole.format(row.stock_hours * 60)} min`;
+  return formatDuration(row.stock_hours);
+}
+
+function formatDuration(hours) {
+  return hours >= 1 ? `${decimal.format(hours)} h` : `${decimal.format(hours * 60)} min`;
+}
+
+function sessionStatus(row, report) {
+  if (row.survives_session) return `Fits ${decimal.format(report.hours)} h`;
+
+  const blockers = row.session_blockers ?? [
+    row.flags.includes("Death predicted") && "death",
+    row.stock_hours != null && row.stock_hours < report.hours && "supplies",
+    row.flags.includes("Manual resume required when this enemy spawns") && "manual_resume",
+  ];
+  const reasons = [];
+  if (blockers.includes("death")) reasons.push("Death predicted");
+  if (blockers.includes("supplies")) {
+    const limitingResource = row.resources.find((resource) => resource.stock_hours === row.stock_hours);
+    reasons.push(`${limitingResource?.name ?? "Supplies"} run out in ${suppliesDuration(row)}`);
+  }
+  if (blockers.includes("manual_resume")) reasons.push("Manual resume required");
+  return reasons.join(" · ") || "Does not fit the simulated session";
 }
 
 function skillRates(row) {
@@ -131,15 +183,92 @@ function buildLeader(row, report, key) {
   target.append(node("h3", row.target), node("p", `${row.area} · ${setupLabel(row)}`));
   const primary = node("div", undefined, "lead-rate");
   const formatter = key === "kills" ? decimal : whole;
-  primary.append(node("strong", formatter.format(metric(row, report, key))), node("span", rateLabel(report, key)));
+  primary.append(node("strong", formatter.format(metric(row, report, key))), node("span", `${rateLabel(report, key)} estimate`));
   const support = [
     `${whole.format(metric(row, report, key === "xp" ? "net" : "xp"))} ${rateLabel(report, key === "xp" ? "net" : "xp")}`,
   ];
   if (key !== "kills") support.push(`${decimal.format(row.kills_per_hour)} Kills/h`);
-  support.push(row.survives_session ? `Fits ${decimal.format(report.hours)} h` : "Check supplies and combat risk");
+  const summary = node("div", undefined, "lead-summary");
+  summary.append(
+    node("p", sessionStatus(row, report), row.survives_session ? "session-status" : "session-status risk"),
+    node("p", support.join(" · ")),
+    skillRateList(row),
+  );
   const availability = node("div", undefined, "lead-availability");
-  availability.append(node("p", support.join(" · ")), skillRateList(row));
+  availability.append(summary, pinButton(row, report));
   get("leading-result").replaceChildren(target, primary, availability);
+}
+
+function pinButton(row, report) {
+  const button = node("button", "Pin as reference", "text-button pin-reference");
+  button.type = "button";
+  button.setAttribute("aria-label", `Pin as reference: ${row.target} · ${setupLabel(row)}`);
+  button.setAttribute("aria-controls", "pinned-reference");
+  button.addEventListener("click", () => {
+    reference = { row, report };
+    renderReference();
+    get("reference-title").focus();
+  });
+  return button;
+}
+
+function renderReference() {
+  get("pinned-reference").hidden = !reference;
+  if (!reference) return;
+
+  const { row, report } = reference;
+  const current = lastResult?.report;
+  const leader = leadingEncounter;
+  const comparison = get("reference-comparison");
+  get("reference-encounter").textContent = `${row.target} · ${setupLabel(row)}`;
+  get("reference-context").textContent = reportContext(report);
+
+  const pinnedXp = metric(row, report);
+  const baseline = [
+    [rateLabel(report), whole.format(pinnedXp)],
+    ["Net GP/h", whole.format(row.net_gp_per_hour)],
+    ["Supplies last", suppliesDuration(row)],
+  ];
+  if (!leader || leader === row) {
+    let message = "Run another simulation or change the ranking to compare its leader.";
+    if (!leader) {
+      message = current?.encounters.length ? "Clear the session filter to compare the ranking leader."
+        : "Run a simulation with matching encounters to compare results.";
+    }
+    comparison.replaceChildren(
+      comparisonMetrics(baseline),
+      node("p", message),
+    );
+    return;
+  }
+
+  const pinnedSupply = row.stock_hours;
+  const currentSupply = leader.stock_hours;
+  const supplyDelta = currentSupply - pinnedSupply;
+  const supplyComparison = currentSupply == null || pinnedSupply == null ? "" :
+    ` · ${supplyDelta > 0 ? "+" : supplyDelta < 0 ? "−" : ""}${formatDuration(Math.abs(supplyDelta))}`;
+  const xp = metric(leader, current);
+  const sameSkill = current.skill === report.skill;
+  const facts = [
+    sameSkill
+      ? [rateLabel(report), `${whole.format(pinnedXp)} → ${whole.format(xp)} · Δ ${signedWhole.format(xp - pinnedXp)}`]
+      : ["XP/h", `${whole.format(pinnedXp)} (${trainingLabel(report.skill)}) → ${whole.format(xp)} (${trainingLabel(current.skill)})`],
+    ["Net GP/h", `${whole.format(row.net_gp_per_hour)} → ${whole.format(leader.net_gp_per_hour)} · Δ ${signedWhole.format(leader.net_gp_per_hour - row.net_gp_per_hour)}`],
+    ["Supplies last", `${suppliesDuration(row)} → ${suppliesDuration(leader)}${supplyComparison}`],
+  ];
+  const heading = node("p", undefined, "reference-match");
+  heading.append("Pinned → ranking leader: ", node("strong", leader.target), ` · ${setupLabel(leader)}`);
+  comparison.replaceChildren(heading, comparisonMetrics(facts));
+}
+
+function comparisonMetrics(facts) {
+  const list = node("dl", undefined, "reference-metrics");
+  for (const [label, value] of facts) {
+    const entry = node("div");
+    entry.append(node("dt", label), node("dd", value));
+    list.append(entry);
+  }
+  return list;
 }
 
 function factGroup(title, facts) {
@@ -184,6 +313,7 @@ function encounterDetails(row, report, index) {
     flags.append(...row.flags.map((flag) => node("li", flag)));
     cell.append(flags);
   }
+  cell.append(pinButton(row, report));
   details.append(cell);
   return details;
 }
@@ -197,7 +327,7 @@ function numberCell(label, value, className) {
   return cell;
 }
 
-function encounterRow(row, report, goldMetric, index) {
+function encounterRow(row, report, order, goldMetric, index) {
   const main = node("tr", undefined, "data-row");
   main.setAttribute("role", "row");
   const heading = node("th", undefined, "encounter");
@@ -205,21 +335,27 @@ function encounterRow(row, report, goldMetric, index) {
   heading.setAttribute("role", "rowheader");
   const button = node("button", row.target, "encounter-button");
   button.type = "button";
-  button.setAttribute("aria-expanded", "false");
   const details = encounterDetails(row, report, index);
+  details.hidden = !expandedEncounters.has(row);
+  button.setAttribute("aria-expanded", String(!details.hidden));
   button.setAttribute("aria-controls", details.id);
   button.addEventListener("click", () => {
     details.hidden = !details.hidden;
     button.setAttribute("aria-expanded", String(!details.hidden));
+    if (details.hidden) expandedEncounters.delete(row);
+    else expandedEncounters.add(row);
   });
   const breakdown = skillRateList(row);
   breakdown.classList.add("row-skill-rates");
   heading.append(button, node("span", `${row.area} · ${setupLabel(row)}`, "encounter-meta"), breakdown);
-  const supplies = numberCell("Supplies last", suppliesDuration(row));
-  if (!row.survives_session) supplies.append(node("span", "Outside session", "risk"));
-  main.append(heading, numberCell(rateLabel(report), whole.format(metric(row, report)), "row-xp"),
-    numberCell(rateLabel(report, "kills"), decimal.format(row.kills_per_hour), "row-kills"),
-    numberCell(rateLabel(report, goldMetric), whole.format(metric(row, report, goldMetric))), supplies);
+  if (!row.survives_session) heading.append(node("span", sessionStatus(row, report), "encounter-status risk"));
+  main.append(
+    heading,
+    numberCell(rateLabel(report), whole.format(metric(row, report)), order === "xp" ? "active-metric" : ""),
+    numberCell(rateLabel(report, "kills"), decimal.format(row.kills_per_hour), order === "kills" ? "active-metric" : ""),
+    numberCell(rateLabel(report, goldMetric), whole.format(metric(row, report, goldMetric)), order === goldMetric ? "active-metric" : ""),
+    numberCell("Supplies last", suppliesDuration(row)),
+  );
   return [main, details];
 }
 
@@ -236,50 +372,92 @@ function renderRanking() {
   get("xp-column").setAttribute("aria-sort", order === "xp" ? "descending" : "none");
   get("kills-column").setAttribute("aria-sort", order === "kills" ? "descending" : "none");
   get("gp-column").setAttribute("aria-sort", order === "net" || order === "gross" ? "descending" : "none");
-  get("ranking-rows").replaceChildren(...current.flatMap((row, index) => encounterRow(row, report, goldMetric, index)));
+  get("ranking-rows").replaceChildren(...current.flatMap((row, index) => encounterRow(row, report, order, goldMetric, index)));
   get("visible-count").textContent = `Showing ${whole.format(current.length)} of ${whole.format(rows.length)}${rows.length === all.length ? "" : ` · ${whole.format(all.length)} simulated`}`;
   get("filter-empty").hidden = rows.length > 0;
   get("ranking-table").hidden = rows.length === 0;
-  get("leading-result").hidden = rows.length === 0;
+  leadingEncounter = rows[0];
+  get("leading-result").hidden = !leadingEncounter;
   get("show-more").hidden = current.length >= rows.length;
-  if (rows.length) buildLeader(rows[0], report, order);
+  if (leadingEncounter) buildLeader(leadingEncounter, report, order);
+  renderReference();
 }
 
-function reportContext(report, cached) {
-  const context = [cached ? "Last report" : "Simulated", rateLabel(report), `${decimal.format(report.hours)} h`];
-  const selection = report.selection;
-  if (selection?.loadout) {
+function reportContext(report) {
+  const skill = trainingLabel(report.skill);
+  const savedAt = date.format(new Date(report.save_modified_at));
+  return `${skill} · ${decimal.format(report.hours)} h · Save ${savedAt}`;
+}
+
+function reportOptions(report) {
+  const context = [];
+  const selection = report.selection ?? {};
+  if (selection.loadout) {
     const loadouts = [...new Set(report.setups.map((entry) => entry.loadout))];
     context.push(loadouts.length === 1 ? loadouts[0] : selection.loadout);
-  }
-  if (selection?.saved_stance) context.push("Saved stances");
-  if (selection?.stance) {
-    const stance = report.encounters.find((row) => row.stance_id === selection.stance);
-    context.push(stance ? stance.stance : selection.stance.split(":").at(-1));
-  }
-  if (selection?.target) context.push(selection.target);
-  if (selection?.no_prayer) context.push("Without prayer");
-  context.push(`Save ${date.format(new Date(report.save_modified_at))}`);
+  } else context.push("All saved loadouts");
+  if (selection.saved_stance) context.push("Saved stances");
+  else if (selection.stance) context.push(report.encounters[0]?.stance ?? selection.stance.split(":").at(-1));
+  else context.push("All stances");
+  if (selection.target) context.push(selection.target);
+  context.push(selection.no_prayer ? "Without prayer" : "With and without prayer");
+  if (report.sample_limit != null) context.push(`Sample limit ${whole.format(report.sample_limit)}`);
   return context.join(" · ");
+}
+
+function updateResultStatus() {
+  const report = lastResult?.report;
+  const options = selectedOptions();
+  const selection = report?.selection ?? {};
+  const loadoutId = report?.setups.length === 1 ? report.setups[0].loadout_id : undefined;
+  const loadout = selection.loadout && loadoutId ? loadoutId : resolveLoadout(save?.loadouts ?? [], selection.loadout);
+  const stances = save?.loadouts.flatMap((entry) => entry.stances.map(({ id, name }) => [id, name])) ?? [];
+  const stance = selection.saved_stance ? "saved" : resolveStance(stances, selection.stance) || "";
+  const settingsDiffer = report && (options.skill !== report.skill || options.hours !== report.hours ||
+    (report.sample_limit != null && options.samples !== report.sample_limit) ||
+    options.loadout !== loadout || options.stance !== stance ||
+    options.target !== (selection.target ?? "") || options.no_prayer !== Boolean(selection.no_prayer));
+  const saveDiffers = report && save && (
+    report.save_sha256 && save.save_sha256
+      ? report.save_sha256 !== save.save_sha256
+      : report.save_modified_at !== save.save_modified_at
+  );
+  const differences = [settingsDiffer && "different settings", saveDiffers && "a different save"].filter(Boolean);
+  setMessage("result-status", differences.length ? `Ranking uses ${differences.join(" and ")}. Run again to update.` : "");
+  return differences.length > 0;
+}
+
+function updateRunAction() {
+  get("run-simulation").textContent = updateResultStatus() ? "Run updated simulation" : "Run simulation";
 }
 
 function showResult(bundle, cached = false) {
   lastResult = bundle;
+  leadingEncounter = undefined;
+  visibleLimit = pageSize;
+  expandedEncounters.clear();
+  get("leading-result").hidden = true;
   get("result-exports").hidden = !bundle;
   get("model-notes").hidden = !bundle;
   get("result-content").setAttribute("aria-busy", "false");
   document.querySelector(".skeleton").hidden = true;
   const report = bundle?.report;
+  get("result-context").hidden = !report;
   get("ranked-results").hidden = !report?.encounters.length;
   get("empty-results").hidden = Boolean(report?.encounters.length);
   if (!report) {
-    shownText("result-context", "");
+    renderReference();
     get("empty-message").textContent = "Choose a skill and run a simulation to compare unlocked encounters.";
     return;
   }
-  shownText("result-context", reportContext(report, cached));
+  get("result-context-summary").replaceChildren(
+    node("strong", cached ? "Previous simulation" : "Latest simulation"),
+    ` · ${reportContext(report)}`,
+  );
+  get("result-options").textContent = reportOptions(report);
   get("limitations").replaceChildren(...report.limitations.map((note) => node("li", note)));
   if (!report.encounters.length) {
+    renderReference();
     get("empty-message").textContent = "No encounters matched. Try a different stance, skill, or target.";
     return;
   }
@@ -295,7 +473,7 @@ async function refresh(initial) {
   fields.disabled = true;
   get("refresh-save").disabled = true;
   shownText("run-error", "");
-  shownText("run-status", previous ? "Reading the most recent autosave…" : "");
+  setMessage("save-message", initial ? "" : "Reading the most recent autosave…");
   try {
     const data = initial || await request("/api/workspace");
     if (data.error) throw new Error(data.error);
@@ -304,27 +482,51 @@ async function refresh(initial) {
     if (sameCharacter) {
       if (data.last_result?.report.extracted_at !== lastResult?.report.extracted_at) showResult(data.last_result, true);
     } else {
+      reference = undefined;
+      rankingInitialized = false;
       showResult(data.last_result, true);
     }
     fields.disabled = !data.loadouts.length;
-    if (!data.loadouts.length) shownText("run-error", "Equip a weapon in the game, wait for the autosave, then refresh.");
+    setMessage("save-message", data.loadouts.length ? "" :
+      "Equip a weapon in the game, wait for the autosave, then select Refresh save.");
   } catch (error) {
     if (!lastResult) {
       showResult(null);
       get("empty-message").textContent = "Refresh the save to load your character and available loadouts.";
     }
     if (!save) get("character-name").textContent = "Save unavailable";
-    shownText("run-error", error.message);
+    const missingSave = /^(Could not find a Melvor Idle 2 save|no \.sav file under|save file not found)/i.test(error.message);
+    setMessage("save-message", missingSave
+      ? "No save found. Open your character in Melvor Idle 2, wait for an autosave, then select Refresh save."
+      : `Could not refresh the save. ${error.message}`);
   } finally {
-    shownText("run-status", "");
+    updateRunAction();
     get("refresh-save").disabled = false;
   }
 }
 
 get("loadout").addEventListener("change", () => updateStances(get("stance").value));
 get("refresh-save").addEventListener("click", () => refresh());
+get("clear-reference").addEventListener("click", () => {
+  reference = undefined;
+  renderReference();
+  const destination = leadingEncounter ? get("leading-result").querySelector(".pin-reference") : get("results-title");
+  destination.focus();
+});
+form.addEventListener("input", (event) => {
+  if (event.target === hoursInput && hoursInput.hasAttribute("aria-invalid")) validateHours();
+  if (event.target.tagName === "INPUT") updateRunAction();
+});
+form.addEventListener("change", updateRunAction);
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (fields.disabled) return;
+  if (!validateHours()) {
+    hoursInput.focus();
+    return;
+  }
+  if (!get("samples").validity.valid) get("more-options").open = true;
+  if (!form.reportValidity()) return;
   const selected = selectedOptions();
   fields.disabled = true;
   get("refresh-save").disabled = true;
@@ -339,6 +541,7 @@ form.addEventListener("submit", async (event) => {
       body: JSON.stringify(selected),
     });
     setWorkspace(result.workspace, selected);
+    setMessage("save-message", "");
     showResult(result);
     get("results-title").focus();
   } catch (error) {
@@ -346,18 +549,17 @@ form.addEventListener("submit", async (event) => {
   } finally {
     fields.disabled = !save?.loadouts.length;
     get("refresh-save").disabled = false;
-    get("run-simulation").textContent = "Run simulation";
+    updateRunAction();
     shownText("run-status", "");
     get("result-content").setAttribute("aria-busy", "false");
   }
 });
 
-for (const id of ["only-session", "rank-by"]) {
-  get(id).addEventListener("change", () => {
-    visibleLimit = pageSize;
-    renderRanking();
-  });
-}
+get("only-session").addEventListener("change", () => {
+  visibleLimit = pageSize;
+  renderRanking();
+});
+get("rank-by").addEventListener("change", renderRanking);
 get("show-skill-xp").addEventListener("change", (event) => {
   get("ranking-table").toggleAttribute("data-skill-xp", event.target.checked);
 });
