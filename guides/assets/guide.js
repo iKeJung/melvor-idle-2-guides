@@ -8,6 +8,10 @@ function setContentsLayout() {
 setContentsLayout();
 phoneLayout.addEventListener('change', setContentsLayout);
 
+for (const button of document.querySelectorAll('.print-button')) {
+  button.addEventListener('click', () => window.print());
+}
+
 for (const region of document.querySelectorAll('.table-wrap')) {
   const hint = document.createElement('p');
   hint.className = 'table-scroll-hint';
