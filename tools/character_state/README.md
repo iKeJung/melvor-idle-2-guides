@@ -49,6 +49,8 @@ Queries refresh the snapshot by default and return the requested JSON with units
 
 Run `.\compare-combat.ps1 -Open` to open the local comparison page. With the server running, **Combat comparison** in the offline guide library header and in `data/character/report.html` opens the same page. Keep PowerShell open while using it and press `Ctrl+C` to close the server. The dashboard links use the default loopback port 8772. If you pass `-Port` to choose another port or `-Port 0` to use an available port, open the address printed in PowerShell.
 
+Use **Back to dashboard** in the comparison header to return to the dashboard. When you open the comparison directly, the link opens the local route library.
+
 Choose a training skill, loadout, stance and session length. Open the additional options to target an encounter or area or change the prayer and sample settings. Run a simulation to refresh the save, then sort the results by XP, GP or kills per hour. For dungeons, kills per hour counts enemies defeated and the encounter details show dungeon clears per hour. The leading encounter shows XP/h for each skill it trains. Enable **XP by skill** to see the same breakdown throughout the ranking, or expand any encounter for all skill rates, estimated XP for a session that fits, resource use and measured combat history. The page opens the last report for the current character when available.
 
 Enter an enemy or area name or ID in **Encounter or area** to simulate encounters available at the quest step recorded in the save. The projected hourly rates assume the encounter stays available as the quest progresses.

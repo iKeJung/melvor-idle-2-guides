@@ -18,7 +18,16 @@
 }
 
 .combat-masthead { min-height: 3.4rem; border-block-end: 1px solid var(--cover-line); }
-.local-caption, .save-context { color: var(--cover-muted); font-size: .875rem; }
+.combat-masthead a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--accent);
+  font-size: .875rem;
+  font-weight: 650;
+}
+.combat-masthead a:hover { color: var(--cover-text); }
+.save-context { color: var(--cover-muted); font-size: .875rem; }
 .combat-title { padding-block: 1.4rem 1.6rem; }
 .combat-title h1 { font-size: 3.1rem; line-height: 1.02; letter-spacing: -.03em; }
 .combat-title p { margin: .4rem 0 0; color: var(--cover-muted); }
