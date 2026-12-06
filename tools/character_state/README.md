@@ -45,6 +45,31 @@ Run `.\update-guides.ps1 -Open` from the project root. Select a character with `
 
 Queries refresh the snapshot by default and return the requested JSON with units, sources, timestamps, character identity, and coverage. Without `-Stat`, they return all identified modifiers for the skill. `-Cache` uses an existing snapshot and marks that no refresh occurred. Failures never fall back to cache automatically. See the [v2 contract and examples](AGENT-FORMAT.md); agent usage rules are in the root [AGENTS.md](../../AGENTS.md).
 
+## Combat comparison
+
+Run `.\compare-combat.ps1 -Open` to open the local comparison page. With the server running, **Combat comparison** in the offline guide library header and in `data/character/report.html` opens the same page. Keep PowerShell open while using it and press `Ctrl+C` to close the server. The dashboard links use the default loopback port 8772. If you pass `-Port` to choose another port or `-Port 0` to use an available port, open the address printed in PowerShell.
+
+Choose a training skill, loadout, stance and session length. Open the additional options to target an encounter or area or change the prayer and sample settings. Run a simulation to refresh the save, then sort the results by XP, GP or kills per hour. For dungeons, kills per hour counts enemies defeated and the encounter details show dungeon clears per hour. The leading encounter shows XP/h for each skill it trains. Enable **XP by skill** to see the same breakdown throughout the ranking, or expand any encounter for all skill rates, estimated XP for a session that fits, resource use and measured combat history. The page opens the last report for the current character when available.
+
+Enter an enemy or area name or ID in **Encounter or area** to simulate encounters available at the quest step recorded in the save. The projected hourly rates assume the encounter stays available as the quest progresses.
+
+The ranking identifies the settings and autosave used for the simulation, and warns when the settings, save, or game data have changed. Encounter rows show why a fight falls outside the requested session. Select **Pin as reference** on the leader or in an expanded row to compare it with the ranking leader after changing the sort or running another simulation. The reference stays in the open tab for that character.
+
+Terminal examples:
+
+```powershell
+.\compare-combat.ps1
+.\compare-combat.ps1 -Skill Attack -Loadout Current -Hours 2
+.\compare-combat.ps1 -Skill Ranged -Target 'Crescent Lake' -SavedStance -Samples 600
+.\compare-combat.ps1 -Loadout Current -Stance Slash
+```
+
+The command rereads your latest autosave and the installed game's data. It compares unlocked enemies and dungeons using each usable saved loadout, all of the weapon's stances, and variants with and without saved prayers. Use `-Save` for a specific character, `-Stance` for a named stance, `-SavedStance` for the exact saved stance, and `-NoPrayer` to compare unbuffed prayer variants only. The default `Combat` score combines Attack, Strength, Defence, Ranged and Magic XP. Use `-Skill` to rank one skill, including Hitpoints, Prayer or the remaining saved Slayer tasks. `-Target` matches an enemy, area or dungeon by name or ID. `-Samples` sets the maximum simulated kills per enemy and stance, and `-Hours` sets the stock screening window.
+
+Open `data/character/combat/combat.csv` for the ranking or `combat.json` in the same directory for the full data. The command prints the top rows that pass the requested session's supply and survival checks. The files retain all simulated rows, including ones that require restocking. GP includes the direct reward and expected NPC sale value of collected drops as received. Net GP subtracts food, runes and ammunition at NPC sale value. Prayer Points are counted in points and have no assigned GP price. Ammunition endurance uses the equipped stack, since the game consumes ammunition from that slot. Resources include the expected hourly use and how long the saved stock lasts.
+
+The simulation includes indexed combat passives, reflect, supported attack effects, stuns, periodic damage, and auto-eat. Enemy samples include respawn time. Flags identify detected unsupported effects and modifiers. The dungeon estimates approximate wave composition and HP carry-over. The JSON includes the game's measured loot history separately, with XP and GP realized over recorded time. Historical rows can combine several stances or loadouts and provide a check on the estimates. Reports are ignored by Git at the default location and the command reads the save locally.
+
 ## Interpreting bonuses
 
 `skills.<name>.general_bonuses` sums only confirmed modifiers without context. Each contribution is listed in `sources`. `value` retains the game unit: `0.03` with `unit: percentage` is displayed as `+3%`; `-100` with `unit: ms` means `-100 ms`. The report does not calculate final chances or apply action floors, caps, or multipliers. The compact agent interface names the fractional percentage unit `percentage_fraction`.
