@@ -20,10 +20,14 @@ GUIDE_ASSETS = (
     "assets/progression.js",
 )
 LINK = re.compile(r'''(?P<prefix>\bhref\s*=\s*(?P<quote>["']))(?P<url>.*?)(?P=quote)''', re.IGNORECASE)
+LOCAL_COMBAT_URL = "http://127.0.0.1:8772/"
 
 
 def link_to_repository(html, source, source_url, published):
     def replace(match):
+        if source == GUIDES / "index.html" and match["url"] == LOCAL_COMBAT_URL:
+            setup = f"{source_url}/tools/character_state/README.md#combat-comparison"
+            return f'{match["prefix"]}{setup}{match["quote"]}'
         link = urlsplit(match["url"])
         if not link.path or link.scheme or link.netloc or link.path.startswith("/"):
             return match[0]

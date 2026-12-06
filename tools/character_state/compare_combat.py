@@ -11,7 +11,7 @@ import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from extract import CACHE, ROOT, atomic_text, collect_bonuses, dump, paths, read_character
+from extract import ROOT, atomic_text, collect_bonuses, dump, paths, read_character
 from combat import COMBAT_LEVELS, NS, Combat, loadout_ids, setup_from_state, short
 
 HOUR_MS = 3_600_000
@@ -233,11 +233,11 @@ def targets(engine, requirements, stances, target_filter, skips):
     area_rows = ((False, aid, area) for aid, area in engine.areas.items())
     dungeon_rows = ((True, did, dungeon) for did, dungeon in engine.dungeons.items())
     for dungeon, aid, area in (*area_rows, *dungeon_rows):
-        quest_area = not dungeon and short(area["Category"]) == "Quests"
-        if quest_area and not target_filter:
+        quest_encounter = short(area.get("Category")) == "Quests"
+        if quest_encounter and not target_filter:
             continue
         area_access = (requirements.met(area.get("UnlockRequirements")),)
-        if quest_area:
+        if quest_encounter:
             area_access += (requirements.met(area.get("DisplayRequirements")),)
         encounters = [(aid, area)] if dungeon else [(eid, engine.enemies[eid]) for eid in area["Enemies"] if eid in engine.enemies]
         for eid, enemy in encounters:
@@ -248,7 +248,7 @@ def targets(engine, requirements, stances, target_filter, skips):
                 if not dungeon:
                     style = engine.stances[stance]["CombatStyle"]
                     access += (requirements.met(enemy.get("Requirements"), style),)
-                    if quest_area:
+                    if quest_encounter:
                         access += (requirements.met(enemy.get("DisplayRequirements"), style),)
                 if all(check is True for check in access):
                     yield dungeon, aid, eid, stance
@@ -259,8 +259,9 @@ def targets(engine, requirements, stances, target_filter, skips):
 
 def compare(summary, state, package, active, args):
     objects = package["Objects"]
-    items = {NS + item["Id"]: item for item in objects["Item"]}
-    quest_definitions = {NS + quest["Id"]: quest for quest in objects.get("Quest", [])}
+    indexed = {kind: {NS + record["Id"]: record for record in records} for kind, records in objects.items()}
+    items = indexed["Item"]
+    quest_definitions = indexed.get("Quest", {})
     confirmed = [row for row in active if "UNCERTAIN" not in row.get("note", "") and
                  not row["via"].startswith(("equipment:", "set:equipment:"))]
     rows, skips, setups = [], {}, []
@@ -268,7 +269,7 @@ def compare(summary, state, package, active, args):
         requirements = Requirements(state, setup, quest_definitions)
         # Calculate per-loadout XP bonuses from the raw sources once, independently of the combat stat model.
         xp_modifiers, notes = xp_multipliers([*confirmed, *item_bonuses(objects, setup)])
-        engine = Combat(CACHE / "tables", state, requirements, items, confirmed, xp_modifiers.__getitem__, setup, kills=args.samples)
+        engine = Combat(indexed, state, requirements, confirmed, xp_modifiers.__getitem__, setup, kills=args.samples)
         if not engine.weapon_type:
             continue
         if engine.weapon_cap.get("RequiredAmmoType") and not engine.ammo:

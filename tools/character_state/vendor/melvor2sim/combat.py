@@ -13,12 +13,9 @@ engine runs your saved loadouts and any what-if setup from the simulator page.
 Not simulated: stacking / charging / counting / random-magnitude effects and
 modifiers with conditions or scaling.
 """
-import functools
-import json
 import math
 import random
 import zlib
-from pathlib import Path
 
 NS = "MelvorBase:"
 SPAWN_MS = 3000
@@ -31,15 +28,6 @@ COMBAT_LEVELS = ["Attack", "Strength", "Defence", "Hitpoints", "Ranged", "Magic"
 
 def short(i):
     return i[len(NS):] if isinstance(i, str) and i.startswith(NS) else i
-
-
-@functools.lru_cache(maxsize=None)
-def _objects(tables, name):
-    """Game objects by id. Cached: the simulator builds many engines and never edits these."""
-    path = Path(tables) / "objects" / f"{name}.json"
-    if not path.exists():
-        return {}
-    return {NS + o["Id"]: o for o in json.loads(path.read_text(encoding="utf-8"))}
 
 
 def norm_mod(b):
@@ -511,18 +499,17 @@ class Fight:
 class Combat:
     """Fights for one setup (gear, stance, spell, prayers, food, level overrides)."""
 
-    def __init__(self, tables, state, reqs, items, active_bonuses, xp_multiplier, setup=None, label=None,
+    def __init__(self, objects, state, reqs, active_bonuses, xp_multiplier, setup=None, label=None,
                  kills=KILLS):
         setup = setup or setup_from_state(state)
         self.setup = setup
         self.kills = kills   # simulated kills per fight; fewer is faster but noisier
         self.sim_budget_ms = None   # optional cap on simulated time per fight (after MIN_KILLS), for quick comparisons
-        self.reqs, self.items, self.xp_mult = reqs, items, xp_multiplier
+        self.reqs, self.items, self.xp_mult = reqs, objects["Item"], xp_multiplier
         self.label = label if label is not None else setup.get("name")
-        O = lambda n: _objects(tables, n)
+        O = lambda n: objects.get(n, {})
         self.areas, self.enemies, self.stances = O("CombatArea"), O("Enemy"), O("AttackStance")
-        self.dungeons = {k: d for k, d in O("Dungeon").items()
-                         if not any(short(r["Type"]) == "DemoLocked" for r in d.get("UnlockRequirements") or [])}
+        self.dungeons = O("Dungeon")
         self.styles, self.spells, self.weapon_types = O("CombatStyle"), O("MagicSpell"), O("WeaponType")
         self.attacks, self.passives, self.combat_stats = O("Attack"), O("CombatPassive"), O("CombatStat")
         self.prayers = O("Prayer")

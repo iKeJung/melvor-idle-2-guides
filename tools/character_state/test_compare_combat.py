@@ -61,6 +61,21 @@ class CombatComparisonTests(unittest.TestCase):
         task["status"] = 2
         self.assertIs(requirements.met([active]), False)
 
+    def test_quest_dungeons_require_a_target_and_a_visible_step(self):
+        quest, dungeon, stance = NS + "Quest", NS + "Dungeon", NS + "Stance"
+        active = {"Type": NS + "QuestStepActive", "Data": {"Quest": quest, "Step": 0}}
+        step = {"id": "fight", "status": 1}
+        state = {"quests": {quest: {"status": 1, "steps": [step]}}}
+        requirements = Requirements(state, {}, {quest: {"Steps": [{"Id": "fight"}]}})
+        engine = SimpleNamespace(areas={}, dungeons={dungeon: {
+            "DisplayName": "Quest Dungeon", "Category": NS + "Quests", "DisplayRequirements": [active],
+        }})
+        self.assertEqual(list(targets(engine, requirements, [stance], "", {})), [])
+        self.assertEqual(list(targets(engine, requirements, [stance], "quest dungeon", {})),
+                         [(True, dungeon, dungeon, stance)])
+        step["status"] = 2
+        self.assertEqual(list(targets(engine, requirements, [stance], "quest dungeon", {})), [])
+
     def test_xp_uses_skill_and_global_sources_once(self):
         base = {"entity": "Attack", "component": "Experience", "stat": "PercentXPGained", "value": 0.1}
         global_bonus = {"entity": None, "component": None, "stat": "GlobalPercentXpGained", "value": 0.05}

@@ -422,8 +422,11 @@ function updateResultStatus() {
       ? report.save_sha256 !== save.save_sha256
       : report.save_modified_at !== save.save_modified_at
   );
-  const differences = [settingsDiffer && "different settings", saveDiffers && "a different save"].filter(Boolean);
-  setMessage("result-status", differences.length ? `Ranking uses ${differences.join(" and ")}. Run again to update.` : "");
+  const gameDiffers = report?.game_package_sha256 && save?.game_package_sha256 &&
+    report.game_package_sha256 !== save.game_package_sha256;
+  const differences = [settingsDiffer && "different settings", saveDiffers && "a different save",
+    gameDiffers && "different game data"].filter(Boolean);
+  setMessage("result-status", differences.length ? `Ranking uses ${differences.join(", ")}. Run again to update.` : "");
   return differences.length > 0;
 }
 

@@ -86,7 +86,7 @@ Agents can query a specific stat with an automatic refresh:
 
 The JSON response includes units, the identified subtotal, sources, and limitations. For batch queries, use `data/character/agents.json` according to the [format contract](tools/character_state/AGENT-FORMAT.md).
 
-Run `.\compare-combat.ps1 -Open` to start the local combat comparison. While it is running, choose **Combat comparison** in the guide library header or the character report. Run `.\compare-combat.ps1` for a terminal ranking. Both show XP per hour, GP, consumables and stock duration. See the [combat comparison options](tools/character_state/README.md#combat-comparison).
+Run `.\compare-combat.ps1 -Open` to start the local combat comparison. While it is running, choose **Combat comparison** in the offline guide library header or the character report. Run `.\compare-combat.ps1` for a terminal ranking. Both show XP per hour, GP, consumables and stock duration. See the [combat comparison options](tools/character_state/README.md#combat-comparison).
 
 All repository content is maintained in English, and commits follow Conventional Commits. See [AGENTS.md](AGENTS.md).
 
