@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b2b">
+  <title>Combat comparison · Melvor Idle 2</title>
+  <link rel="stylesheet" href="../../guides/assets/guide.css">
+  <link rel="stylesheet" href="/combat-comparison.css">
+  <script type="application/json" id="initial-state"><!-- combat-workspace-state --></script>
+  <script src="/combat-comparison.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#combat-content">Skip to combat comparison</a>
+  <header class="combat-header">
+    <div class="combat-wrap">
+      <div class="combat-masthead">
+        <span class="guide-wordmark">Melvor Idle 2</span>
+        <span class="local-caption">Local save</span>
+      </div>
+      <div class="combat-title">
+        <div>
+          <h1>Combat comparison</h1>
+          <p>Find the best fight for the skill you want to train.</p>
+        </div>
+        <div class="save-context">
+          <span id="character-name">Reading character…</span>
+          <span id="save-information"></span>
+          <button type="button" id="refresh-save" class="quiet-button" disabled>Refresh save</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="combat-content" class="combat-wrap workspace" tabindex="-1">
+    <section class="setup" aria-labelledby="setup-title">
+      <h2 id="setup-title">Simulation setup</h2>
+      <form id="combat-form">
+        <fieldset id="simulation-fields" disabled>
+          <div class="field">
+            <label for="skill">Training skill</label>
+            <select id="skill" name="skill"></select>
+          </div>
+          <div class="field">
+            <label for="loadout">Loadout</label>
+            <select id="loadout" name="loadout"></select>
+            <small id="loadout-hint" hidden></small>
+          </div>
+          <div class="field">
+            <label for="stance">Combat stance</label>
+            <select id="stance" name="stance"></select>
+          </div>
+          <div class="field">
+            <label for="hours">Session length</label>
+            <div class="unit-input">
+              <input id="hours" name="hours" type="number" step="any" value="1" required aria-describedby="session-unit">
+              <span id="session-unit">hours</span>
+            </div>
+          </div>
+          <details class="more-options" id="more-options">
+            <summary>Encounter, prayer and samples</summary>
+            <div class="field">
+              <label for="target">Encounter or area</label>
+              <input id="target" name="target" type="search" placeholder="Any unlocked target" maxlength="160">
+            </div>
+            <div class="field">
+              <label for="prayer">Prayer</label>
+              <select id="prayer" name="prayer">
+                <option value="both">With and without prayer</option>
+                <option value="none">Without prayer</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="samples">Sample limit</label>
+              <input id="samples" name="samples" type="number" min="20" value="200" required>
+            </div>
+          </details>
+          <button type="submit" id="run-simulation" class="run-button">Run simulation</button>
+        </fieldset>
+        <p id="run-status" role="status" class="run-status" hidden></p>
+        <p id="run-error" role="alert" class="run-error" hidden></p>
+      </form>
+    </section>
+    <section class="results" aria-labelledby="results-title">
+      <div class="results-heading">
+        <div>
+          <h2 id="results-title" tabindex="-1">Encounter ranking</h2>
+          <p id="result-context" class="result-context" hidden></p>
+        </div>
+        <div id="result-exports" class="result-exports" hidden>
+          <button type="button" class="text-button" id="download-csv" aria-label="Download results as CSV">CSV</button>
+          <button type="button" class="text-button" id="download-json" aria-label="Download results as JSON">JSON</button>
+        </div>
+      </div>
+      <div id="result-content" aria-busy="true">
+        <div id="empty-results" class="result-empty">
+          <p id="empty-message">Reading your local save…</p>
+          <div class="skeleton" aria-hidden="true"></div>
+        </div>
+        <div id="ranked-results" hidden>
+          <div id="leading-result" class="leading-result" hidden></div>
+          <div class="result-controls">
+            <div class="result-filters">
+              <label class="checkbox" for="only-session">
+                <input type="checkbox" id="only-session" checked>
+                Fits this session
+              </label>
+              <label class="checkbox" for="show-skill-xp">
+                <input type="checkbox" id="show-skill-xp" aria-controls="ranking-table">
+                XP by skill
+              </label>
+            </div>
+            <label class="sort" for="rank-by">
+              <span>Sort by</span>
+              <select id="rank-by">
+                <option value="xp">XP/h</option>
+                <option value="kills">Kills/h</option>
+                <option value="net">Net GP/h</option>
+                <option value="gross">Gross GP/h</option>
+              </select>
+            </label>
+          </div>
+          <p id="visible-count" class="visible-count" role="status"></p>
+          <p id="filter-empty" class="filter-empty" hidden>Nothing fits the simulated session. Clear the session filter to see every result.</p>
+          <table id="ranking-table" class="ranking-table" role="table" aria-label="Ranked combat encounters">
+            <thead role="rowgroup"><tr role="row">
+              <th scope="col" role="columnheader">Encounter</th>
+              <th scope="col" role="columnheader" class="number" id="xp-column">XP/h</th>
+              <th scope="col" role="columnheader" class="number" id="kills-column">Kills/h</th>
+              <th scope="col" role="columnheader" class="number" id="gp-column">Net GP/h</th>
+              <th scope="col" role="columnheader" class="number">Supplies last</th>
+            </tr></thead>
+            <tbody id="ranking-rows" role="rowgroup"></tbody>
+          </table>
+          <button type="button" class="more-results" id="show-more" hidden>Show more results</button>
+        </div>
+      </div>
+      <details class="model-notes" id="model-notes" hidden>
+        <summary>How rates are estimated</summary>
+        <ul id="limitations"></ul>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
