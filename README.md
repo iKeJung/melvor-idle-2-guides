@@ -1,6 +1,6 @@
 # Melvor Idle 2 Guides
 
-A local library of [skill leveling guides](guides/index.html), including material gathering, processing, assumptions, and auditable calculations. Use `$route` to create or revise a guide.
+Open [guides/index.html](guides/index.html) directly in your browser to browse the offline guide library without starting a server. The skill leveling guides cover material gathering, processing, assumptions, and auditable calculations. Use `$route` to create or revise a guide.
 
 The [early money-making guide](guides/money-making/1-40/guide.html) covers Combat 1–30 and non-combat skills 1–40. It compares GP rates for selected methods, shows starter quest rewards, and includes an offline calculator for timing your own runs.
 
