@@ -594,4 +594,13 @@ try {
   // Retry from the API if the server did not include a starting state.
 }
 initialState.remove();
+if (initial?.return_to_previous) {
+  history.replaceState({ ...history.state, returnToDashboard: true }, "");
+}
+get("back-to-dashboard").addEventListener("click", (event) => {
+  if (!history.state?.returnToDashboard || history.length <= 1 || event.button !== 0 ||
+      event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  history.back();
+});
 refresh(initial);

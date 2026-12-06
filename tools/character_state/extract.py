@@ -241,7 +241,7 @@ def format_value(value, unit):
 
 def report_html(result):
     esc = lambda v: html.escape(str(v), quote=True)
-    combat_link = ('<nav aria-label="Character tools"><p><a href="http://127.0.0.1:8772/">Combat comparison</a> '
+    combat_link = ('<nav aria-label="Character tools"><p><a href="http://127.0.0.1:8772/?from=dashboard">Combat comparison</a> '
                    '· <small>Start the local tool with <code>.\\compare-combat.ps1 -Open</code>.</small></p></nav>')
     def bonus_line(b, aggregate=False):
         value = b["value"] if aggregate else b["effective_value"]

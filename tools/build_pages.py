@@ -20,7 +20,8 @@ GUIDE_ASSETS = (
     "assets/progression.js",
 )
 LINK = re.compile(r'''(?P<prefix>\bhref\s*=\s*(?P<quote>["']))(?P<url>.*?)(?P=quote)''', re.IGNORECASE)
-LOCAL_COMBAT_URL = "http://127.0.0.1:8772/"
+LOCAL_DASHBOARD_QUERY = "from=dashboard"
+LOCAL_COMBAT_URL = f"http://127.0.0.1:8772/?{LOCAL_DASHBOARD_QUERY}"
 
 
 def link_to_repository(html, source, source_url, published):
@@ -46,16 +47,22 @@ def link_to_repository(html, source, source_url, published):
     return LINK.sub(replace, html)
 
 
-def build(output, source_url):
+def public_guide_files():
     catalog = json.loads((GUIDES / "catalog.json").read_text(encoding="utf-8"))
     paths = ["index.html", "catalog.json", *GUIDE_ASSETS]
     paths.extend(guide[field] for guide in catalog["guides"] for field in ("artifact", "calculations", "metadata"))
     published = {GUIDES / path for path in paths}
 
-    output.mkdir(parents=True)
-    for source in sorted(published):
+    for source in published:
         if not source.resolve().is_relative_to(GUIDES) or source.resolve() != source or not source.is_file():
             raise ValueError(f"Invalid public guide file: {source}")
+    return published, len(catalog["guides"])
+
+
+def build(output, source_url):
+    published, guide_count = public_guide_files()
+    output.mkdir(parents=True)
+    for source in sorted(published):
         destination = output / source.relative_to(GUIDES)
         destination.parent.mkdir(parents=True, exist_ok=True)
 
@@ -72,7 +79,7 @@ def build(output, source_url):
         else:
             shutil.copyfile(source, destination)
 
-    print(f"Built the public site with {len(catalog['guides'])} guide(s) at {output}")
+    print(f"Built the public site with {guide_count} guide(s) at {output}")
 
 
 def main():

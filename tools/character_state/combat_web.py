@@ -1,9 +1,13 @@
 """Serve the combat comparison workspace on loopback."""
 
+from base64 import b64encode
+from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import math
+from mimetypes import guess_type
 from pathlib import Path
+import re
 import sys
 from threading import Lock, Timer
 from urllib.parse import urlsplit
@@ -15,10 +19,13 @@ from compare_combat import (
     COMBAT_LEVELS, NS, ROOT, compare, comparison_parser, csv_report, display,
     loadout_ids, read_comparison_inputs, setup_from_state, steam_build, write_comparison,
 )
+sys.path.insert(0, str(ROOT / "tools"))
+from build_pages import LOCAL_COMBAT_URL, LOCAL_DASHBOARD_QUERY, public_guide_files
 
 SKILLS = ("Combat", *COMBAT_LEVELS)
 DEFAULT_COMBAT_PORT = 8772
 GUIDE_ASSETS = ROOT / "guides" / "assets"
+CONTENT_POLICY = "default-src 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'"
 FILES = {
     "/": (HERE / "combat-comparison.html", "text/html; charset=utf-8"),
     "/combat-comparison.css": (HERE / "combat-comparison.css", "text/css; charset=utf-8"),
@@ -26,7 +33,20 @@ FILES = {
     "/guides/assets/guide.css": (GUIDE_ASSETS / "guide.css", "text/css; charset=utf-8"),
     "/guides/assets/alegreya-500-latin.woff2": (GUIDE_ASSETS / "alegreya-500-latin.woff2", "font/woff2"),
     "/guides/assets/alegreya-500-latin-ext.woff2": (GUIDE_ASSETS / "alegreya-500-latin-ext.woff2", "font/woff2"),
+    "/README.md": (ROOT / "README.md", "text/plain; charset=utf-8"),
+    "/tools/character_state/README.md": (HERE / "README.md", "text/plain; charset=utf-8"),
 }
+
+
+def guide_policy(page):
+    policy = CONTENT_POLICY
+    for tag in ("script", "style"):
+        blocks = re.findall(rf"<{tag}>(.*?)</{tag}>", page, re.DOTALL)
+        if blocks:
+            hashes = [b64encode(sha256(block.encode("utf-8")).digest()).decode("ascii") for block in blocks]
+            allowed = " ".join(f"'sha256-{digest}'" for digest in hashes)
+            policy += f"; {tag}-src 'self' {allowed}"
+    return policy
 
 
 def workspace(defaults, summary, state, package):
@@ -112,7 +132,7 @@ class CombatServer(ThreadingHTTPServer):
 
 
 class CombatHandler(BaseHTTPRequestHandler):
-    def reply(self, body, mime, status=200):
+    def reply(self, body, mime, status=200, policy=CONTENT_POLICY):
         try:
             self.send_response(status)
             self.send_header("Content-Type", mime)
@@ -120,7 +140,7 @@ class CombatHandler(BaseHTTPRequestHandler):
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Cross-Origin-Resource-Policy", "same-origin")
-            self.send_header("Content-Security-Policy", "default-src 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'")
+            self.send_header("Content-Security-Policy", policy)
             self.end_headers()
             self.wfile.write(body)
         except ConnectionError:
@@ -143,10 +163,30 @@ class CombatHandler(BaseHTTPRequestHandler):
             data["last_result"] = cached_report(defaults.output, data["character_id"])
         return data
 
+    def serve_guide(self, route):
+        path = ROOT / route.lstrip("/")
+        try:
+            published, _ = public_guide_files()
+        except (OSError, ValueError, KeyError):
+            self.json_reply({"error": "The local guide library is unavailable."}, 503)
+            return
+        if path not in published or path.relative_to(ROOT).as_posix() != route[1:]:
+            self.json_reply({"error": "Page not found."}, 404)
+            return
+        if path.suffix == ".html":
+            page = path.read_text(encoding="utf-8")
+            if route == "/guides/index.html":
+                page = page.replace(f'href="{LOCAL_COMBAT_URL}"', 'href="/"', 1)
+            self.reply(page.encode("utf-8"), "text/html; charset=utf-8", policy=guide_policy(page))
+        else:
+            mime = "text/javascript" if path.suffix == ".js" else guess_type(path.name)[0]
+            self.reply(path.read_bytes(), mime or "application/octet-stream")
+
     def do_GET(self):
         if not self.allowed():
             return
-        route = urlsplit(self.path).path
+        request = urlsplit(self.path)
+        route = request.path
         if route in FILES:
             path, mime = FILES[route]
             if route == "/":
@@ -154,12 +194,20 @@ class CombatHandler(BaseHTTPRequestHandler):
                     state = self.load_workspace()
                 except (OSError, EOFError, ValueError, KeyError, SystemExit) as exc:
                     state = {"error": str(exc)}
+                # A file-based dashboard link is marked explicitly and sends no referrer.
+                state["return_to_previous"] = (
+                    request.query == LOCAL_DASHBOARD_QUERY
+                    and self.headers.get("Sec-Fetch-Site") == "cross-site"
+                    and not self.headers.get("Referer")
+                )
                 # The JSON script element is inert. Escape its closing-tag delimiter too.
                 boot = json.dumps(state, ensure_ascii=False, allow_nan=False).replace("<", "\\u003c")
                 page = path.read_text(encoding="utf-8").replace("<!-- combat-workspace-state -->", boot, 1)
                 self.reply(page.encode("utf-8"), mime)
             else:
                 self.reply(path.read_bytes(), mime)
+        elif route.startswith("/guides/"):
+            self.serve_guide(route)
         elif route == "/api/workspace":
             if self.headers.get("Sec-Fetch-Site") == "cross-site":
                 self.json_reply({"error": "Open the local comparison page to read save options."}, 403)
