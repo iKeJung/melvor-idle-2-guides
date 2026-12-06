@@ -25,7 +25,8 @@ LIMITATIONS = [
     "Gross GP includes direct GP and expected NPC sale value of collected drops as received, including unopened chests. Net GP subtracts consumables at NPC sale value. Prayer points are listed in units and have no GP price in this report.",
     "Dungeon waves use their expected mix, with HP simulated independently per enemy. Dungeon survival estimates are less precise.",
     "Stacking, charging and some conditional or reactive effects, imbuements, and equipment or toolbelt charge use may be incomplete. Flags identify detected gaps. Sampling error excludes model error.",
-    "Quests and temporary encounters are excluded. Slayer rates cover remaining recorded task kills, averaged over the requested hours. New or rerolled tasks are excluded.",
+    "Targeted simulations can include active quest encounters. Hourly rates assume the encounter stays available as the quest progresses. Quest completion rewards and other temporary encounters are excluded.",
+    "Slayer rates cover remaining recorded task kills, averaged over the requested hours. New or rerolled tasks are excluded.",
     "Loot history is measured by the game from enemy spawn start to kill. It combines previous gear, stances, and fights, and can be used as a cross-check.",
 ]
 
@@ -36,8 +37,32 @@ def display(record, fallback):
 
 
 class Requirements:
-    def __init__(self, state, setup):
+    def __init__(self, state, setup, quest_definitions=None):
         self.state, self.setup = state, setup
+        self.quest_definitions = quest_definitions or {}
+
+    def quest_step_active(self, info):
+        quest_id = info["Quest"]
+        progress = self.state["quests"].get(quest_id, {})
+        if progress.get("status") != 1:
+            return False
+        # The game data uses positions for requirements and the save records progress by ID.
+        steps = self.quest_definitions.get(quest_id, {}).get("Steps", [])
+        step_index = info["Step"]
+        if not 0 <= step_index < len(steps):
+            return None
+        step = steps[step_index]
+        saved_step = next((entry for entry in progress["steps"] if entry["id"] == step["Id"]), None)
+        if not saved_step or saved_step["status"] != 1:
+            return False
+        task_index = info.get("Task")
+        if task_index is None:
+            return True
+        tasks = step.get("TasksInOrder") or []
+        if not 0 <= task_index < len(tasks):
+            return None
+        task_id = tasks[task_index]["Id"]
+        return any(task["id"] == task_id and task["status"] == 1 for task in saved_step["tasks"])
 
     def check_raw(self, requirement, style=None):
         kind, info = short(requirement["Type"]), requirement.get("Data") or {}
@@ -57,7 +82,7 @@ class Requirements:
         if kind == "QuestComplete":
             return state["quests"].get(info["Quest"], {}).get("status") == 3, kind
         if kind == "QuestStepActive":
-            return False, kind
+            return self.quest_step_active(info), kind
         if kind == "DemoLocked":
             return not state["header"]["is_demo"], kind
         if kind.endswith("Statistic"):
@@ -205,31 +230,42 @@ def summarize(result, engine, items, state, horizon, setup_notes):
 
 
 def targets(engine, requirements, stances, target_filter, skips):
-    area_rows = ((False, aid, area) for aid, area in engine.areas.items() if short(area["Category"]) != "Quests")
+    area_rows = ((False, aid, area) for aid, area in engine.areas.items())
     dungeon_rows = ((True, did, dungeon) for did, dungeon in engine.dungeons.items())
     for dungeon, aid, area in (*area_rows, *dungeon_rows):
-        area_lock = requirements.met(area.get("UnlockRequirements"))
+        quest_area = not dungeon and short(area["Category"]) == "Quests"
+        if quest_area and not target_filter:
+            continue
+        area_access = (requirements.met(area.get("UnlockRequirements")),)
+        if quest_area:
+            area_access += (requirements.met(area.get("DisplayRequirements")),)
         encounters = [(aid, area)] if dungeon else [(eid, engine.enemies[eid]) for eid in area["Enemies"] if eid in engine.enemies]
         for eid, enemy in encounters:
             if target_filter and not any(target_filter in str(x).casefold() for x in (eid, aid, enemy["DisplayName"], area["DisplayName"])):
                 continue
             for stance in stances:
-                enemy_lock = True if dungeon else requirements.met(enemy.get("Requirements"), engine.stances[stance]["CombatStyle"])
-                if area_lock is True and enemy_lock is True:
+                access = area_access
+                if not dungeon:
+                    style = engine.stances[stance]["CombatStyle"]
+                    access += (requirements.met(enemy.get("Requirements"), style),)
+                    if quest_area:
+                        access += (requirements.met(enemy.get("DisplayRequirements"), style),)
+                if all(check is True for check in access):
                     yield dungeon, aid, eid, stance
                 else:
-                    reason = "locked" if False in (area_lock, enemy_lock) else "unverified unlock"
+                    reason = "locked" if False in access else "unverified unlock"
                     skips[reason] = skips.get(reason, 0) + 1
 
 
 def compare(summary, state, package, active, args):
     objects = package["Objects"]
     items = {NS + item["Id"]: item for item in objects["Item"]}
+    quest_definitions = {NS + quest["Id"]: quest for quest in objects.get("Quest", [])}
     confirmed = [row for row in active if "UNCERTAIN" not in row.get("note", "") and
                  not row["via"].startswith(("equipment:", "set:equipment:"))]
     rows, skips, setups = [], {}, []
     for setup in loadout_setups(state, args.loadout, args.no_prayer):
-        requirements = Requirements(state, setup)
+        requirements = Requirements(state, setup, quest_definitions)
         # Calculate per-loadout XP bonuses from the raw sources once, independently of the combat stat model.
         xp_modifiers, notes = xp_multipliers([*confirmed, *item_bonuses(objects, setup)])
         engine = Combat(CACHE / "tables", state, requirements, items, confirmed, xp_modifiers.__getitem__, setup, kills=args.samples)

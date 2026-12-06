@@ -3,7 +3,7 @@
 import unittest
 from types import SimpleNamespace
 
-from compare_combat import GOLD, NS, Requirements, loot_history_rates, summarize, xp_multipliers
+from compare_combat import GOLD, NS, Requirements, loot_history_rates, summarize, targets, xp_multipliers
 from combat import Fight
 
 
@@ -18,6 +18,48 @@ class CombatComparisonTests(unittest.TestCase):
         self.assertIs(requirements.met([level, quest, unknown]), None)
         quest["Data"]["IsOr"] = False
         self.assertIs(requirements.met([level, quest]), False)
+
+    def test_targeted_quest_search_uses_saved_step_and_keeps_normal_unlocks(self):
+        quest, enemy, stance = NS + "Quest", NS + "Enemy", NS + "Stance"
+        quest_area, normal_area = NS + "QuestArea", NS + "NormalArea"
+        active = {"Type": NS + "QuestStepActive", "Data": {"Quest": quest, "Step": 1}}
+        complete = {"Type": NS + "QuestComplete", "Data": {"Quest": quest}}
+        definitions = {quest: {"Steps": [{"Id": "intro"}, {"Id": "fight"}]}}
+        progress = {"status": 1, "steps": [{"id": "fight", "status": 1}]}
+        requirements = Requirements({"quests": {quest: progress}}, {}, definitions)
+        engine = SimpleNamespace(
+            areas={
+                quest_area: {"DisplayName": "Quest Area", "Category": NS + "Quests", "Enemies": [enemy],
+                             "DisplayRequirements": [active]},
+                normal_area: {"DisplayName": "Normal Area", "Category": NS + "CombatAreas", "Enemies": [enemy],
+                              "UnlockRequirements": [complete]},
+            },
+            dungeons={}, enemies={enemy: {"DisplayName": "Enemy Name"}},
+            stances={stance: {"CombatStyle": NS + "Melee"}},
+        )
+        for query in ("enemy name", "quest area", quest_area.casefold()):
+            with self.subTest(query=query):
+                self.assertEqual(list(targets(engine, requirements, [stance], query, {})),
+                                 [(False, quest_area, enemy, stance)])
+        self.assertEqual(list(targets(engine, requirements, [stance], "", {})), [])
+
+        progress["steps"][0]["status"] = 2
+        self.assertEqual(list(targets(engine, requirements, [stance], "enemy name", {})), [])
+        progress["status"] = 3
+        self.assertEqual(list(targets(engine, requirements, [stance], "enemy name", {})),
+                         [(False, normal_area, enemy, stance)])
+
+    def test_quest_step_requirement_can_check_an_active_task(self):
+        quest = NS + "Quest"
+        task = {"id": "fight", "status": 1}
+        saved_step = {"id": "first", "status": 1, "tasks": [task]}
+        state = {"quests": {quest: {"status": 1, "steps": [saved_step]}}}
+        definitions = {quest: {"Steps": [{"Id": "first", "TasksInOrder": [{"Id": "fight"}]}]}}
+        requirements = Requirements(state, {}, definitions)
+        active = {"Type": NS + "QuestStepActive", "Data": {"Quest": quest, "Step": 0, "Task": 0}}
+        self.assertIs(requirements.met([active]), True)
+        task["status"] = 2
+        self.assertIs(requirements.met([active]), False)
 
     def test_xp_uses_skill_and_global_sources_once(self):
         base = {"entity": "Attack", "component": "Experience", "stat": "PercentXPGained", "value": 0.1}
