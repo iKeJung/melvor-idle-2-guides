@@ -20,7 +20,7 @@ from compare_combat import (
     loadout_ids, read_comparison_inputs, setup_from_state, steam_build, write_comparison,
 )
 sys.path.insert(0, str(ROOT / "tools"))
-from build_pages import LOCAL_COMBAT_URL, public_guide_files
+from build_pages import LOCAL_COMBAT_URL, LOCAL_DASHBOARD_QUERY, public_guide_files
 
 SKILLS = ("Combat", *COMBAT_LEVELS)
 DEFAULT_COMBAT_PORT = 8772
@@ -185,7 +185,8 @@ class CombatHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.allowed():
             return
-        route = urlsplit(self.path).path
+        request = urlsplit(self.path)
+        route = request.path
         if route in FILES:
             path, mime = FILES[route]
             if route == "/":
@@ -193,9 +194,11 @@ class CombatHandler(BaseHTTPRequestHandler):
                     state = self.load_workspace()
                 except (OSError, EOFError, ValueError, KeyError, SystemExit) as exc:
                     state = {"error": str(exc)}
-                # File-based dashboards have an opaque origin and send no referrer.
+                # A file-based dashboard link is marked explicitly and sends no referrer.
                 state["return_to_previous"] = (
-                    self.headers.get("Sec-Fetch-Site") == "cross-site" and not self.headers.get("Referer")
+                    request.query == LOCAL_DASHBOARD_QUERY
+                    and self.headers.get("Sec-Fetch-Site") == "cross-site"
+                    and not self.headers.get("Referer")
                 )
                 # The JSON script element is inert. Escape its closing-tag delimiter too.
                 boot = json.dumps(state, ensure_ascii=False, allow_nan=False).replace("<", "\\u003c")

@@ -20,7 +20,8 @@ GUIDE_ASSETS = (
     "assets/progression.js",
 )
 LINK = re.compile(r'''(?P<prefix>\bhref\s*=\s*(?P<quote>["']))(?P<url>.*?)(?P=quote)''', re.IGNORECASE)
-LOCAL_COMBAT_URL = "http://127.0.0.1:8772/"
+LOCAL_DASHBOARD_QUERY = "from=dashboard"
+LOCAL_COMBAT_URL = f"http://127.0.0.1:8772/?{LOCAL_DASHBOARD_QUERY}"
 
 
 def link_to_repository(html, source, source_url, published):
