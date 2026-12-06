@@ -17,6 +17,8 @@ colors:
   cover-line: "#657d74"
   focus: "#366845"
   print-paper: "#ffffff"
+  combat-attention: "#7d3024"
+  combat-highlight: "color-mix(in srgb, #f8f9f3 78%, #d9e58e)"
 typography:
   display:
     fontFamily: "Alegreya, Georgia, serif"
@@ -84,6 +86,11 @@ typography:
     fontSize: "0.92rem"
     fontWeight: 400
     lineHeight: 1.65
+  combat-run-label:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 750
+    lineHeight: 1.6
 rounded:
   control: "0.25rem"
 spacing:
@@ -147,6 +154,23 @@ components:
     backgroundColor: "{colors.field}"
     textColor: "{colors.ink}"
     padding: "1rem"
+  combat-run:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.ink}"
+    typography: "{typography.combat-run-label}"
+    rounded: "{rounded.control}"
+    height: "2.85rem"
+  combat-run-hover:
+    backgroundColor: "{colors.pine}"
+    textColor: "{colors.cover-text}"
+  combat-run-disabled:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.muted}"
+  combat-leader:
+    backgroundColor: "{colors.combat-highlight}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
+    padding: "0.95rem 1.1rem"
 ---
 
 # Design System: Melvor Idle 2 Route Library
@@ -157,7 +181,7 @@ components:
 
 Deep pine and landscape photography suggest the cover of a natural-history reference. Cool paper, fine rules and a steady type hierarchy bring the same care to scanning and comparing entries.
 
-The route library uses the landscape cover to introduce the collection. Reading pages carry the same palette and type hierarchy into a compact pine masthead, ruled facts and wide comparison tables. [Route library](../guides/index.html) · [Library brief](surfaces/guides-index-html.md) · [Reading page brief](surfaces/guide-reading-pages.md)
+The route library uses the landscape cover to introduce the collection. Reading pages carry the palette and type hierarchy into a compact pine masthead, ruled facts and wide comparison tables. The combat comparison uses the same masthead and paper surfaces for a denser form and ranking. [Library brief](surfaces/guides-index-html.md) · [Reading page brief](surfaces/guide-reading-pages.md) · [Combat comparison brief](surfaces/tools-character-state-combat-comparison-html.md)
 
 **Key Characteristics:**
 
@@ -169,7 +193,11 @@ The route library uses the landscape cover to introduce the collection. Reading 
 
 ### Primary
 
-Citron marks wayfinding, text selection, the cover edge and the pressed guide action. Pine supports the cover and the resting guide action.
+Citron marks wayfinding, text selection, the cover edge and the pressed guide action. Pine supports the cover and the resting guide action. Citron also fills the combat run button at rest. A lighter mix of citron and field paper marks the leading result and expanded encounter.
+
+### Tertiary
+
+The dark rust used in combat marks invalid input, simulation errors and session blockers. Pair it with a message that describes the problem.
 
 ### Neutral
 
@@ -191,13 +219,15 @@ Follow a centered measure (maximum 74rem) and fluid side gutters. Align controls
 
 On reading pages, pair an 11.5rem sticky contents rail with a flexible article. At 60rem move the rail above the article and wrap the links. At 42rem stack the cover facts and keep the primary section link visible above a disclosure for the other links and files. Let tables span the article and keep horizontal scrolling inside the table region. Print uses the full page width, removes interface controls and lets the tables fit the paper.
 
+The combat comparison uses a wider measure (maximum 80rem). Keep the setup beside the ranking on desktop, narrow the setup at 60rem and stack it above the ranking at 47rem. At 35rem, arrange the main fields and each ranked encounter's labeled metrics in two columns. Keep each encounter title and the run action on their own full-width rows. [Combat comparison styles](../tools/character_state/combat-comparison.css)
+
 ## Elevation & Depth
 
-The system uses flat surfaces, fine rules and a thin accent edge. The library gets depth from landscape photography. Reading pages use tone and rule weight to separate the masthead, sections and totals.
+The system uses flat surfaces, fine rules and a thin accent edge. The library gets depth from landscape photography. Reading pages use tone and rule weight to separate the masthead, sections and totals. In the combat workspace, the setup panel and ranking leader use a border and a change in surface tone.
 
 ## Shapes
 
-Square edges frame the photography and index. Use a small radius on fields and filled actions. Thin, straight rules separate entries.
+Square edges frame the photography and index. Use a small radius on fields, filled actions and the two bordered combat panels. Thin, straight rules separate entries.
 
 ## Components
 
@@ -209,4 +239,8 @@ Square edges frame the photography and index. Use a small radius on fields and f
 - **Guide contents.** A labeled list links to article sections. A rule separates section links from calculation and print resources. On phones, the primary link is underlined and the native **More sections and files** disclosure starts collapsed when JavaScript runs. Secondary links form two columns when expanded. The links remain visible with JavaScript disabled.
 - **Comparison table.** Pine column headings carry units, and fine rules separate rows on field paper. Use bold text and a stronger rule for totals. Use a labeled, keyboard-focusable scroll region, and show a muted instruction above it when the table overflows. Wide tables keep the first column visible on phones.
 - **Calculation details.** Native disclosures keep supporting tables or assumptions near the comparison. Use a field-paper block for a formula or a rule above and below a supporting note.
+- **Progression step selector.** A labeled native select sits above the current step on field paper. An Alegreya heading and a bold sans-serif level range identify the step. Fine rules separate supporting instructions and the row with Previous, Next and the step count. A disclosure exposes the full route. [General progression guide](../guides/general-progression/1-60/guide.html)
 - **Session calculator.** Visible labels sit above native inputs in a wrapping grid on field paper. The action follows the pine, forest green and citron states. Place the result below the fields.
+- **Combat setup.** Use visible labels on the field-paper panel and group advanced options in a native disclosure above the run action. Set the full-width run button in bold system sans. Its resting citron turns pine on hover, and its disabled state uses paper and muted text. The hover color transition takes 160ms with ease and is disabled for reduced motion.
+- **Combat leader and ranking.** Keep the encounter name, setup, selected rate and session status together in the tinted lead result. Underneath, use a ruled ranking with end-aligned tabular figures. Tint the sorted header and emphasize the corresponding values in bold. Reveal details directly below the expanded encounter. On narrow screens, repeat the metric labels within each row and align their values to the start.
+- **Save and result context.** Keep the character name, save time, build and refresh action together in the masthead. Near the ranking title, use a disclosure for the settings that produced the current result and a status line when the form or save has changed.

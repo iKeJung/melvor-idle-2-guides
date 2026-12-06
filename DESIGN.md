@@ -17,6 +17,8 @@ colors:
   cover-line: "#657d74"
   focus: "#366845"
   print-paper: "#ffffff"
+  combat-attention: "#7d3024"
+  combat-highlight: "color-mix(in srgb, #f8f9f3 78%, #d9e58e)"
 typography:
   display:
     fontFamily: "Alegreya, Georgia, serif"
@@ -84,6 +86,11 @@ typography:
     fontSize: "0.92rem"
     fontWeight: 400
     lineHeight: 1.65
+  combat-run-label:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 750
+    lineHeight: 1.6
 rounded:
   control: "0.25rem"
 spacing:
@@ -147,14 +154,31 @@ components:
     backgroundColor: "{colors.field}"
     textColor: "{colors.ink}"
     padding: "1rem"
+  combat-run:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.ink}"
+    typography: "{typography.combat-run-label}"
+    rounded: "{rounded.control}"
+    height: "2.85rem"
+  combat-run-hover:
+    backgroundColor: "{colors.pine}"
+    textColor: "{colors.cover-text}"
+  combat-run-disabled:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.muted}"
+  combat-leader:
+    backgroundColor: "{colors.combat-highlight}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
+    padding: "0.95rem 1.1rem"
 ---
 
 # Design System: Melvor Idle 2 Route Library
 
 <!-- impeccable:design-map -->
 Name: Melvor Idle 2 Route Library
-Colors: primary: accent #d9e58e; neutral: paper #eff1e8; primary: pine #142b2b; neutral: field #f8f9f3; neutral: ink #172c28; neutral: muted #485b53; neutral: link #285641; neutral: link-hover #13382a (+7 more in the sidecar)
-Fonts: Alegreya (display, headline, title, guide-display, guide-headline, guide-title); system-ui (body, label, guide-body, guide-lead, guide-table-text); ui-monospace (guide-formula)
+Colors: primary: accent #d9e58e; neutral: paper #eff1e8; primary: pine #142b2b; neutral: field #f8f9f3; neutral: ink #172c28; neutral: muted #485b53; neutral: link #285641; neutral: link-hover #13382a (+9 more in the sidecar)
+Fonts: Alegreya (display, headline, title, guide-display, guide-headline, guide-title); system-ui (body, label, guide-body, guide-lead, guide-table-text, combat-run-label); ui-monospace (guide-formula)
 Spacing: label-gap 0.375rem, control-inset 0.75rem, row-padding 1.375rem, page-gutter clamp(1.25rem, 5vw, 4rem)
 Radius: control 0.25rem
 North Star: "The Specimen Index"
@@ -164,4 +188,6 @@ Rules:
 Map: guides/index.html
 Map: .impeccable/surfaces/guides-index-html.md
 Map: .impeccable/surfaces/guide-reading-pages.md
+Map: tools/character_state/combat-comparison.html
+Map: .impeccable/surfaces/tools-character-state-combat-comparison-html.md
 Full: .impeccable/design-full.md (read a section when you need its detail)

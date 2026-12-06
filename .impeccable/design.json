@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-29T15:53:27.465Z",
+  "generatedAt": "2026-12-06T20:54:33.101Z",
   "title": "Design System: Melvor Idle 2 Route Library",
   "extensions": {
     "colorMeta": {
@@ -213,6 +213,34 @@
           "oklch(85% 0 0)",
           "oklch(95% 0 0)"
         ]
+      },
+      "combat-attention": {
+        "role": "tertiary",
+        "displayName": "Dark Rust",
+        "tonalRamp": [
+          "oklch(15% 0.0385 31.1)",
+          "oklch(26% 0.0627 31.1)",
+          "oklch(38% 0.0857 31.1)",
+          "oklch(50% 0.1011 31.1)",
+          "oklch(62% 0.1099 31.1)",
+          "oklch(74% 0.0989 31.1)",
+          "oklch(85% 0.0725 31.1)",
+          "oklch(95% 0.0308 31.1)"
+        ]
+      },
+      "combat-highlight": {
+        "role": "neutral",
+        "displayName": "Citron Tint",
+        "tonalRamp": [
+          "oklch(15% 0.0110 113.6)",
+          "oklch(26% 0.0180 113.6)",
+          "oklch(38% 0.0246 113.6)",
+          "oklch(50% 0.0290 113.6)",
+          "oklch(62% 0.0315 113.6)",
+          "oklch(74% 0.0284 113.6)",
+          "oklch(85% 0.0208 113.6)",
+          "oklch(95% 0.0088 113.6)"
+        ]
       }
     },
     "typographyMeta": {
@@ -263,10 +291,20 @@
       "guide-formula": {
         "displayName": "Guide Formula",
         "purpose": "Displayed equations with wrapping for long expressions."
+      },
+      "combat-run-label": {
+        "displayName": "Combat Run Label",
+        "purpose": "Full-width simulation action in the setup panel."
       }
     },
     "shadows": [],
-    "motion": [],
+    "motion": [
+      {
+        "name": "combat-run-colors",
+        "value": "background 160ms ease, color 160ms ease",
+        "purpose": "Hover color transition for the run action. Disable the transition for reduced motion."
+      }
+    ],
     "breakpoints": [
       {
         "name": "two-column-index",
@@ -287,18 +325,22 @@
       {
         "name": "compact-guide-layout",
         "value": "42rem"
+      },
+      {
+        "name": "narrow-combat-setup",
+        "value": "60rem"
+      },
+      {
+        "name": "stacked-combat-workspace",
+        "value": "47rem"
+      },
+      {
+        "name": "compact-combat-ranking",
+        "value": "35rem"
       }
     ]
   },
   "components": [
-    {
-      "name": "Browse Link",
-      "kind": "nav",
-      "refersTo": "browse-link",
-      "description": "Citron wayfinding for a pine surface.",
-      "html": "<div class=\"ds-browse-surface\"><a class=\"ds-browse-link\" href=\"#guides\">Browse guides <svg width=\"16\" height=\"14\" aria-hidden=\"true\" viewBox=\"0 0 16 14\" fill=\"none\" stroke=\"currentColor\"><path d=\"M8 1v12m-4.5-4.5L8 13l4.5-4.5\"/></svg></a></div>",
-      "css": ".ds-browse-surface{background:var(--pine,#142b2b);padding:0 0.75rem}.ds-browse-link{display:inline-flex;align-items:center;gap:0.75rem;min-height:2.75rem;color:var(--accent,#d9e58e);font:650 0.875rem/1.55 system-ui,sans-serif;text-decoration:none;text-underline-offset:0.2em}.ds-browse-link:hover{color:var(--cover-text,#f7f5e8);text-decoration:underline}.ds-browse-link:focus-visible{outline:2px solid var(--accent,#d9e58e);outline-offset:4px}"
-    },
     {
       "name": "Search Field",
       "kind": "input",
@@ -306,14 +348,6 @@
       "description": "A labelled native search control with room for a search icon.",
       "html": "<div class=\"ds-search-field\"><label for=\"ds-search\">Search guides</label><div class=\"ds-search-control\"><svg class=\"ds-search-icon\" width=\"16\" height=\"16\" aria-hidden=\"true\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><circle cx=\"6.5\" cy=\"6.5\" r=\"5.25\"/><path d=\"m10.4 10.4 4 4\"/></svg><input id=\"ds-search\" class=\"ds-search\" type=\"search\" placeholder=\"Fletching, feathers, base rates\"></div></div>",
       "css": ".ds-search-field{display:block;color:var(--ink,#172c28)}.ds-search-field label{display:block;margin-block-end:0.375rem;font:650 0.875rem/1.55 system-ui,sans-serif}.ds-search{box-sizing:border-box;width:100%;min-width:0;min-height:2.875rem;border:1px solid var(--control,#74877a);border-radius:0.25rem;padding:0.625rem 0.75rem 0.625rem 2.5rem;background:var(--field,#f8f9f3);color:inherit;font:1rem/1.55 system-ui,sans-serif}.ds-search:hover{border-color:var(--ink,#172c28)}.ds-search:focus-visible{outline:2px solid var(--focus,#366845);outline-offset:4px}.ds-search-control{position:relative}.ds-search-icon{position:absolute;top:50%;left:0.875rem;transform:translateY(-50%);pointer-events:none;color:var(--muted,#485b53)}.ds-search{caret-color:var(--link,#285641)}.ds-search::placeholder{color:var(--muted,#485b53);opacity:1}"
-    },
-    {
-      "name": "Topic Select",
-      "kind": "input",
-      "refersTo": "topic-select",
-      "description": "A labelled native select for narrowing entries by topic.",
-      "html": "<div class=\"ds-topic-field\"><label for=\"ds-topic\">Topic</label><select id=\"ds-topic\" class=\"ds-topic\"><option>All topics</option><option>Fletching</option><option>Money-making</option></select></div>",
-      "css": ".ds-topic-field{display:block;color:var(--ink,#172c28)}.ds-topic-field label{display:block;margin-block-end:0.375rem;font:650 0.875rem/1.55 system-ui,sans-serif}.ds-topic{box-sizing:border-box;width:100%;min-width:0;min-height:2.875rem;border:1px solid var(--control,#74877a);border-radius:0.25rem;padding:0.625rem 0.75rem;background:var(--field,#f8f9f3);color:inherit;font:1rem/1.55 system-ui,sans-serif}.ds-topic:hover{border-color:var(--ink,#172c28)}.ds-topic:focus-visible{outline:2px solid var(--focus,#366845);outline-offset:4px}.ds-topic{cursor:pointer}"
     },
     {
       "name": "Guide Action",
@@ -370,11 +404,27 @@
       "description": "Labeled number inputs and a filled action for measuring GP per hour.",
       "html": "<div class=\"ds-session-calculator\" role=\"group\" aria-label=\"Session calculator\"><label>Elapsed minutes <input name=\"minutes\" type=\"number\" min=\"0.01\" step=\"any\" required></label><label>Direct GP earned <input name=\"direct\" type=\"number\" min=\"0\" step=\"any\" value=\"0\" required></label><label>Loot sale GP <input name=\"loot\" type=\"number\" min=\"0\" step=\"any\" value=\"0\" required></label><label>GP costs <input name=\"cost\" type=\"number\" min=\"0\" step=\"any\" value=\"0\" required></label><label>Compare to GP/h <input name=\"benchmark\" type=\"number\" min=\"0\" step=\"any\" value=\"10000\" required></label><button type=\"button\">Calculate GP/h</button></div>",
       "css": ".ds-session-calculator{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));align-items:end;gap:0.85rem;padding:1rem;background:var(--field,#f8f9f3);color:var(--ink,#172c28);border-block:1px solid var(--line,#b6c0b4);font:1rem/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-session-calculator label{display:grid;gap:0.375rem;font-size:0.875rem;font-weight:650}.ds-session-calculator input,.ds-session-calculator button{box-sizing:border-box;min-height:2.75rem;border-radius:0.25rem;font:inherit}.ds-session-calculator input{min-width:0;width:100%;padding:0.45rem 0.65rem;background:var(--field,#f8f9f3);color:var(--ink,#172c28);border:1px solid var(--control,#74877a);caret-color:var(--link,#285641)}.ds-session-calculator input:hover{border-color:var(--ink,#172c28)}.ds-session-calculator button{border:1px solid transparent;padding:0.4rem 0.65rem;background:var(--pine,#142b2b);color:var(--cover-text,#f7f5e8);font-weight:650;cursor:pointer}.ds-session-calculator button:hover{background:var(--link-hover,#13382a);color:var(--cover-text,#f7f5e8)}.ds-session-calculator button:active{background:var(--accent,#d9e58e);color:var(--pine,#142b2b)}.ds-session-calculator :focus-visible{outline:2px solid var(--focus,#366845);outline-offset:4px}"
+    },
+    {
+      "name": "Run Simulation",
+      "kind": "button",
+      "refersTo": "combat-run",
+      "description": "Citron action for running the local combat comparison.",
+      "html": "<button class=\"ds-combat-run\" type=\"button\">Run simulation</button>",
+      "css": ".ds-combat-run{inline-size:100%;min-height:2.85rem;background:var(--accent,#d9e58e);border:1px solid var(--link,#285641);border-radius:0.25rem;color:var(--ink,#172c28);font:750 1rem/1.6 system-ui,sans-serif;cursor:pointer;transition:background 160ms ease,color 160ms ease}.ds-combat-run:hover{background:var(--pine,#142b2b);color:var(--cover-text,#f7f5e8)}.ds-combat-run:focus-visible{outline:2px solid var(--focus,#366845);outline-offset:4px}.ds-combat-run:disabled{background:var(--paper,#eff1e8);border-color:var(--line,#b6c0b4);color:var(--muted,#485b53);cursor:wait}@media(prefers-reduced-motion:reduce){.ds-combat-run{transition:none}}"
+    },
+    {
+      "name": "Leading Combat Result",
+      "kind": "card",
+      "refersTo": "combat-leader",
+      "description": "Tinted result that keeps the encounter, ranking metric and session fit together.",
+      "html": "<article class=\"ds-combat-leader\"><div><h3>Kobold Scout</h3><p>Forest Edge · Sword and shield · Accurate · No prayer</p></div><div class=\"ds-combat-rate\"><strong>10,520</strong><span>Attack XP/h estimate</span></div><div class=\"ds-combat-availability\"><div><p><strong>Fits 1 h</strong></p><p>2,720 Net GP/h · 117 Kills/h</p></div><button class=\"ds-combat-pin\" type=\"button\">Pin as reference</button></div></article>",
+      "css": ".ds-combat-leader{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:0.65rem 1.35rem;padding:0.95rem 1.1rem;border:1px solid var(--line,#b6c0b4);border-radius:0.25rem;background:color-mix(in srgb,var(--field,#f8f9f3) 78%,var(--accent,#d9e58e));color:var(--ink,#172c28);font:1rem/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-combat-leader h3{margin:0.15rem 0 0.25rem;font:500 1.75rem/1 var(--display,Alegreya,Georgia,serif);overflow-wrap:anywhere}.ds-combat-leader p,.ds-combat-rate span{color:var(--muted,#485b53);font-size:0.875rem;margin:0}.ds-combat-rate{display:grid;text-align:end;align-self:center}.ds-combat-rate strong{font-size:1.75rem;line-height:1.08}.ds-combat-rate span{margin-block-start:0.15rem}.ds-combat-availability{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;column-gap:1rem;padding-block-start:0.55rem;border-block-start:1px solid var(--line,#b6c0b4)}.ds-combat-availability strong{color:var(--ink,#172c28)}.ds-combat-pin{border:0;padding:0;background:none;color:var(--link,#285641);min-height:2.75rem;font:650 0.875rem/1.6 system-ui,sans-serif;cursor:pointer}.ds-combat-pin:hover{text-decoration:underline}.ds-combat-pin:focus-visible{outline:2px solid var(--focus,#366845);outline-offset:4px}@media(max-width:35rem){.ds-combat-leader{padding:0.75rem}.ds-combat-leader h3,.ds-combat-rate strong{font-size:1.5rem}}"
     }
   ],
   "narrative": {
     "northStar": "The Specimen Index",
-    "overview": "Deep pine and landscape photography suggest the cover of a natural-history reference. Cool paper, fine rules and a steady type hierarchy bring the same care to scanning and comparing entries.\n\nThe route library uses the landscape cover to introduce the collection. Reading pages carry the same palette and type hierarchy into a compact pine masthead, ruled facts and wide comparison tables. [Route library](../guides/index.html) · [Library brief](surfaces/guides-index-html.md) · [Reading page brief](surfaces/guide-reading-pages.md)",
+    "overview": "Deep pine and landscape photography suggest the cover of a natural-history reference. Cool paper, fine rules and a steady type hierarchy bring the same care to scanning and comparing entries.\n\nThe route library uses the landscape cover to introduce the collection. Reading pages carry the palette and type hierarchy into a compact pine masthead, ruled facts and wide comparison tables. The combat comparison uses the same masthead and paper surfaces for a denser form and ranking. [Library brief](surfaces/guides-index-html.md) · [Reading page brief](surfaces/guide-reading-pages.md) · [Combat comparison brief](surfaces/tools-character-state-combat-comparison-html.md)",
     "keyCharacteristics": [
       "Pine cover, cool paper and a focused citron accent.",
       "Locally hosted Alegreya for headings and system sans for reading and controls.",
