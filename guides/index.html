@@ -74,6 +74,7 @@
       border-block-end: 1px solid var(--cover-line);
     }
     .wordmark { font: 500 1.5rem/1.15 var(--display); }
+    .masthead nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; }
     .masthead a {
       display: inline-flex;
       align-items: center;
@@ -294,7 +295,10 @@
   <header class="cover">
     <div class="masthead wrap">
       <p class="wordmark">Melvor Idle 2</p>
-      <a href="#guides">Browse guides <span class="arrow down" aria-hidden="true"></span></a>
+      <nav aria-label="Library">
+        <a href="#guides">Browse guides <span class="arrow down" aria-hidden="true"></span></a>
+        <a href="http://127.0.0.1:8772/" aria-describedby="local-combat-help">Combat comparison</a>
+      </nav>
     </div>
     <div class="hero wrap">
       <div>
@@ -465,7 +469,10 @@
     <p id="empty" hidden>Try a different search term or choose another topic.</p>
   </main>
   <footer class="page-footer wrap meta">
-    <p>Guides work offline. External sources need a connection.</p>
+    <div>
+      <p>Guides work offline. External sources need a connection.</p>
+      <p id="local-combat-help">Start the local combat tool with <code>.\compare-combat.ps1 -Open</code>.</p>
+    </div>
     <a href="catalog.json">View guide catalog (JSON)</a>
   </footer>
   <script>
