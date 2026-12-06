@@ -49,7 +49,8 @@ def workspace(defaults, summary, state, package):
                                       for stance in kind["Stances"]], saved_stance=saved))
     origin = summary["origin"]
     return dict(character=summary["character"], character_id=origin["character_id"],
-                save_modified_at=origin["save_modified_local"], game_build=steam_build(origin["game_package"]["signature"]["exe"]),
+                save_modified_at=origin["save_modified_local"], save_sha256=origin["save_sha256"],
+                game_build=steam_build(origin["game_package"]["signature"]["exe"]),
                 skills=list(SKILLS), loadouts=loadouts,
                 defaults=dict(skill=defaults.skill, loadout=defaults.loadout, stance=defaults.stance,
                               target=defaults.target, hours=defaults.hours, samples=defaults.samples,

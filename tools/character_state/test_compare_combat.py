@@ -47,6 +47,7 @@ class CombatComparisonTests(unittest.TestCase):
         self.assertEqual([supply["per_hour"] for supply in row["resources"]], [180, 120])
         self.assertEqual(row["stock_hours"], 0.5)
         self.assertFalse(row["survives_session"])
+        self.assertEqual(row["session_blockers"], ["supplies"])
 
     def test_historical_rate_uses_game_recorded_time(self):
         history = dict(kills=20, seconds=600, xp={"Attack": 500, "Strength": 300, "Prayer": 100}, items={},

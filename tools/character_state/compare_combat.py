@@ -174,12 +174,17 @@ def summarize(result, engine, items, state, horizon, setup_notes):
     stock_hours = min((item["stock_hours"] for item in supplies), default=None)
     survival = combat["survival"]
     flags = list(setup_notes) + list(combat["unsimulated"])
+    session_blockers = []
     if combat.get("conditional_modifiers"):
         flags.append(f"{combat['conditional_modifiers']} conditional combat stat modifier(s) excluded")
     if survival["verdict"] == "death":
         flags.append("Death predicted")
+        session_blockers.append("death")
     if stock_hours is not None and stock_hours < horizon:
         flags.append("Saved supplies run out within the requested session")
+        session_blockers.append("supplies")
+    if "Manual resume required when this enemy spawns" in flags:
+        session_blockers.append("manual_resume")
     dungeon = combat.get("dungeon", False)
     tasks = [task["length"] - task["progress"] for task in state.get("slayer", {}).get("masters", {}).values()
              if not dungeon and task.get("task") == result["enemy_id"] and task["length"] > task["progress"]]
@@ -195,8 +200,7 @@ def summarize(result, engine, items, state, horizon, setup_notes):
                 direct_gp_per_hour=direct_gold, loot_gp_per_hour=loot_gold, gross_gp_per_hour=direct_gold + loot_gold,
                 net_gp_per_hour=direct_gold + loot_gold - sum(x["value_gp_per_hour"] for x in supplies), resources=supplies,
                 stock_hours=stock_hours, deaths_per_hour=survival["deaths_per_hr"],
-                survives_session=(survival["verdict"] != "death" and (stock_hours is None or stock_hours >= horizon)
-                                  and "Manual resume required when this enemy spawns" not in flags),
+                survives_session=not session_blockers, session_blockers=session_blockers,
                 sampling_error=combat["ci"], samples=combat.get("samples"), flags=sorted(set(flags)), slayer_task_kills=tasks)
 
 
