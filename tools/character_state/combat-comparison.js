@@ -4,6 +4,7 @@ const get = (id) => document.getElementById(id);
 const whole = new Intl.NumberFormat("en", { maximumFractionDigits: 0 });
 const decimal = new Intl.NumberFormat("en", { maximumFractionDigits: 2 });
 const signedWhole = new Intl.NumberFormat("en", { maximumFractionDigits: 0, signDisplay: "exceptZero" });
+const signedDecimal = new Intl.NumberFormat("en", { maximumFractionDigits: 2, signDisplay: "exceptZero" });
 const date = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
 const fields = get("simulation-fields");
 const form = get("combat-form");
@@ -224,8 +225,10 @@ function renderReference() {
   get("reference-context").textContent = reportContext(report);
 
   const pinnedXp = metric(row, report);
+  const pinnedKills = row.kills_per_hour;
   const baseline = [
     [rateLabel(report), whole.format(pinnedXp)],
+    [rateLabel(report, "kills"), decimal.format(pinnedKills)],
     ["Net GP/h", whole.format(row.net_gp_per_hour)],
     ["Supplies last", suppliesDuration(row)],
   ];
@@ -248,11 +251,13 @@ function renderReference() {
   const supplyComparison = currentSupply == null || pinnedSupply == null ? "" :
     ` · ${supplyDelta > 0 ? "+" : supplyDelta < 0 ? "−" : ""}${formatDuration(Math.abs(supplyDelta))}`;
   const xp = metric(leader, current);
+  const kills = leader.kills_per_hour;
   const sameSkill = current.skill === report.skill;
   const facts = [
     sameSkill
       ? [rateLabel(report), `${whole.format(pinnedXp)} → ${whole.format(xp)} · Δ ${signedWhole.format(xp - pinnedXp)}`]
       : ["XP/h", `${whole.format(pinnedXp)} (${trainingLabel(report.skill)}) → ${whole.format(xp)} (${trainingLabel(current.skill)})`],
+    [rateLabel(report, "kills"), `${decimal.format(pinnedKills)} → ${decimal.format(kills)} · Δ ${signedDecimal.format(kills - pinnedKills)}`],
     ["Net GP/h", `${whole.format(row.net_gp_per_hour)} → ${whole.format(leader.net_gp_per_hour)} · Δ ${signedWhole.format(leader.net_gp_per_hour - row.net_gp_per_hour)}`],
     ["Supplies last", `${suppliesDuration(row)} → ${suppliesDuration(leader)}${supplyComparison}`],
   ];
