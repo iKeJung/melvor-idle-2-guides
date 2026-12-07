@@ -3174,6 +3174,49 @@
     "xp_above_target": 66
   },
   "alternatives": {
+    "woodcutting_progression": {
+      "starting_woodcutting_level": 47,
+      "starting_woodcutting_xp": 75126,
+      "basis": "Cut the logs and Flax for each stage in order at base rates.",
+      "stages": [
+        {
+          "fletching_level_start": 51,
+          "log_action": "MapleTree",
+          "woodcutting_level_required": 45,
+          "woodcutting_xp_required": 61510,
+          "woodcutting_xp_start": 75126,
+          "woodcutting_xp_earned_by_action": {
+            "MapleTree": 195300,
+            "FlaxBush": 8370
+          },
+          "woodcutting_xp_after": 278796
+        },
+        {
+          "fletching_level_start": 60,
+          "log_action": "YewTree",
+          "woodcutting_level_required": 60,
+          "woodcutting_xp_required": 273740,
+          "woodcutting_xp_start": 278796,
+          "woodcutting_xp_earned_by_action": {
+            "YewTree": 1317708,
+            "FlaxBush": 23814
+          },
+          "woodcutting_xp_after": 1620318
+        },
+        {
+          "fletching_level_start": 75,
+          "log_action": "MagicTree",
+          "woodcutting_level_required": 75,
+          "woodcutting_xp_required": 1210418,
+          "woodcutting_xp_start": 1620318,
+          "woodcutting_xp_earned_by_action": {
+            "MagicTree": 1150740,
+            "FlaxBush": 12786
+          },
+          "woodcutting_xp_after": 2783844
+        }
+      ]
+    },
     "bowstring_exchange": {
       "stages": [
         {
@@ -3433,6 +3476,7 @@
         "free_input_xp_per_hour": 20389.090909090908,
         "seconds_per_input_at_break_even": 66.4322033898305,
         "seconds_per_runite_bar_at_break_even": 16.810734463276834,
+        "runite_bars_per_hour_at_break_even": 214.1488825407495,
         "kelsarin_wastelander_seconds_per_kill_at_break_even": 13.983050847457624
       },
       {
@@ -3442,6 +3486,7 @@
         "free_input_xp_per_hour": 20389.090909090908,
         "seconds_per_input_at_break_even": 47.69230769230769,
         "seconds_per_runite_bar_at_break_even": 10.564102564102564,
+        "runite_bars_per_hour_at_break_even": 340.77669902912623,
         "kelsarin_wastelander_seconds_per_kill_at_break_even": 8.78714631025167
       },
       {
