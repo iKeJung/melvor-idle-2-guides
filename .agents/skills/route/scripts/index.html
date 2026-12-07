@@ -98,11 +98,33 @@
       letter-spacing: -0.04em;
       line-height: 0.98;
     }
-    .hero p {
+    .hero-summary {
       max-width: 45ch;
       margin-block-start: 1.125rem;
       color: var(--cover-muted);
       font-size: clamp(1rem, 1.5vw, 1.125rem);
+    }
+    .combat-entry { margin-block-start: 1.25rem; }
+    .combat-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 2.75rem;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid transparent;
+      border-radius: 0.25rem;
+      background: var(--accent);
+      color: var(--pine);
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .combat-link:hover { background: var(--cover-text); color: var(--pine); }
+    .combat-link:active { background: var(--cover-muted); color: var(--pine); }
+    .combat-entry p { margin-block-start: 0.5rem; color: var(--cover-muted); font-size: 0.875rem; }
+    .combat-entry code {
+      display: inline-block;
+      max-inline-size: 100%;
+      overflow-wrap: anywhere;
     }
     .cover-art {
       display: block;
@@ -277,7 +299,7 @@
       .guide-links { grid-column: auto; grid-row: auto; flex-direction: row; flex-wrap: wrap; gap: 0 1rem; }
     }
     @media (forced-colors: active) {
-      .guide-link { border: 1px solid LinkText; }
+      .combat-link, .guide-link { border: 1px solid LinkText; }
     }
     @media print {
       :root { --paper: #fff; --cover-text: var(--ink); --cover-muted: var(--muted); }
@@ -285,7 +307,7 @@
       .cover { background: transparent; border-block-end-color: var(--line); }
       .hero { display: block; padding-block: 0.75rem; }
       h1 { font-size: 3rem; }
-      .cover-art, .masthead a, .filters, #clear-filters, .arrow { display: none !important; }
+      .cover-art, .masthead a, .combat-entry, .filters, #clear-filters, .arrow { display: none !important; }
       .guide { break-inside: avoid; }
       .guide-link { padding: 0; background: transparent; color: var(--link); text-decoration: underline; }
     }
@@ -297,13 +319,21 @@
       <p class="wordmark">Melvor Idle 2</p>
       <nav aria-label="Library">
         <a href="#guides">Browse guides <span class="arrow down" aria-hidden="true"></span></a>
-        <a href="http://127.0.0.1:8772/?from=dashboard" aria-describedby="local-combat-help">Combat comparison</a>
       </nav>
     </div>
     <div class="hero wrap">
       <div>
         <h1>Route library</h1>
-        <p>Find a route for your next skill level or a way to earn GP. See the requirements and check the calculations behind each guide.</p>
+        <p class="hero-summary">Find a route for your next skill level or a way to earn GP. See the requirements and check the calculations behind each guide.</p>
+        <div class="combat-entry">
+          <a class="combat-link" href="http://127.0.0.1:8772/?from=dashboard" aria-describedby="combat-help">
+            <span data-pages-text="Set up combat simulator">Combat simulator</span>
+            <span class="arrow" aria-hidden="true"></span>
+          </a>
+          <p id="combat-help" data-pages-text="Requires Melvor Idle 2 on Steam for Windows and a local save.">
+            In PowerShell from the repository root, run <code>.\compare-combat.ps1 -Open</code>.
+          </p>
+        </div>
       </div>
       <img class="cover-art" src="assets/forest-trail.jpg" width="1056" height="704" alt="">
     </div>
@@ -336,10 +366,7 @@ $guide_rows
     <p id="empty"$empty_attributes>$empty_message</p>
   </main>
   <footer class="page-footer wrap meta">
-    <div>
-      <p>Guides work offline. External sources need a connection.</p>
-      <p id="local-combat-help">Start the local combat tool with <code>.\compare-combat.ps1 -Open</code>.</p>
-    </div>
+    <p>Guides work offline. External sources need a connection.</p>
     <a href="catalog.json">View guide catalog (JSON)</a>
   </footer>
   <script>

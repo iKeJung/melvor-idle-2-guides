@@ -20,6 +20,11 @@ GUIDE_ASSETS = (
     "assets/progression.js",
 )
 LINK = re.compile(r'''(?P<prefix>\bhref\s*=\s*(?P<quote>["']))(?P<url>.*?)(?P=quote)''', re.IGNORECASE)
+PAGES_TEXT = re.compile(
+    r'(?P<start><(?P<tag>span|p)\b[^<>]*?) data-pages-text="(?P<text>[^"]*)"'
+    r'(?P<attributes>[^<>]*>).*?(?P<end></(?P=tag)>)',
+    re.DOTALL,
+)
 LOCAL_DASHBOARD_QUERY = "from=dashboard"
 LOCAL_COMBAT_URL = f"http://127.0.0.1:8772/?{LOCAL_DASHBOARD_QUERY}"
 
@@ -44,7 +49,10 @@ def link_to_repository(html, source, source_url, published):
         url = urlunsplit((base.scheme, base.netloc, base.path, link.query, link.fragment))
         return f'{match["prefix"]}{url}{match["quote"]}'
 
-    return LINK.sub(replace, html)
+    html = LINK.sub(replace, html)
+    if source == GUIDES / "index.html":
+        html = PAGES_TEXT.sub(r"\g<start>\g<attributes>\g<text>\g<end>", html)
+    return html
 
 
 def public_guide_files():

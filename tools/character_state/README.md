@@ -2,7 +2,9 @@
 
 Read the latest local **Melvor Idle 2 Steam/Windows** autosave without opening windows or controlling the UI. The reader accepts save versions v31, v32, and v33 (tested with save v32 on Steam build 26886380 and verified against a live v33 save); other save versions are rejected.
 
-Set up the environment once from the project root:
+## Setup
+
+Create a Python environment from the repository root:
 
 ```powershell
 python -m venv .venv
@@ -47,7 +49,7 @@ Queries refresh the snapshot by default and return the requested JSON with units
 
 ## Combat comparison
 
-Run `.\compare-combat.ps1 -Open` to open the local comparison page. With the server running, **Combat comparison** in the offline guide library header and in `data/character/report.html` opens the same page. Keep PowerShell open while using it and press `Ctrl+C` to close the server. The dashboard links use the default loopback port 8772. If you pass `-Port` to choose another port or `-Port 0` to use an available port, open the address printed in PowerShell.
+After [setting up the Python environment](#setup), run `.\compare-combat.ps1 -Open` in PowerShell from the repository root. With the server running, **Combat simulator** below the offline guide library introduction and **Combat comparison** in `data/character/report.html` open the same page. Keep PowerShell open while using it and press `Ctrl+C` to close the server. The dashboard links use the default loopback port 8772. If you pass `-Port` to choose another port or `-Port 0` to use an available port, open the address printed in PowerShell.
 
 Use **Back to dashboard** in the comparison header to return to the dashboard. When you open the comparison directly, the link opens the local route library. Refresh an older character report with `.\extract-character.ps1` to update its comparison link.
 
