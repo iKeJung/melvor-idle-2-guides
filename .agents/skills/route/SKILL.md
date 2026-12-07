@@ -16,6 +16,10 @@ Create a researched guide and an HTML reference artifact in this project's libra
 - By default, minimize total time to the target level, starting at the exact beginning of the stated level, without stock and with auxiliary skills already at the required levels. Use base modifiers as a reference. Sufficient auxiliary levels do not imply unlocked equipment, ranks, quests, or upgrades.
 - Incorporate stock, current XP, equipment, bonuses, or other objectives supplied by the user. Ask about other conditions only when essential; otherwise record assumptions and conditional scenarios.
 
+## Branch setup
+
+For each new guide task, run `git fetch origin`. After a successful fetch, create a `codex/<topic>` branch directly from the refreshed `origin/main` before editing. Reuse the task branch when continuing the same work.
+
 ## Research and calculation
 
 1. Confirm the game and version. This project's default is **Melvor Idle 2**; do not mix in recipes or bonuses from the first Melvor Idle. Consult current web sources, prioritizing extracted game data, mechanics documentation, and databases that identify builds. Record dates, URLs, and known builds; explain relevant discrepancies.
@@ -80,4 +84,5 @@ guides/
 
    The script validates records before generating `guides/catalog.json` and `guides/index.html`. `--check` verifies integrity and synchronization without writing. Fix failures before delivery.
 3. Confirm the index includes the guide and all paths point to existing files.
-4. Deliver absolute links to **the final guide and the library index**. Briefly state the assumption with the largest effect on the recommendation. Delivering the file is part of the task; do not finish with chat research alone.
+4. Review and stage the task changes, then commit them in logical, self-contained units using Conventional Commits. Keep each guide's files and the generated index updates they require in the same commit. Commit independently useful supporting changes separately.
+5. Deliver absolute links to **the final guide and the library index**. Briefly state the assumption with the largest effect on the recommendation. Delivering the file is part of the task; do not finish with chat research alone.
