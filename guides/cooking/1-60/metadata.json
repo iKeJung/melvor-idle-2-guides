@@ -1,0 +1,20 @@
+{
+  "schema_version": 2,
+  "id": "cooking-1-60",
+  "game": "Melvor Idle 2",
+  "skill": "Cooking",
+  "slug": "cooking",
+  "level_start": 1,
+  "level_end": 60,
+  "title": "Cooking from level 1 to 60",
+  "summary": "A fish-based leveling route with gathering time, failed cooks, Cookstation costs and ingredient alternatives.",
+  "updated_on": "2026-12-07",
+  "status": "reference",
+  "artifact": "guide.html",
+  "calculations": "calculations.json",
+  "tags": [
+    "gathering included",
+    "base rates",
+    "cookstations"
+  ]
+}

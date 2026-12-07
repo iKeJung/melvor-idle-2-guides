@@ -1,0 +1,6198 @@
+{
+  "guide_id": "cooking-1-60",
+  "game_version": {
+    "game": "Melvor Idle 2: A RuneScape Adventure",
+    "version": "0.11.8-alpha",
+    "channel": "Windows Steam Early Access public",
+    "steam_build": 27079290,
+    "data_package": "Data/Packages/MelvorBase.json",
+    "package_sha256": "7bdd9a6dbcd3c5f86f741822c30f8aeb37833f71c129f10aa1162d7e1edd560a",
+    "analysis_date": "2026-12-07"
+  },
+  "units": {
+    "time": "seconds",
+    "xp": "Cooking XP",
+    "currency": "GP",
+    "chance": "fraction",
+    "materials": "item units",
+    "fishing_casts": "expected casts",
+    "cooking_attempts": "expected attempts"
+  },
+  "assumptions": [
+    "Start with 0 XP, 0 GP and no materials. The first 20 Raw Shrimp gathered unlock Cooking and can be cooked. Auxiliary levels are ready. Fishing 55, Mining 35 and Smithing 35 cover the primary route.",
+    "No initial equipment bonuses, Fishing upgrades, Fishing priority, mastery points, pet, Astrology, consumables, bait, or random bonus events are assumed for the reference.",
+    "Cooking rolls succeed at min(1, (69 + level + added proficiency)/(69 + recipe difficulty)). Failure pays no XP or product. Ingredients are consumed except when preserved. Cookstation bonuses stack, with purchase costs paid at each unlock.",
+    "Compare all available non-Astrology fishing spots in scope. Each cast takes the midpoint time and has one weighted ordinary catch when it succeeds. Choose single-fish or paired-fish recipes level by level from available options and carry surplus XP and expected ordinary fish forward. The alternative crop routes use break-even analysis. This is a heuristic comparison of base options.",
+    "Hard recipe and level limits use whole successful batches. Catch counts, failures, preservation, doubling, and unconsumed supplies are expectations. Plan inventories with upward rounding of displayed quantities and continue gathering if short.",
+    "Fund each station from whole cooked fish held at the time of purchase, then sell extra Raw Sea Bream for 84 GP each. The Sea Edge model excludes side loot revenue. Upgrade costs include capped base mining probabilities and smelting.",
+    "Cooking, Fishing, Mining, Smithing, Thieving and Hunting occupy the main action queue. Farming and Ranching can run in parallel, so only remaining blocking wait and active setup or supply time are comparable with the recipe thresholds.",
+    "No timed acquisition run or personalized performance measurement was used. Shopping clicks, manual check-in delays, offline action limits, and time to level auxiliary skills are outside the estimate."
+  ],
+  "xp_thresholds": {
+    "1": 0,
+    "2": 83,
+    "3": 174,
+    "4": 276,
+    "5": 388,
+    "6": 512,
+    "7": 650,
+    "8": 801,
+    "9": 969,
+    "10": 1154,
+    "11": 1358,
+    "12": 1583,
+    "13": 1832,
+    "14": 2107,
+    "15": 2410,
+    "16": 2745,
+    "17": 3115,
+    "18": 3523,
+    "19": 3973,
+    "20": 4470,
+    "21": 5018,
+    "22": 5623,
+    "23": 6291,
+    "24": 7028,
+    "25": 7841,
+    "26": 8739,
+    "27": 9730,
+    "28": 10823,
+    "29": 12030,
+    "30": 13362,
+    "31": 14832,
+    "32": 16455,
+    "33": 18246,
+    "34": 20223,
+    "35": 22405,
+    "36": 24813,
+    "37": 27472,
+    "38": 30407,
+    "39": 33646,
+    "40": 37222,
+    "41": 41170,
+    "42": 45527,
+    "43": 50338,
+    "44": 55648,
+    "45": 61510,
+    "46": 67982,
+    "47": 75126,
+    "48": 83013,
+    "49": 91719,
+    "50": 101331,
+    "51": 111943,
+    "52": 123658,
+    "53": 136592,
+    "54": 150871,
+    "55": 166634,
+    "56": 184038,
+    "57": 203252,
+    "58": 224464,
+    "59": 247884,
+    "60": 273740
+  },
+  "cooking_recipes": {
+    "MelvorBase:Shrimp": {
+      "name": "Shrimp",
+      "level": 1,
+      "difficulty": 31,
+      "xp_per_success": 5,
+      "seconds_per_attempt": 3.0,
+      "category": "BasicRecipes",
+      "inputs": {
+        "RawShrimp": 1
+      },
+      "output_per_success": 1,
+      "additional_requirements": null
+    },
+    "MelvorBase:Sardine": {
+      "name": "Sardine",
+      "level": 6,
+      "difficulty": 38,
+      "xp_per_success": 10,
+      "seconds_per_attempt": 3.0,
+      "category": "BasicRecipes",
+      "inputs": {
+        "RawSardine": 1
+      },
+      "output_per_success": 1,
+      "additional_requirements": null
+    },
+    "MelvorBase:Beef": {
+      "name": "Beef",
+      "level": 10,
+      "difficulty": 72,
+      "xp_per_success": 4,
+      "seconds_per_attempt": 3.0,
+      "category": "BasicRecipes",
+      "inputs": {
+        "RawBeef": 1
+      },
+      "output_per_success": 1,
+      "additional_requirements": null
+    },
+    "MelvorBase:Herring": {
+      "name": "Herring",
+      "level": 12,
+      "difficulty": 75,
+      "xp_per_success": 10,
+      "seconds_per_attempt": 3.0,
+      "category": "BasicRecipes",
+      "inputs": {
+        "RawHerring": 1
+      },
+      "output_per_success": 1,
+      "additional_requirements": null
+    },
+    "MelvorBase:Chicken": {
+      "name": "Chicken",
+      "level": 15,
+      "difficulty": 80,
+      "xp_per_success": 5,
+      "seconds_per_attempt": 3.0,
+      "category": "BasicRecipes",
+      "inputs": {
+        "RawChicken": 1
+      },
+      "output_per_success": 1,
+      "additional_requirements": null
+    },
+    "MelvorBase:Perch": {
+      "name": "Perch",
+      "level": 18,
+      "difficulty": 84,
+      "xp_per_success": 14,
+      "seconds_per_attempt": 3.0,
+      "category": "BasicRecipes",
+      "inputs": {
+        "RawPerch": 1
+      },
+      "output_per_success": 1,
+      "additional_requirements": null
+    },
+    "MelvorBase:Trout": {
+      "name": "Trout",
+      "level": 23,
+      "difficulty": 112,
+      "xp_per_success": 21,
+      "seconds_per_attempt": 3.0,
+      "category": "BasicRecipes",
+      "inputs": {
+        "RawTrout": 1
+      },
+      "output_per_success": 1,
+      "additional_requirements": null
+    },
+    "MelvorBase:Mackerel": {
+      "name": "Mackerel",
+      "level": 27,
+      "difficulty": 118,
+      "xp_per_success": 11,
+      "seconds_per_attempt": 3.0,
+      "category": "BasicRecipes",
+      "inputs": {
+        "RawMackerel": 1
+      },
+      "output_per_success": 1,
+      "additional_requirements": null
+    },
+    "MelvorBase:Pike": {
+      "name": "Pike",
+      "level": 32,
+      "difficulty": 147,
+      "xp_per_success": 28,
+      "seconds_per_attempt": 3.0,
+      "category": "BasicRecipes",
+      "inputs": {
+        "RawPike": 1
+      },
+      "output_per_success": 1,
+      "additional_requirements": null
+    },
+    "MelvorBase:Salmon": {
+      "name": "Salmon",
+      "level": 39,
+      "difficulty": 157,
+      "xp_per_success": 29,
+      "seconds_per_attempt": 3.0,
+      "category": "BasicRecipes",
+      "inputs": {
+        "RawSalmon": 1
+      },
+      "output_per_success": 1,
+      "additional_requirements": null
+    },
+    "MelvorBase:Lobster": {
+      "name": "Lobster",
+      "level": 44,
+      "difficulty": 185,
+      "xp_per_success": 39,
+      "seconds_per_attempt": 3.0,
+      "category": "BasicRecipes",
+      "inputs": {
+        "RawLobster": 1
+      },
+      "output_per_success": 1,
+      "additional_requirements": null
+    },
+    "MelvorBase:Glowfin": {
+      "name": "Glowfin",
+      "level": 49,
+      "difficulty": 192,
+      "xp_per_success": 22,
+      "seconds_per_attempt": 3.0,
+      "category": "BasicRecipes",
+      "inputs": {
+        "RawGlowfin": 1
+      },
+      "output_per_success": 1,
+      "additional_requirements": null
+    },
+    "MelvorBase:SeaBream": {
+      "name": "Sea Bream",
+      "level": 55,
+      "difficulty": 222,
+      "xp_per_success": 45,
+      "seconds_per_attempt": 3.0,
+      "category": "BasicRecipes",
+      "inputs": {
+        "RawSeaBream": 1
+      },
+      "output_per_success": 1,
+      "additional_requirements": null
+    },
+    "MelvorBase:Cheese": {
+      "name": "Cheese",
+      "level": 1,
+      "difficulty": 1,
+      "xp_per_success": 1,
+      "seconds_per_attempt": 3.0,
+      "category": "RecipeBases",
+      "inputs": {
+        "Milk": 1
+      },
+      "output_per_success": 1,
+      "additional_requirements": null
+    },
+    "MelvorBase:Bread": {
+      "name": "Bread",
+      "level": 5,
+      "difficulty": 1,
+      "xp_per_success": 5,
+      "seconds_per_attempt": 3.0,
+      "category": "RecipeBases",
+      "inputs": {
+        "BucketofWater": 1,
+        "Flour": 1,
+        "Milk": 1
+      },
+      "output_per_success": 1,
+      "additional_requirements": null
+    },
+    "MelvorBase:SweetDough": {
+      "name": "Sweet Dough",
+      "level": 36,
+      "difficulty": 1,
+      "xp_per_success": 16,
+      "seconds_per_attempt": 3.0,
+      "category": "RecipeBases",
+      "inputs": {
+        "BucketofWater": 1,
+        "Flour": 1,
+        "Egg": 1,
+        "Milk": 1,
+        "Sugar": 1
+      },
+      "output_per_success": 1,
+      "additional_requirements": null
+    },
+    "MelvorBase:CakeBase": {
+      "name": "Cake Base",
+      "level": 23,
+      "difficulty": 1,
+      "xp_per_success": 20,
+      "seconds_per_attempt": 3.0,
+      "category": "RecipeBases",
+      "inputs": {
+        "BucketofWater": 1,
+        "Flour": 2,
+        "Egg": 2,
+        "Milk": 2,
+        "Sugar": 2
+      },
+      "output_per_success": 1,
+      "additional_requirements": null
+    },
+    "MelvorBase:SoupBase": {
+      "name": "Soup Base",
+      "level": 39,
+      "difficulty": 1,
+      "xp_per_success": 6,
+      "seconds_per_attempt": 3.0,
+      "category": "RecipeBases",
+      "inputs": {
+        "BucketofWater": 1,
+        "Onion": 1,
+        "Garlic": 1
+      },
+      "output_per_success": 1,
+      "additional_requirements": null
+    },
+    "MelvorBase:SushiBase": {
+      "name": "Sushi Base",
+      "level": 23,
+      "difficulty": 1,
+      "xp_per_success": 5,
+      "seconds_per_attempt": 3.0,
+      "category": "RecipeBases",
+      "inputs": {
+        "Grain": 1,
+        "Seaweed": 1
+      },
+      "output_per_success": 1,
+      "additional_requirements": null
+    },
+    "MelvorBase:BeefSandwich": {
+      "name": "Beef Sandwich",
+      "level": 15,
+      "difficulty": 84,
+      "xp_per_success": 28,
+      "seconds_per_attempt": 3.0,
+      "category": "IntermediateRecipes",
+      "inputs": {
+        "Bread": 1,
+        "RawBeef": 1,
+        "Lettuce": 1,
+        "Onion": 1
+      },
+      "output_per_success": 2,
+      "additional_requirements": null
+    },
+    "MelvorBase:ChickenSandwich": {
+      "name": "Chicken Sandwich",
+      "level": 20,
+      "difficulty": 120,
+      "xp_per_success": 38,
+      "seconds_per_attempt": 3.0,
+      "category": "IntermediateRecipes",
+      "inputs": {
+        "Bread": 1,
+        "RawChicken": 1,
+        "Lettuce": 1,
+        "Onion": 1
+      },
+      "output_per_success": 2,
+      "additional_requirements": null
+    },
+    "MelvorBase:LobsterSandwich": {
+      "name": "Lobster Sandwich",
+      "level": 49,
+      "difficulty": 217,
+      "xp_per_success": 132,
+      "seconds_per_attempt": 3.0,
+      "category": "IntermediateRecipes",
+      "inputs": {
+        "Bread": 1,
+        "RawLobster": 1,
+        "Lettuce": 1,
+        "Onion": 1
+      },
+      "output_per_success": 2,
+      "additional_requirements": null
+    },
+    "MelvorBase:BananaPancake": {
+      "name": "Banana Pancake",
+      "level": 36,
+      "difficulty": 170,
+      "xp_per_success": 92,
+      "seconds_per_attempt": 3.0,
+      "category": "IntermediateRecipes",
+      "inputs": {
+        "SweetDough": 1,
+        "Honey": 1,
+        "Banana": 2
+      },
+      "output_per_success": 3,
+      "additional_requirements": null
+    },
+    "MelvorBase:ApplePancake": {
+      "name": "Apple Pancake",
+      "level": 51,
+      "difficulty": 252,
+      "xp_per_success": 161,
+      "seconds_per_attempt": 3.0,
+      "category": "IntermediateRecipes",
+      "inputs": {
+        "SweetDough": 1,
+        "Honey": 1,
+        "Apple": 2
+      },
+      "output_per_success": 3,
+      "additional_requirements": null
+    },
+    "MelvorBase:StrawberryCake": {
+      "name": "Strawberry Cake",
+      "level": 23,
+      "difficulty": 124,
+      "xp_per_success": 52,
+      "seconds_per_attempt": 3.0,
+      "category": "IntermediateRecipes",
+      "inputs": {
+        "CakeBase": 1,
+        "Strawberry": 8
+      },
+      "output_per_success": 1,
+      "additional_requirements": null
+    },
+    "MelvorBase:ApplePie": {
+      "name": "Apple Pie",
+      "level": 50,
+      "difficulty": 248,
+      "xp_per_success": 154,
+      "seconds_per_attempt": 3.0,
+      "category": "IntermediateRecipes",
+      "inputs": {
+        "SweetDough": 1,
+        "Apple": 2
+      },
+      "output_per_success": 2,
+      "additional_requirements": null
+    },
+    "MelvorBase:CherryPie": {
+      "name": "Cherry Pie",
+      "level": 60,
+      "difficulty": 291,
+      "xp_per_success": 203,
+      "seconds_per_attempt": 3.0,
+      "category": "IntermediateRecipes",
+      "inputs": {
+        "SweetDough": 1,
+        "Cherry": 2
+      },
+      "output_per_success": 2,
+      "additional_requirements": null
+    },
+    "MelvorBase:SalmonSoup": {
+      "name": "Salmon Soup",
+      "level": 39,
+      "difficulty": 175,
+      "xp_per_success": 60,
+      "seconds_per_attempt": 3.0,
+      "category": "IntermediateRecipes",
+      "inputs": {
+        "SoupBase": 1,
+        "RawSalmon": 1
+      },
+      "output_per_success": 6,
+      "additional_requirements": null
+    },
+    "MelvorBase:SeaBreamSoup": {
+      "name": "Sea Bream Soup",
+      "level": 58,
+      "difficulty": 262,
+      "xp_per_success": 105,
+      "seconds_per_attempt": 3.0,
+      "category": "IntermediateRecipes",
+      "inputs": {
+        "SoupBase": 1,
+        "RawSeaBream": 1
+      },
+      "output_per_success": 6,
+      "additional_requirements": null
+    },
+    "MelvorBase:TroutSushi": {
+      "name": "Trout Sushi",
+      "level": 23,
+      "difficulty": 124,
+      "xp_per_success": 41,
+      "seconds_per_attempt": 3.0,
+      "category": "IntermediateRecipes",
+      "inputs": {
+        "SushiBase": 1,
+        "RawTrout": 1
+      },
+      "output_per_success": 4,
+      "additional_requirements": null
+    },
+    "MelvorBase:SalmonSushi": {
+      "name": "Salmon Sushi",
+      "level": 39,
+      "difficulty": 175,
+      "xp_per_success": 59,
+      "seconds_per_attempt": 3.0,
+      "category": "IntermediateRecipes",
+      "inputs": {
+        "SushiBase": 1,
+        "RawSalmon": 1
+      },
+      "output_per_success": 4,
+      "additional_requirements": null
+    },
+    "MelvorBase:BasicBait": {
+      "name": "Basic Bait",
+      "level": 6,
+      "difficulty": 1,
+      "xp_per_success": 5,
+      "seconds_per_attempt": 3.0,
+      "category": "Bait",
+      "inputs": {
+        "RawShrimp": 1,
+        "RawSardine": 1
+      },
+      "output_per_success": 8,
+      "additional_requirements": null
+    },
+    "MelvorBase:MackerelBait": {
+      "name": "Mackerel Bait",
+      "level": 27,
+      "difficulty": 1,
+      "xp_per_success": 5,
+      "seconds_per_attempt": 3.0,
+      "category": "Bait",
+      "inputs": {
+        "RawMackerel": 1
+      },
+      "output_per_success": 20,
+      "additional_requirements": null
+    },
+    "MelvorBase:GlowfinBait": {
+      "name": "Glowfin Bait",
+      "level": 49,
+      "difficulty": 1,
+      "xp_per_success": 9,
+      "seconds_per_attempt": 3.0,
+      "category": "Bait",
+      "inputs": {
+        "RawGlowfin": 1
+      },
+      "output_per_success": 6,
+      "additional_requirements": null
+    },
+    "MelvorBase:SeedBait": {
+      "name": "Seed Bait",
+      "level": 4,
+      "difficulty": 1,
+      "xp_per_success": 3,
+      "seconds_per_attempt": 3.0,
+      "category": "Bait",
+      "inputs": {
+        "Grain": 5
+      },
+      "output_per_success": 4,
+      "additional_requirements": null
+    },
+    "MelvorBase:VegeBait": {
+      "name": "Veggie Bait",
+      "level": 15,
+      "difficulty": 1,
+      "xp_per_success": 2,
+      "seconds_per_attempt": 3.0,
+      "category": "Bait",
+      "inputs": {
+        "Lettuce": 1,
+        "PenrilHerb": 1
+      },
+      "output_per_success": 4,
+      "additional_requirements": null
+    },
+    "MelvorBase:HoneyBarkBait": {
+      "name": "Honey Bark Bait",
+      "level": 21,
+      "difficulty": 1,
+      "xp_per_success": 3,
+      "seconds_per_attempt": 3.0,
+      "category": "Bait",
+      "inputs": {
+        "OakLog": 1,
+        "Honey": 2
+      },
+      "output_per_success": 4,
+      "additional_requirements": null
+    },
+    "MelvorBase:MeatBait": {
+      "name": "Meat Bait",
+      "level": 45,
+      "difficulty": 1,
+      "xp_per_success": 10,
+      "seconds_per_attempt": 3.0,
+      "category": "Bait",
+      "inputs": {
+        "RawMeat": 3
+      },
+      "output_per_success": 4,
+      "additional_requirements": null
+    },
+    "MelvorBase:BasicDough": {
+      "name": "Basic Dough",
+      "level": 3,
+      "difficulty": 1,
+      "xp_per_success": 4,
+      "seconds_per_attempt": 3.0,
+      "category": "RecipeBases",
+      "inputs": {
+        "BucketofWater": 1,
+        "Flour": 1
+      },
+      "output_per_success": 1,
+      "additional_requirements": null
+    },
+    "MelvorBase:MoonlightMinnow": {
+      "name": "Moonlight Minnow",
+      "level": 35,
+      "difficulty": 152,
+      "xp_per_success": 14,
+      "seconds_per_attempt": 3.0,
+      "category": "BasicRecipes",
+      "inputs": {
+        "RawMoonlightMinnow": 1
+      },
+      "output_per_success": 1,
+      "additional_requirements": null
+    },
+    "MelvorBase:MinnowPie": {
+      "name": "Minnow Pie",
+      "level": 39,
+      "difficulty": 190,
+      "xp_per_success": 62,
+      "seconds_per_attempt": 3.0,
+      "category": "IntermediateRecipes",
+      "inputs": {
+        "Milk": 1,
+        "Egg": 1,
+        "Cheese": 1,
+        "RawMoonlightMinnow": 3
+      },
+      "output_per_success": 3,
+      "additional_requirements": null
+    },
+    "MelvorBase:ReliefRationsMeat": {
+      "name": "Relief Rations (Meat)",
+      "level": 40,
+      "difficulty": 1,
+      "xp_per_success": 180,
+      "seconds_per_attempt": 3.0,
+      "category": "Quests",
+      "inputs": {
+        "Beef": 5,
+        "Chicken": 5,
+        "BeefSandwich": 5,
+        "ChickenSandwich": 5
+      },
+      "output_per_success": 1,
+      "additional_requirements": [
+        {
+          "Type": "MelvorBase:QuestStepActive",
+          "Data": {
+            "IsOr": false,
+            "Component": {
+              "Entity": "MelvorBase:Quests",
+              "Component": "Quests"
+            },
+            "Quest": "MelvorBase:MQ9",
+            "Step": 2,
+            "Task": null,
+            "GoalIdIncomplete": null
+          }
+        }
+      ]
+    },
+    "MelvorBase:ReliefRationsSeafood": {
+      "name": "Relief Rations (Seafood)",
+      "level": 40,
+      "difficulty": 1,
+      "xp_per_success": 150,
+      "seconds_per_attempt": 3.0,
+      "category": "Quests",
+      "inputs": {
+        "Pike": 5,
+        "SalmonSoup": 5,
+        "TroutSushi": 10
+      },
+      "output_per_success": 1,
+      "additional_requirements": [
+        {
+          "Type": "MelvorBase:QuestStepActive",
+          "Data": {
+            "IsOr": false,
+            "Component": {
+              "Entity": "MelvorBase:Quests",
+              "Component": "Quests"
+            },
+            "Quest": "MelvorBase:MQ9",
+            "Step": 2,
+            "Task": null,
+            "GoalIdIncomplete": null
+          }
+        }
+      ]
+    },
+    "MelvorBase:ReliefRationsVeggie": {
+      "name": "Relief Rations (Veggie)",
+      "level": 40,
+      "difficulty": 1,
+      "xp_per_success": 80,
+      "seconds_per_attempt": 3.0,
+      "category": "Quests",
+      "inputs": {
+        "Corn": 25,
+        "Potato": 25
+      },
+      "output_per_success": 1,
+      "additional_requirements": [
+        {
+          "Type": "MelvorBase:QuestStepActive",
+          "Data": {
+            "IsOr": false,
+            "Component": {
+              "Entity": "MelvorBase:Quests",
+              "Component": "Quests"
+            },
+            "Quest": "MelvorBase:MQ9",
+            "Step": 2,
+            "Task": null,
+            "GoalIdIncomplete": null
+          }
+        }
+      ]
+    }
+  },
+  "fishing_spots": {
+    "MelvorBase:ShallowPools": {
+      "name": "Shallow Pools",
+      "level": 1,
+      "location": "ShallowShores",
+      "other_requirements": [],
+      "min_seconds": 4.0,
+      "max_seconds": 8.0,
+      "cast_seconds": 6.0,
+      "fish_chance": 0.8,
+      "catch_per_cast": {
+        "RawShrimp": 0.8
+      },
+      "special_products": [
+        {
+          "item": "BaitBox",
+          "quantity": 1,
+          "chance": 0.01
+        }
+      ]
+    },
+    "MelvorBase:CalmShallows": {
+      "name": "Calm Shallows",
+      "level": 6,
+      "location": "ShallowShores",
+      "other_requirements": [],
+      "min_seconds": 5.0,
+      "max_seconds": 11.0,
+      "cast_seconds": 8.0,
+      "fish_chance": 0.8,
+      "catch_per_cast": {
+        "RawSardine": 0.4,
+        "RawShrimp": 0.4
+      },
+      "special_products": [
+        {
+          "item": "PearlClam",
+          "quantity": 1,
+          "chance": 0.005
+        }
+      ]
+    },
+    "MelvorBase:RockyShores": {
+      "name": "Rocky Shores",
+      "level": 44,
+      "location": "ShallowShores",
+      "other_requirements": [],
+      "min_seconds": 6.0,
+      "max_seconds": 22.0,
+      "cast_seconds": 14.0,
+      "fish_chance": 0.9,
+      "catch_per_cast": {
+        "RawSardine": 0.4,
+        "RawLobster": 0.5
+      },
+      "special_products": [
+        {
+          "item": "SeashellNecklace",
+          "quantity": 1,
+          "chance": 0.001
+        }
+      ]
+    },
+    "MelvorBase:QuietBend": {
+      "name": "Quiet Bend",
+      "level": 12,
+      "location": "ShrapnelRiver",
+      "other_requirements": [],
+      "min_seconds": 6.0,
+      "max_seconds": 12.0,
+      "cast_seconds": 9.0,
+      "fish_chance": 0.8,
+      "catch_per_cast": {
+        "RawHerring": 0.8
+      },
+      "special_products": [
+        {
+          "item": "Rope",
+          "quantity": 3,
+          "chance": 0.03
+        }
+      ]
+    },
+    "MelvorBase:PebbleBank": {
+      "name": "Pebble Bank",
+      "level": 23,
+      "location": "ShrapnelRiver",
+      "other_requirements": [],
+      "min_seconds": 8.0,
+      "max_seconds": 16.0,
+      "cast_seconds": 12.0,
+      "fish_chance": 0.9,
+      "catch_per_cast": {
+        "RawHerring": 0.4,
+        "RawTrout": 0.5
+      },
+      "special_products": [
+        {
+          "item": "RustyAncientDagger",
+          "quantity": 1,
+          "chance": 0.005
+        }
+      ]
+    },
+    "MelvorBase:RapidRuns": {
+      "name": "Rapid Runs",
+      "level": 39,
+      "location": "ShrapnelRiver",
+      "other_requirements": [],
+      "min_seconds": 9.0,
+      "max_seconds": 17.0,
+      "cast_seconds": 13.0,
+      "fish_chance": 0.9,
+      "catch_per_cast": {
+        "RawTrout": 0.36,
+        "RawSalmon": 0.54
+      },
+      "special_products": [
+        {
+          "item": "ShrapnelRepellentGloves",
+          "quantity": 1,
+          "chance": 0.002
+        }
+      ]
+    },
+    "MelvorBase:DockWaters": {
+      "name": "Dock Waters",
+      "level": 18,
+      "location": "LemvorPier",
+      "other_requirements": [],
+      "min_seconds": 5.0,
+      "max_seconds": 17.0,
+      "cast_seconds": 11.0,
+      "fish_chance": 0.8,
+      "catch_per_cast": {
+        "RawPerch": 0.8
+      },
+      "special_products": [
+        {
+          "item": "SeaweedClump",
+          "quantity": 1,
+          "chance": 0.007
+        },
+        {
+          "item": "BaitBox",
+          "quantity": 3,
+          "chance": 0.02
+        }
+      ]
+    },
+    "MelvorBase:PierWalk": {
+      "name": "Pier Walk",
+      "level": 32,
+      "location": "LemvorPier",
+      "other_requirements": [],
+      "min_seconds": 6.0,
+      "max_seconds": 18.0,
+      "cast_seconds": 12.0,
+      "fish_chance": 0.8,
+      "catch_per_cast": {
+        "RawPerch": 0.4,
+        "RawPike": 0.4
+      },
+      "special_products": [
+        {
+          "item": "LemonChest",
+          "quantity": 1,
+          "chance": 0.005
+        }
+      ]
+    },
+    "MelvorBase:SeaEdge": {
+      "name": "Sea Edge",
+      "level": 55,
+      "location": "LemvorPier",
+      "other_requirements": [],
+      "min_seconds": 9.0,
+      "max_seconds": 19.0,
+      "cast_seconds": 14.0,
+      "fish_chance": 0.9,
+      "catch_per_cast": {
+        "RawSeaBream": 0.9
+      },
+      "special_products": [
+        {
+          "item": "SeaweedClump",
+          "quantity": 1,
+          "chance": 0.03
+        }
+      ]
+    },
+    "MelvorBase:WindsweptShores": {
+      "name": "Windswept Shores",
+      "level": 27,
+      "location": "WindyCoastline",
+      "other_requirements": [],
+      "min_seconds": 2.0,
+      "max_seconds": 10.0,
+      "cast_seconds": 6.0,
+      "fish_chance": 0.9,
+      "catch_per_cast": {
+        "RawMackerel": 0.9
+      },
+      "special_products": [
+        {
+          "item": "SteadfastNet",
+          "quantity": 1,
+          "chance": 0.002
+        }
+      ]
+    },
+    "MelvorBase:ShimmeringDepths": {
+      "name": "Shimmering Depths",
+      "level": 49,
+      "location": "GlowingDepths",
+      "other_requirements": [],
+      "min_seconds": 4.0,
+      "max_seconds": 10.0,
+      "cast_seconds": 7.0,
+      "fish_chance": 1,
+      "catch_per_cast": {
+        "RawGlowfin": 1.0
+      },
+      "special_products": [
+        {
+          "item": "GlowSpore",
+          "quantity": 2,
+          "chance": 1
+        },
+        {
+          "item": "GlowstoneRing",
+          "quantity": 1,
+          "chance": 0.0002
+        }
+      ]
+    },
+    "MelvorBase:MoonlitStream": {
+      "name": "Moonlit Stream",
+      "level": 35,
+      "location": "ShrapnelRiver",
+      "other_requirements": [
+        {
+          "Type": "MelvorBase:AstrologyEventStatistic",
+          "Data": {
+            "IsOr": false,
+            "Value": 1,
+            "Statistic": "MelvorBase:AstrologyTimesEventObserved",
+            "Event": "MelvorBase:AmeriaObservation5"
+          }
+        }
+      ],
+      "min_seconds": 6.0,
+      "max_seconds": 12.0,
+      "cast_seconds": 9.0,
+      "fish_chance": 0.9,
+      "catch_per_cast": {
+        "RawMoonlightMinnow": 0.9
+      },
+      "special_products": [
+        {
+          "item": "MoonlightCharm",
+          "quantity": 1,
+          "chance": 0.001
+        }
+      ]
+    }
+  },
+  "mining_inputs": {
+    "CopperOre": {
+      "break_chance": 0.3,
+      "max_hits": 4,
+      "expected_hits": 2.533,
+      "seconds_per_hit": 1.5,
+      "yield_per_break": 1
+    },
+    "IronOre": {
+      "break_chance": 0.24,
+      "max_hits": 5,
+      "expected_hits": 3.11019776,
+      "seconds_per_hit": 1.5,
+      "yield_per_break": 1
+    },
+    "Coal": {
+      "break_chance": 0.33,
+      "max_hits": 4,
+      "expected_hits": 2.419663,
+      "seconds_per_hit": 1.5,
+      "yield_per_break": 1
+    },
+    "MithrilOre": {
+      "break_chance": 0.15,
+      "max_hits": 7,
+      "expected_hits": 4.529486078124999,
+      "seconds_per_hit": 1.5,
+      "yield_per_break": 1
+    },
+    "AdamantiteOre": {
+      "break_chance": 0.125,
+      "max_hits": 8,
+      "expected_hits": 5.251128673553467,
+      "seconds_per_hit": 1.5,
+      "yield_per_break": 1
+    },
+    "RuniteOre": {
+      "break_chance": 0.1,
+      "max_hits": 10,
+      "expected_hits": 6.5132155990000005,
+      "seconds_per_hit": 1.5,
+      "yield_per_break": 1
+    }
+  },
+  "cookstations": [
+    {
+      "id": "MelvorBase:CopperCookstation",
+      "name": "Copper Cookstation",
+      "level": 5,
+      "gp": 2000,
+      "bars": {
+        "CopperBar": 25
+      },
+      "ore": {
+        "CopperOre": 25
+      },
+      "smelting_seconds": 62.5,
+      "mining_seconds": 94.9875,
+      "funding_casts": 26.666666666666664,
+      "funding_seconds": 373.3333333333333,
+      "bonuses": {
+        "FlatProficiency": 10
+      }
+    },
+    {
+      "id": "MelvorBase:IronCookstation",
+      "name": "Iron Cookstation",
+      "level": 10,
+      "gp": 15000,
+      "bars": {
+        "IronBar": 50
+      },
+      "ore": {
+        "IronOre": 50
+      },
+      "smelting_seconds": 125.0,
+      "mining_seconds": 233.264832,
+      "funding_casts": 198.88888888888889,
+      "funding_seconds": 2784.4444444444443,
+      "bonuses": {
+        "FlatProficiency": 10,
+        "PreservationChance": 0.05
+      }
+    },
+    {
+      "id": "MelvorBase:SteelCookstation",
+      "name": "Steel Cookstation",
+      "level": 25,
+      "gp": 50000,
+      "bars": {
+        "SteelBar": 100
+      },
+      "ore": {
+        "IronOre": 100,
+        "Coal": 100
+      },
+      "smelting_seconds": 250.0,
+      "mining_seconds": 829.479114,
+      "funding_casts": 662.2222222222222,
+      "funding_seconds": 9271.11111111111,
+      "bonuses": {
+        "FlatProficiency": 10
+      }
+    },
+    {
+      "id": "MelvorBase:MithrilCookstation",
+      "name": "Mithril Cookstation",
+      "level": 35,
+      "gp": 100000,
+      "bars": {
+        "MithrilBar": 150
+      },
+      "ore": {
+        "MithrilOre": 150,
+        "Coal": 300
+      },
+      "smelting_seconds": 375.0,
+      "mining_seconds": 2107.9827175781247,
+      "funding_casts": 1323.3333333333333,
+      "funding_seconds": 18526.666666666664,
+      "bonuses": {
+        "FlatProficiency": 15,
+        "DoublingChance": 0.05
+      }
+    },
+    {
+      "id": "MelvorBase:AdamantCookstation",
+      "name": "Adamant Cookstation",
+      "level": 45,
+      "gp": 250000,
+      "bars": {
+        "AdamantiteBar": 200
+      },
+      "ore": {
+        "AdamantiteOre": 200,
+        "Coal": 800
+      },
+      "smelting_seconds": 500.0,
+      "mining_seconds": 4478.93420206604,
+      "funding_casts": 3307.777777777778,
+      "funding_seconds": 46308.88888888889,
+      "bonuses": {
+        "FlatProficiency": 15,
+        "PreservationChance": 0.05
+      }
+    },
+    {
+      "id": "MelvorBase:RuneCookstation",
+      "name": "Rune Cookstation",
+      "level": 55,
+      "gp": 500000,
+      "bars": {
+        "RuniteBar": 350
+      },
+      "ore": {
+        "RuniteOre": 350,
+        "Coal": 2100
+      },
+      "smelting_seconds": 875.0,
+      "mining_seconds": 11041.376639475,
+      "funding_casts": 6614.444444444444,
+      "funding_seconds": 92602.22222222222,
+      "bonuses": {
+        "FlatProficiency": 15
+      }
+    }
+  ],
+  "recommended": {
+    "summary": {
+      "elapsed_seconds": 238551.63402116942,
+      "fishing_seconds": 159559.3568169985,
+      "cooking_seconds": 56636.28526281503,
+      "funding_seconds": 18277.777777777774,
+      "mining_seconds": 3265.7141635781245,
+      "smithing_seconds": 812.5,
+      "chef_hat_seconds": 0,
+      "fur_seconds": 0,
+      "mitt_crafting_seconds": 0,
+      "mitt_batches": 0,
+      "final_xp": 273748.0,
+      "effective_xp_per_hour": 4131.150910131875
+    },
+    "stages": [
+      {
+        "level_start": 1,
+        "level_end": 6,
+        "spot": "ShallowPools",
+        "method": [
+          "Shrimp"
+        ],
+        "xp_start": 0,
+        "xp_end": 515.0,
+        "attempts": {
+          "Shrimp": 138.70338469171193
+        },
+        "successes": {
+          "Shrimp": 103
+        },
+        "raw_inputs": {
+          "RawShrimp": 138.70338469171193
+        },
+        "expected_catch": {
+          "RawShrimp": 138.7033846917119
+        },
+        "xp": 515.0,
+        "casts": 173.3792308646399,
+        "seconds": 1456.3855392629753,
+        "fishing_seconds": 1040.2753851878392,
+        "cooking_seconds": 416.11015407513577,
+        "effective_xp_per_hour": 1273.0145624339577
+      },
+      {
+        "level_start": 6,
+        "level_end": 18,
+        "spot": "CalmShallows",
+        "method": [
+          "Sardine",
+          "Shrimp"
+        ],
+        "xp_start": 515.0,
+        "xp_end": 3525.0,
+        "attempts": {
+          "Sardine": 213.96649186516578,
+          "Shrimp": 212.94685355369822
+        },
+        "successes": {
+          "Sardine": 198,
+          "Shrimp": 206
+        },
+        "raw_inputs": {
+          "RawSardine": 205.8627131195532,
+          "RawShrimp": 204.83927779612245
+        },
+        "expected_catch": {
+          "RawSardine": 205.86271311955326,
+          "RawShrimp": 205.86271311955326
+        },
+        "xp": 3010.0,
+        "casts": 514.656782798883,
+        "seconds": 5397.994298647657,
+        "fishing_seconds": 4117.254262391064,
+        "cooking_seconds": 1280.740036256592,
+        "effective_xp_per_hour": 2007.4122721312822
+      },
+      {
+        "level_start": 18,
+        "level_end": 23,
+        "spot": "DockWaters",
+        "method": [
+          "Perch"
+        ],
+        "xp_start": 3525.0,
+        "xp_end": 6297.0,
+        "attempts": {
+          "Perch": 277.47138168310255
+        },
+        "successes": {
+          "Perch": 198
+        },
+        "raw_inputs": {
+          "RawPerch": 263.59781259894737
+        },
+        "expected_catch": {
+          "RawPerch": 263.59781259894737
+        },
+        "xp": 2772.0,
+        "casts": 329.4972657486842,
+        "seconds": 4456.884068284834,
+        "fishing_seconds": 3624.469923235526,
+        "cooking_seconds": 832.4141450493075,
+        "effective_xp_per_hour": 2239.053079933566
+      },
+      {
+        "level_start": 23,
+        "level_end": 27,
+        "spot": "PebbleBank",
+        "method": [
+          "Herring",
+          "Trout"
+        ],
+        "xp_start": 6297.0,
+        "xp_end": 9738.0,
+        "attempts": {
+          "Herring": 134.51992757228498,
+          "Trout": 169.09837714611965
+        },
+        "successes": {
+          "Herring": 111,
+          "Trout": 111
+        },
+        "raw_inputs": {
+          "RawHerring": 127.79393119367072,
+          "RawTrout": 160.6434582888137
+        },
+        "expected_catch": {
+          "RawHerring": 128.51476663105095,
+          "RawTrout": 160.6434582888137
+        },
+        "xp": 3441.0,
+        "casts": 321.2869165776274,
+        "seconds": 4766.297913086741,
+        "fishing_seconds": 3855.4429989315277,
+        "cooking_seconds": 910.8549141552139,
+        "effective_xp_per_hour": 2598.998263618307
+      },
+      {
+        "level_start": 27,
+        "level_end": 32,
+        "spot": "WindsweptShores",
+        "method": [
+          "Mackerel"
+        ],
+        "xp_start": 9738.0,
+        "xp_end": 16459.0,
+        "attempts": {
+          "Mackerel": 891.3724210349293
+        },
+        "successes": {
+          "Mackerel": 611
+        },
+        "raw_inputs": {
+          "RawMackerel": 846.8037999831829
+        },
+        "expected_catch": {
+          "RawMackerel": 846.8037999831827
+        },
+        "xp": 6721.0,
+        "casts": 940.8931110924252,
+        "seconds": 8319.47592965934,
+        "fishing_seconds": 5645.358666554551,
+        "cooking_seconds": 2674.117263104788,
+        "effective_xp_per_hour": 2908.308192075116
+      },
+      {
+        "level_start": 32,
+        "level_end": 39,
+        "spot": "PierWalk",
+        "method": [
+          "Perch",
+          "Pike"
+        ],
+        "xp_start": 16459.0,
+        "xp_end": 33651.0,
+        "attempts": {
+          "Perch": 541.026697034168,
+          "Pike": 541.4672431273945
+        },
+        "successes": {
+          "Perch": 508,
+          "Pike": 360
+        },
+        "raw_inputs": {
+          "RawPerch": 513.9753621824597,
+          "RawPike": 514.3938809710247
+        },
+        "expected_catch": {
+          "RawPerch": 514.3938809710248,
+          "RawPike": 514.3938809710248
+        },
+        "xp": 17192.0,
+        "casts": 1285.9847024275618,
+        "seconds": 18679.298249615425,
+        "fishing_seconds": 15431.816429130742,
+        "cooking_seconds": 3247.481820484687,
+        "effective_xp_per_hour": 3313.357877417811
+      },
+      {
+        "level_start": 39,
+        "level_end": 49,
+        "spot": "RapidRuns",
+        "method": [
+          "Trout",
+          "Salmon"
+        ],
+        "xp_start": 33651.0,
+        "xp_end": 91720.0,
+        "attempts": {
+          "Trout": 1188.356541835582,
+          "Salmon": 1785.1228300878852
+        },
+        "successes": {
+          "Trout": 1039,
+          "Salmon": 1250
+        },
+        "raw_inputs": {
+          "RawTrout": 1128.9387147438028,
+          "RawSalmon": 1695.8666885834905
+        },
+        "expected_catch": {
+          "RawTrout": 1130.5777923889937,
+          "RawSalmon": 1695.8666885834905
+        },
+        "xp": 58069.0,
+        "casts": 3140.4938677472046,
+        "seconds": 49746.85839648406,
+        "fishing_seconds": 40826.42028071366,
+        "cooking_seconds": 8920.438115770401,
+        "effective_xp_per_hour": 4202.243251903015
+      },
+      {
+        "level_start": 49,
+        "level_end": 60,
+        "spot": "ShimmeringDepths",
+        "method": [
+          "Glowfin"
+        ],
+        "xp_start": 91720.0,
+        "xp_end": 273748.0,
+        "attempts": {
+          "Glowfin": 12784.709604639638
+        },
+        "successes": {
+          "Glowfin": 8274
+        },
+        "raw_inputs": {
+          "RawGlowfin": 12145.474124407656
+        },
+        "expected_catch": {
+          "RawGlowfin": 12145.474124407656
+        },
+        "xp": 182028.0,
+        "casts": 12145.474124407656,
+        "seconds": 123372.44768477249,
+        "fishing_seconds": 85018.31887085359,
+        "cooking_seconds": 38354.12881391891,
+        "effective_xp_per_hour": 5311.565201935131
+      }
+    ],
+    "by_level": [
+      {
+        "spot": "ShallowPools",
+        "method": [
+          "Shrimp"
+        ],
+        "level": 1,
+        "xp": 85.0,
+        "successes": {
+          "Shrimp": 17
+        },
+        "attempts": {
+          "Shrimp": 24.28571428571429
+        },
+        "success_chances": {
+          "Shrimp": 0.7
+        },
+        "raw_inputs": {
+          "RawShrimp": 24.28571428571429
+        },
+        "casts": 30.35714285714286,
+        "expected_catch": {
+          "RawShrimp": 24.285714285714292
+        },
+        "fishing_seconds": 182.14285714285717,
+        "cooking_seconds": 72.85714285714286,
+        "seconds": 255.00000000000003,
+        "rate": 1199.9999999999998,
+        "xp_start": 0,
+        "xp_end": 85.0,
+        "proficiency_bonus": 0,
+        "preservation_chance": 0,
+        "leftover_raw": {
+          "RawShrimp": 3.552713678800501e-15
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "ShallowPools",
+        "method": [
+          "Shrimp"
+        ],
+        "level": 2,
+        "xp": 90.0,
+        "successes": {
+          "Shrimp": 18
+        },
+        "attempts": {
+          "Shrimp": 25.35211267605634
+        },
+        "success_chances": {
+          "Shrimp": 0.71
+        },
+        "raw_inputs": {
+          "RawShrimp": 25.35211267605634
+        },
+        "casts": 31.69014084507042,
+        "expected_catch": {
+          "RawShrimp": 25.352112676056336
+        },
+        "fishing_seconds": 190.14084507042253,
+        "cooking_seconds": 76.05633802816902,
+        "seconds": 266.19718309859155,
+        "rate": 1217.142857142857,
+        "xp_start": 85.0,
+        "xp_end": 175.0,
+        "proficiency_bonus": 0,
+        "preservation_chance": 0,
+        "leftover_raw": {
+          "RawShrimp": 0.0
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "ShallowPools",
+        "method": [
+          "Shrimp"
+        ],
+        "level": 3,
+        "xp": 105.0,
+        "successes": {
+          "Shrimp": 21
+        },
+        "attempts": {
+          "Shrimp": 29.166666666666668
+        },
+        "success_chances": {
+          "Shrimp": 0.72
+        },
+        "raw_inputs": {
+          "RawShrimp": 29.166666666666668
+        },
+        "casts": 36.458333333333336,
+        "expected_catch": {
+          "RawShrimp": 29.16666666666667
+        },
+        "fishing_seconds": 218.75,
+        "cooking_seconds": 87.5,
+        "seconds": 306.25,
+        "rate": 1234.2857142857142,
+        "xp_start": 175.0,
+        "xp_end": 280.0,
+        "proficiency_bonus": 0,
+        "preservation_chance": 0,
+        "leftover_raw": {
+          "RawShrimp": 3.552713678800501e-15
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "ShallowPools",
+        "method": [
+          "Shrimp"
+        ],
+        "level": 4,
+        "xp": 110.0,
+        "successes": {
+          "Shrimp": 22
+        },
+        "attempts": {
+          "Shrimp": 30.136986301369863
+        },
+        "success_chances": {
+          "Shrimp": 0.73
+        },
+        "raw_inputs": {
+          "RawShrimp": 30.136986301369863
+        },
+        "casts": 37.671232876712324,
+        "expected_catch": {
+          "RawShrimp": 30.13698630136986
+        },
+        "fishing_seconds": 226.02739726027394,
+        "cooking_seconds": 90.41095890410959,
+        "seconds": 316.43835616438355,
+        "rate": 1251.4285714285716,
+        "xp_start": 280.0,
+        "xp_end": 390.0,
+        "proficiency_bonus": 0,
+        "preservation_chance": 0,
+        "leftover_raw": {
+          "RawShrimp": 0.0
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "ShallowPools",
+        "method": [
+          "Shrimp"
+        ],
+        "level": 5,
+        "xp": 125.0,
+        "successes": {
+          "Shrimp": 25
+        },
+        "attempts": {
+          "Shrimp": 29.761904761904763
+        },
+        "success_chances": {
+          "Shrimp": 0.84
+        },
+        "raw_inputs": {
+          "RawShrimp": 29.761904761904763
+        },
+        "casts": 37.20238095238095,
+        "expected_catch": {
+          "RawShrimp": 29.76190476190476
+        },
+        "fishing_seconds": 223.2142857142857,
+        "cooking_seconds": 89.28571428571429,
+        "seconds": 312.5,
+        "rate": 1440.0,
+        "xp_start": 390.0,
+        "xp_end": 515.0,
+        "proficiency_bonus": 10,
+        "preservation_chance": 0,
+        "leftover_raw": {
+          "RawShrimp": -3.552713678800501e-15
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "CalmShallows",
+        "method": [
+          "Sardine",
+          "Shrimp"
+        ],
+        "level": 6,
+        "xp": 135.0,
+        "successes": {
+          "Sardine": 9,
+          "Shrimp": 9
+        },
+        "attempts": {
+          "Sardine": 11.329411764705883,
+          "Shrimp": 10.588235294117647
+        },
+        "success_chances": {
+          "Sardine": 0.794392523364486,
+          "Shrimp": 0.85
+        },
+        "raw_inputs": {
+          "RawSardine": 11.329411764705883,
+          "RawShrimp": 10.588235294117647
+        },
+        "casts": 28.323529411764703,
+        "expected_catch": {
+          "RawSardine": 11.329411764705881,
+          "RawShrimp": 11.329411764705881
+        },
+        "fishing_seconds": 226.58823529411762,
+        "cooking_seconds": 65.75294117647059,
+        "seconds": 292.3411764705882,
+        "rate": 1662.4411445128578,
+        "xp_start": 515.0,
+        "xp_end": 650.0,
+        "proficiency_bonus": 10,
+        "preservation_chance": 0,
+        "leftover_raw": {
+          "RawShrimp": 0.7411764705882309,
+          "RawSardine": -1.7763568394002505e-15
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "CalmShallows",
+        "method": [
+          "Sardine",
+          "Shrimp"
+        ],
+        "level": 7,
+        "xp": 155.0,
+        "successes": {
+          "Sardine": 10,
+          "Shrimp": 11
+        },
+        "attempts": {
+          "Sardine": 12.44186046511628,
+          "Shrimp": 12.790697674418604
+        },
+        "success_chances": {
+          "Sardine": 0.8037383177570093,
+          "Shrimp": 0.86
+        },
+        "raw_inputs": {
+          "RawSardine": 12.44186046511628,
+          "RawShrimp": 12.790697674418604
+        },
+        "casts": 31.1046511627907,
+        "expected_catch": {
+          "RawSardine": 12.44186046511628,
+          "RawShrimp": 12.44186046511628
+        },
+        "fishing_seconds": 248.8372093023256,
+        "cooking_seconds": 75.69767441860466,
+        "seconds": 324.5348837209302,
+        "rate": 1719.3837334288785,
+        "xp_start": 650.0,
+        "xp_end": 805.0,
+        "proficiency_bonus": 10,
+        "preservation_chance": 0,
+        "leftover_raw": {
+          "RawShrimp": 0.39233926128590646,
+          "RawSardine": -1.7763568394002505e-15
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "CalmShallows",
+        "method": [
+          "Sardine",
+          "Shrimp"
+        ],
+        "level": 8,
+        "xp": 165.0,
+        "successes": {
+          "Sardine": 11,
+          "Shrimp": 11
+        },
+        "attempts": {
+          "Sardine": 13.528735632183908,
+          "Shrimp": 12.64367816091954
+        },
+        "success_chances": {
+          "Sardine": 0.8130841121495327,
+          "Shrimp": 0.87
+        },
+        "raw_inputs": {
+          "RawSardine": 13.528735632183908,
+          "RawShrimp": 12.64367816091954
+        },
+        "casts": 33.821839080459775,
+        "expected_catch": {
+          "RawSardine": 13.52873563218391,
+          "RawShrimp": 13.52873563218391
+        },
+        "fishing_seconds": 270.5747126436782,
+        "cooking_seconds": 78.51724137931035,
+        "seconds": 349.09195402298855,
+        "rate": 1701.5574067366895,
+        "xp_start": 805.0,
+        "xp_end": 970.0,
+        "proficiency_bonus": 10,
+        "preservation_chance": 0,
+        "leftover_raw": {
+          "RawShrimp": 1.277396732550276,
+          "RawSardine": 0.0
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "CalmShallows",
+        "method": [
+          "Sardine",
+          "Shrimp"
+        ],
+        "level": 9,
+        "xp": 185.0,
+        "successes": {
+          "Sardine": 12,
+          "Shrimp": 13
+        },
+        "attempts": {
+          "Sardine": 14.590909090909092,
+          "Shrimp": 14.772727272727273
+        },
+        "success_chances": {
+          "Sardine": 0.822429906542056,
+          "Shrimp": 0.88
+        },
+        "raw_inputs": {
+          "RawSardine": 14.590909090909092,
+          "RawShrimp": 14.772727272727273
+        },
+        "casts": 36.47727272727273,
+        "expected_catch": {
+          "RawSardine": 14.590909090909092,
+          "RawShrimp": 14.590909090909092
+        },
+        "fishing_seconds": 291.8181818181818,
+        "cooking_seconds": 88.0909090909091,
+        "seconds": 379.9090909090909,
+        "rate": 1753.0509691313712,
+        "xp_start": 970.0,
+        "xp_end": 1155.0,
+        "proficiency_bonus": 10,
+        "preservation_chance": 0,
+        "leftover_raw": {
+          "RawShrimp": 1.0955785507320943,
+          "RawSardine": 0.0
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "CalmShallows",
+        "method": [
+          "Sardine",
+          "Shrimp"
+        ],
+        "level": 10,
+        "xp": 205.0,
+        "successes": {
+          "Sardine": 13,
+          "Shrimp": 15
+        },
+        "attempts": {
+          "Sardine": 14.05050505050505,
+          "Shrimp": 15.151515151515152
+        },
+        "success_chances": {
+          "Sardine": 0.9252336448598131,
+          "Shrimp": 0.99
+        },
+        "raw_inputs": {
+          "RawSardine": 13.347979797979797,
+          "RawShrimp": 14.393939393939394
+        },
+        "casts": 33.369949494949495,
+        "expected_catch": {
+          "RawSardine": 13.347979797979798,
+          "RawShrimp": 13.347979797979798
+        },
+        "fishing_seconds": 266.95959595959596,
+        "cooking_seconds": 87.6060606060606,
+        "seconds": 354.5656565656566,
+        "rate": 2081.4198621161186,
+        "xp_start": 1155.0,
+        "xp_end": 1360.0,
+        "proficiency_bonus": 20,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 0.049618954772498114,
+          "RawSardine": 1.7763568394002505e-15
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "CalmShallows",
+        "method": [
+          "Sardine",
+          "Shrimp"
+        ],
+        "level": 11,
+        "xp": 225.0,
+        "successes": {
+          "Sardine": 15,
+          "Shrimp": 15
+        },
+        "attempts": {
+          "Sardine": 16.05,
+          "Shrimp": 15.0
+        },
+        "success_chances": {
+          "Sardine": 0.9345794392523364,
+          "Shrimp": 1
+        },
+        "raw_inputs": {
+          "RawSardine": 15.2475,
+          "RawShrimp": 14.25
+        },
+        "casts": 38.118749999999984,
+        "expected_catch": {
+          "RawSardine": 15.247499999999995,
+          "RawShrimp": 15.247499999999995
+        },
+        "fishing_seconds": 304.9499999999999,
+        "cooking_seconds": 93.15,
+        "seconds": 398.0999999999999,
+        "rate": 2034.6646571213269,
+        "xp_start": 1360.0,
+        "xp_end": 1585.0,
+        "proficiency_bonus": 20,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.0471189547724933,
+          "RawSardine": -3.552713678800501e-15
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "CalmShallows",
+        "method": [
+          "Sardine",
+          "Shrimp"
+        ],
+        "level": 12,
+        "xp": 250.0,
+        "successes": {
+          "Sardine": 16,
+          "Shrimp": 18
+        },
+        "attempts": {
+          "Sardine": 16.95049504950495,
+          "Shrimp": 18.0
+        },
+        "success_chances": {
+          "Sardine": 0.9439252336448598,
+          "Shrimp": 1
+        },
+        "raw_inputs": {
+          "RawSardine": 16.102970297029703,
+          "RawShrimp": 17.099999999999998
+        },
+        "casts": 40.257425742574256,
+        "expected_catch": {
+          "RawSardine": 16.102970297029703,
+          "RawShrimp": 16.102970297029703
+        },
+        "fishing_seconds": 322.05940594059405,
+        "cooking_seconds": 104.85148514851485,
+        "seconds": 426.9108910891089,
+        "rate": 2108.168282387866,
+        "xp_start": 1585.0,
+        "xp_end": 1835.0,
+        "proficiency_bonus": 20,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 0.050089251802198476,
+          "RawSardine": -3.552713678800501e-15
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "CalmShallows",
+        "method": [
+          "Sardine",
+          "Shrimp"
+        ],
+        "level": 13,
+        "xp": 275.0,
+        "successes": {
+          "Sardine": 18,
+          "Shrimp": 19
+        },
+        "attempts": {
+          "Sardine": 18.88235294117647,
+          "Shrimp": 19.0
+        },
+        "success_chances": {
+          "Sardine": 0.9532710280373832,
+          "Shrimp": 1
+        },
+        "raw_inputs": {
+          "RawSardine": 17.938235294117646,
+          "RawShrimp": 18.05
+        },
+        "casts": 44.9997768704945,
+        "expected_catch": {
+          "RawSardine": 17.999910748197802,
+          "RawShrimp": 17.999910748197802
+        },
+        "fishing_seconds": 359.998214963956,
+        "cooking_seconds": 113.64705882352942,
+        "seconds": 473.6452737874854,
+        "rate": 2090.17181166721,
+        "xp_start": 1835.0,
+        "xp_end": 2110.0,
+        "proficiency_bonus": 20,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 0.0,
+          "RawSardine": 0.06167545408015229
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "CalmShallows",
+        "method": [
+          "Sardine",
+          "Shrimp"
+        ],
+        "level": 14,
+        "xp": 300.0,
+        "successes": {
+          "Sardine": 20,
+          "Shrimp": 20
+        },
+        "attempts": {
+          "Sardine": 20.776699029126213,
+          "Shrimp": 20.0
+        },
+        "success_chances": {
+          "Sardine": 0.9626168224299065,
+          "Shrimp": 1
+        },
+        "raw_inputs": {
+          "RawSardine": 19.7378640776699,
+          "RawShrimp": 19.0
+        },
+        "casts": 49.190471558974366,
+        "expected_catch": {
+          "RawSardine": 19.67618862358975,
+          "RawShrimp": 19.67618862358975
+        },
+        "fishing_seconds": 393.5237724717949,
+        "cooking_seconds": 122.33009708737865,
+        "seconds": 515.8538695591735,
+        "rate": 2093.6161648315665,
+        "xp_start": 2110.0,
+        "xp_end": 2410.0,
+        "proficiency_bonus": 20,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 0.6761886235897485,
+          "RawSardine": 0.0
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "CalmShallows",
+        "method": [
+          "Sardine",
+          "Shrimp"
+        ],
+        "level": 15,
+        "xp": 335.0,
+        "successes": {
+          "Sardine": 22,
+          "Shrimp": 23
+        },
+        "attempts": {
+          "Sardine": 22.634615384615383,
+          "Shrimp": 23.0
+        },
+        "success_chances": {
+          "Sardine": 0.9719626168224299,
+          "Shrimp": 1
+        },
+        "raw_inputs": {
+          "RawSardine": 21.502884615384612,
+          "RawShrimp": 21.849999999999998
+        },
+        "casts": 53.75721153846154,
+        "expected_catch": {
+          "RawSardine": 21.502884615384616,
+          "RawShrimp": 21.502884615384616
+        },
+        "fishing_seconds": 430.0576923076923,
+        "cooking_seconds": 136.90384615384613,
+        "seconds": 566.9615384615385,
+        "rate": 2127.1284173393938,
+        "xp_start": 2410.0,
+        "xp_end": 2745.0,
+        "proficiency_bonus": 20,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 0.3290732389743667,
+          "RawSardine": 3.552713678800501e-15
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "CalmShallows",
+        "method": [
+          "Sardine",
+          "Shrimp"
+        ],
+        "level": 16,
+        "xp": 370.0,
+        "successes": {
+          "Sardine": 25,
+          "Shrimp": 24
+        },
+        "attempts": {
+          "Sardine": 25.476190476190474,
+          "Shrimp": 24.0
+        },
+        "success_chances": {
+          "Sardine": 0.9813084112149533,
+          "Shrimp": 1
+        },
+        "raw_inputs": {
+          "RawSardine": 24.20238095238095,
+          "RawShrimp": 22.799999999999997
+        },
+        "casts": 60.505952380952365,
+        "expected_catch": {
+          "RawSardine": 24.20238095238095,
+          "RawShrimp": 24.20238095238095
+        },
+        "fishing_seconds": 484.0476190476189,
+        "cooking_seconds": 148.42857142857142,
+        "seconds": 632.4761904761904,
+        "rate": 2106.0081313055266,
+        "xp_start": 2745.0,
+        "xp_end": 3115.0,
+        "proficiency_bonus": 20,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.7314541913553185,
+          "RawSardine": 3.552713678800501e-15
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "CalmShallows",
+        "method": [
+          "Sardine",
+          "Shrimp"
+        ],
+        "level": 17,
+        "xp": 410.0,
+        "successes": {
+          "Sardine": 27,
+          "Shrimp": 28
+        },
+        "attempts": {
+          "Sardine": 27.254716981132077,
+          "Shrimp": 28.0
+        },
+        "success_chances": {
+          "Sardine": 0.9906542056074766,
+          "Shrimp": 1
+        },
+        "raw_inputs": {
+          "RawSardine": 25.891981132075472,
+          "RawShrimp": 26.599999999999998
+        },
+        "casts": 64.72995283018867,
+        "expected_catch": {
+          "RawSardine": 25.89198113207547,
+          "RawShrimp": 25.89198113207547
+        },
+        "fishing_seconds": 517.8396226415093,
+        "cooking_seconds": 165.76415094339623,
+        "seconds": 683.6037735849055,
+        "rate": 2159.1454831497895,
+        "xp_start": 3115.0,
+        "xp_end": 3525.0,
+        "proficiency_bonus": 20,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "DockWaters",
+        "method": [
+          "Perch"
+        ],
+        "level": 18,
+        "xp": 448.0,
+        "successes": {
+          "Perch": 32
+        },
+        "attempts": {
+          "Perch": 45.757009345794394
+        },
+        "success_chances": {
+          "Perch": 0.6993464052287581
+        },
+        "raw_inputs": {
+          "RawPerch": 43.46915887850467
+        },
+        "casts": 54.336448598130836,
+        "expected_catch": {
+          "RawPerch": 43.46915887850467
+        },
+        "fishing_seconds": 597.7009345794391,
+        "cooking_seconds": 137.2710280373832,
+        "seconds": 734.9719626168223,
+        "rate": 2194.3694209201194,
+        "xp_start": 3525.0,
+        "xp_end": 3973.0,
+        "proficiency_bonus": 20,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.0
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "DockWaters",
+        "method": [
+          "Perch"
+        ],
+        "level": 19,
+        "xp": 504.0,
+        "successes": {
+          "Perch": 36
+        },
+        "attempts": {
+          "Perch": 51.0
+        },
+        "success_chances": {
+          "Perch": 0.7058823529411765
+        },
+        "raw_inputs": {
+          "RawPerch": 48.449999999999996
+        },
+        "casts": 60.56249999999999,
+        "expected_catch": {
+          "RawPerch": 48.449999999999996
+        },
+        "fishing_seconds": 666.1874999999999,
+        "cooking_seconds": 153.0,
+        "seconds": 819.1874999999999,
+        "rate": 2214.8775463492793,
+        "xp_start": 3973.0,
+        "xp_end": 4477.0,
+        "proficiency_bonus": 20,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.0
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "DockWaters",
+        "method": [
+          "Perch"
+        ],
+        "level": 20,
+        "xp": 546.0,
+        "successes": {
+          "Perch": 39
+        },
+        "attempts": {
+          "Perch": 54.74311926605505
+        },
+        "success_chances": {
+          "Perch": 0.7124183006535948
+        },
+        "raw_inputs": {
+          "RawPerch": 52.00596330275229
+        },
+        "casts": 65.00745412844036,
+        "expected_catch": {
+          "RawPerch": 52.00596330275229
+        },
+        "fishing_seconds": 715.081995412844,
+        "cooking_seconds": 164.22935779816515,
+        "seconds": 879.3113532110092,
+        "rate": 2235.385671778439,
+        "xp_start": 4477.0,
+        "xp_end": 5023.0,
+        "proficiency_bonus": 20,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.0
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "DockWaters",
+        "method": [
+          "Perch"
+        ],
+        "level": 21,
+        "xp": 602.0,
+        "successes": {
+          "Perch": 43
+        },
+        "attempts": {
+          "Perch": 59.80909090909091
+        },
+        "success_chances": {
+          "Perch": 0.7189542483660131
+        },
+        "raw_inputs": {
+          "RawPerch": 56.818636363636365
+        },
+        "casts": 71.02329545454545,
+        "expected_catch": {
+          "RawPerch": 56.81863636363636
+        },
+        "fishing_seconds": 781.2562499999999,
+        "cooking_seconds": 179.42727272727274,
+        "seconds": 960.6835227272727,
+        "rate": 2255.893797207599,
+        "xp_start": 5023.0,
+        "xp_end": 5625.0,
+        "proficiency_bonus": 20,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": -7.105427357601002e-15
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "DockWaters",
+        "method": [
+          "Perch"
+        ],
+        "level": 22,
+        "xp": 672.0,
+        "successes": {
+          "Perch": 48
+        },
+        "attempts": {
+          "Perch": 66.16216216216216
+        },
+        "success_chances": {
+          "Perch": 0.7254901960784313
+        },
+        "raw_inputs": {
+          "RawPerch": 62.85405405405405
+        },
+        "casts": 78.56756756756756,
+        "expected_catch": {
+          "RawPerch": 62.85405405405405
+        },
+        "fishing_seconds": 864.2432432432432,
+        "cooking_seconds": 198.48648648648648,
+        "seconds": 1062.7297297297298,
+        "rate": 2276.4019226367586,
+        "xp_start": 5625.0,
+        "xp_end": 6297.0,
+        "proficiency_bonus": 20,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": -7.105427357601002e-15
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "PebbleBank",
+        "method": [
+          "Herring",
+          "Trout"
+        ],
+        "level": 23,
+        "xp": 734.0,
+        "successes": {
+          "Herring": 23,
+          "Trout": 24
+        },
+        "attempts": {
+          "Herring": 29.57142857142857,
+          "Trout": 38.785714285714285
+        },
+        "success_chances": {
+          "Herring": 0.7777777777777778,
+          "Trout": 0.6187845303867403
+        },
+        "raw_inputs": {
+          "RawHerring": 28.092857142857138,
+          "RawTrout": 36.84642857142857
+        },
+        "casts": 73.69285714285714,
+        "expected_catch": {
+          "RawHerring": 29.477142857142855,
+          "RawTrout": 36.84642857142857
+        },
+        "fishing_seconds": 884.3142857142857,
+        "cooking_seconds": 205.07142857142856,
+        "seconds": 1089.3857142857141,
+        "rate": 2425.5871592116137,
+        "xp_start": 6297.0,
+        "xp_end": 7031.0,
+        "proficiency_bonus": 20,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": -7.105427357601002e-15,
+          "RawHerring": 1.384285714285717,
+          "RawTrout": 0.0
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "PebbleBank",
+        "method": [
+          "Herring",
+          "Trout"
+        ],
+        "level": 24,
+        "xp": 816.0,
+        "successes": {
+          "Herring": 27,
+          "Trout": 26
+        },
+        "attempts": {
+          "Herring": 34.4070796460177,
+          "Trout": 41.64601769911505
+        },
+        "success_chances": {
+          "Herring": 0.7847222222222222,
+          "Trout": 0.6243093922651933
+        },
+        "raw_inputs": {
+          "RawHerring": 32.686725663716814,
+          "RawTrout": 39.56371681415929
+        },
+        "casts": 79.12743362831858,
+        "expected_catch": {
+          "RawHerring": 31.650973451327435,
+          "RawTrout": 39.56371681415929
+        },
+        "fishing_seconds": 949.529203539823,
+        "cooking_seconds": 228.15929203539824,
+        "seconds": 1177.6884955752212,
+        "rate": 2494.377767157504,
+        "xp_start": 7031.0,
+        "xp_end": 7847.0,
+        "proficiency_bonus": 20,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": -7.105427357601002e-15,
+          "RawHerring": 0.34853350189634114,
+          "RawTrout": 0.0
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "PebbleBank",
+        "method": [
+          "Herring",
+          "Trout"
+        ],
+        "level": 25,
+        "xp": 899.0,
+        "successes": {
+          "Herring": 29,
+          "Trout": 29
+        },
+        "attempts": {
+          "Herring": 33.677419354838705,
+          "Trout": 42.33064516129032
+        },
+        "success_chances": {
+          "Herring": 0.8611111111111112,
+          "Trout": 0.6850828729281768
+        },
+        "raw_inputs": {
+          "RawHerring": 31.99354838709677,
+          "RawTrout": 40.214112903225804
+        },
+        "casts": 80.42822580645161,
+        "expected_catch": {
+          "RawHerring": 32.171290322580646,
+          "RawTrout": 40.214112903225804
+        },
+        "fishing_seconds": 965.1387096774192,
+        "cooking_seconds": 228.02419354838707,
+        "seconds": 1193.1629032258063,
+        "rate": 2712.454427848995,
+        "xp_start": 7847.0,
+        "xp_end": 8746.0,
+        "proficiency_bonus": 30,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": -7.105427357601002e-15,
+          "RawHerring": 0.5262754373802174,
+          "RawTrout": 0.0
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "PebbleBank",
+        "method": [
+          "Herring",
+          "Trout"
+        ],
+        "level": 26,
+        "xp": 992.0,
+        "successes": {
+          "Herring": 32,
+          "Trout": 32
+        },
+        "attempts": {
+          "Herring": 36.864,
+          "Trout": 46.336
+        },
+        "success_chances": {
+          "Herring": 0.8680555555555556,
+          "Trout": 0.6906077348066298
+        },
+        "raw_inputs": {
+          "RawHerring": 35.020799999999994,
+          "RawTrout": 44.0192
+        },
+        "casts": 88.0384,
+        "expected_catch": {
+          "RawHerring": 35.21536,
+          "RawTrout": 44.0192
+        },
+        "fishing_seconds": 1056.4607999999998,
+        "cooking_seconds": 249.59999999999997,
+        "seconds": 1306.0607999999997,
+        "rate": 2734.329060331648,
+        "xp_start": 8746.0,
+        "xp_end": 9738.0,
+        "proficiency_bonus": 30,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": -7.105427357601002e-15,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 0.0
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "WindsweptShores",
+        "method": [
+          "Mackerel"
+        ],
+        "level": 27,
+        "xp": 1089.0,
+        "successes": {
+          "Mackerel": 99
+        },
+        "attempts": {
+          "Mackerel": 146.92857142857142
+        },
+        "success_chances": {
+          "Mackerel": 0.6737967914438503
+        },
+        "raw_inputs": {
+          "RawMackerel": 139.58214285714283
+        },
+        "casts": 155.09126984126982,
+        "expected_catch": {
+          "RawMackerel": 139.58214285714286
+        },
+        "fishing_seconds": 930.5476190476189,
+        "cooking_seconds": 440.7857142857142,
+        "seconds": 1371.333333333333,
+        "rate": 2858.8235294117653,
+        "xp_start": 9738.0,
+        "xp_end": 10827.0,
+        "proficiency_bonus": 30,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": -7.105427357601002e-15,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 0.0,
+          "RawMackerel": 2.842170943040401e-14
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "WindsweptShores",
+        "method": [
+          "Mackerel"
+        ],
+        "level": 28,
+        "xp": 1210.0,
+        "successes": {
+          "Mackerel": 110
+        },
+        "attempts": {
+          "Mackerel": 161.96850393700785
+        },
+        "success_chances": {
+          "Mackerel": 0.679144385026738
+        },
+        "raw_inputs": {
+          "RawMackerel": 153.87007874015745
+        },
+        "casts": 170.96675415573048,
+        "expected_catch": {
+          "RawMackerel": 153.87007874015745
+        },
+        "fishing_seconds": 1025.8005249343828,
+        "cooking_seconds": 485.90551181102353,
+        "seconds": 1511.7060367454064,
+        "rate": 2881.5126050420176,
+        "xp_start": 10827.0,
+        "xp_end": 12037.0,
+        "proficiency_bonus": 30,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": -7.105427357601002e-15,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 0.0,
+          "RawMackerel": 2.842170943040401e-14
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "WindsweptShores",
+        "method": [
+          "Mackerel"
+        ],
+        "level": 29,
+        "xp": 1331.0,
+        "successes": {
+          "Mackerel": 121
+        },
+        "attempts": {
+          "Mackerel": 176.7734375
+        },
+        "success_chances": {
+          "Mackerel": 0.6844919786096256
+        },
+        "raw_inputs": {
+          "RawMackerel": 167.93476562499998
+        },
+        "casts": 186.59418402777777,
+        "expected_catch": {
+          "RawMackerel": 167.934765625
+        },
+        "fishing_seconds": 1119.5651041666665,
+        "cooking_seconds": 530.3203125,
+        "seconds": 1649.8854166666665,
+        "rate": 2904.201680672269,
+        "xp_start": 12037.0,
+        "xp_end": 13368.0,
+        "proficiency_bonus": 30,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": -7.105427357601002e-15,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 0.0,
+          "RawMackerel": 5.684341886080802e-14
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "WindsweptShores",
+        "method": [
+          "Mackerel"
+        ],
+        "level": 30,
+        "xp": 1474.0,
+        "successes": {
+          "Mackerel": 134
+        },
+        "attempts": {
+          "Mackerel": 194.24806201550388
+        },
+        "success_chances": {
+          "Mackerel": 0.6898395721925134
+        },
+        "raw_inputs": {
+          "RawMackerel": 184.53565891472869
+        },
+        "casts": 205.03962101636512,
+        "expected_catch": {
+          "RawMackerel": 184.5356589147286
+        },
+        "fishing_seconds": 1230.2377260981907,
+        "cooking_seconds": 582.7441860465117,
+        "seconds": 1812.9819121447024,
+        "rate": 2926.890756302522,
+        "xp_start": 13368.0,
+        "xp_end": 14842.0,
+        "proficiency_bonus": 30,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": -7.105427357601002e-15,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 0.0,
+          "RawMackerel": -2.842170943040401e-14
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "WindsweptShores",
+        "method": [
+          "Mackerel"
+        ],
+        "level": 31,
+        "xp": 1617.0,
+        "successes": {
+          "Mackerel": 147
+        },
+        "attempts": {
+          "Mackerel": 211.45384615384614
+        },
+        "success_chances": {
+          "Mackerel": 0.6951871657754011
+        },
+        "raw_inputs": {
+          "RawMackerel": 200.88115384615384
+        },
+        "casts": 223.20128205128205,
+        "expected_catch": {
+          "RawMackerel": 200.88115384615384
+        },
+        "fishing_seconds": 1339.2076923076922,
+        "cooking_seconds": 634.3615384615384,
+        "seconds": 1973.5692307692307,
+        "rate": 2949.5798319327732,
+        "xp_start": 14842.0,
+        "xp_end": 16459.0,
+        "proficiency_bonus": 30,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": -7.105427357601002e-15,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 0.0,
+          "RawMackerel": -2.842170943040401e-14
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "PierWalk",
+        "method": [
+          "Perch",
+          "Pike"
+        ],
+        "level": 32,
+        "xp": 1792.0,
+        "successes": {
+          "Perch": 52,
+          "Pike": 38
+        },
+        "attempts": {
+          "Perch": 60.73282442748092,
+          "Pike": 62.65648854961832
+        },
+        "success_chances": {
+          "Perch": 0.8562091503267973,
+          "Pike": 0.6064814814814815
+        },
+        "raw_inputs": {
+          "RawPerch": 57.69618320610687,
+          "RawPike": 59.5236641221374
+        },
+        "casts": 148.80916030534348,
+        "expected_catch": {
+          "RawPerch": 59.5236641221374,
+          "RawPike": 59.5236641221374
+        },
+        "fishing_seconds": 1785.7099236641218,
+        "cooking_seconds": 370.1679389312977,
+        "seconds": 2155.8778625954196,
+        "rate": 2992.377310388783,
+        "xp_start": 16459.0,
+        "xp_end": 18251.0,
+        "proficiency_bonus": 30,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 1.8274809160305168,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 0.0,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 0.0
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "PierWalk",
+        "method": [
+          "Perch",
+          "Pike"
+        ],
+        "level": 33,
+        "xp": 1974.0,
+        "successes": {
+          "Perch": 59,
+          "Pike": 41
+        },
+        "attempts": {
+          "Perch": 68.38636363636363,
+          "Pike": 67.09090909090908
+        },
+        "success_chances": {
+          "Perch": 0.8627450980392157,
+          "Pike": 0.6111111111111112
+        },
+        "raw_inputs": {
+          "RawPerch": 64.96704545454544,
+          "RawPike": 63.73636363636362
+        },
+        "casts": 159.34090909090907,
+        "expected_catch": {
+          "RawPerch": 63.73636363636363,
+          "RawPike": 63.73636363636363
+        },
+        "fishing_seconds": 1912.0909090909088,
+        "cooking_seconds": 406.43181818181813,
+        "seconds": 2318.522727272727,
+        "rate": 3065.0551389501547,
+        "xp_start": 18251.0,
+        "xp_end": 20225.0,
+        "proficiency_bonus": 30,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.5967990978487023,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 0.0,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 7.105427357601002e-15
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "PierWalk",
+        "method": [
+          "Perch",
+          "Pike"
+        ],
+        "level": 34,
+        "xp": 2184.0,
+        "successes": {
+          "Perch": 64,
+          "Pike": 46
+        },
+        "attempts": {
+          "Perch": 73.62406015037594,
+          "Pike": 74.70676691729324
+        },
+        "success_chances": {
+          "Perch": 0.869281045751634,
+          "Pike": 0.6157407407407407
+        },
+        "raw_inputs": {
+          "RawPerch": 69.94285714285714,
+          "RawPike": 70.97142857142858
+        },
+        "casts": 177.42857142857142,
+        "expected_catch": {
+          "RawPerch": 70.97142857142858,
+          "RawPike": 70.97142857142858
+        },
+        "fishing_seconds": 2129.142857142857,
+        "cooking_seconds": 444.9924812030075,
+        "seconds": 2574.1353383458645,
+        "rate": 3054.384858044164,
+        "xp_start": 20225.0,
+        "xp_end": 22409.0,
+        "proficiency_bonus": 30,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 1.6253705264201415,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 0.0,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 1.4210854715202004e-14
+        },
+        "output_doubling_chance": 0
+      },
+      {
+        "spot": "PierWalk",
+        "method": [
+          "Perch",
+          "Pike"
+        ],
+        "level": 35,
+        "xp": 2408.0,
+        "successes": {
+          "Perch": 72,
+          "Pike": 50
+        },
+        "attempts": {
+          "Perch": 73.93288590604027,
+          "Pike": 72.48322147651007
+        },
+        "success_chances": {
+          "Perch": 0.9738562091503268,
+          "Pike": 0.6898148148148148
+        },
+        "raw_inputs": {
+          "RawPerch": 70.23624161073825,
+          "RawPike": 68.85906040268456
+        },
+        "casts": 172.14765100671138,
+        "expected_catch": {
+          "RawPerch": 68.85906040268456,
+          "RawPike": 68.85906040268456
+        },
+        "fishing_seconds": 2065.7718120805366,
+        "cooking_seconds": 439.24832214765104,
+        "seconds": 2505.0201342281875,
+        "rate": 3460.5709876543215,
+        "xp_start": 22409.0,
+        "xp_end": 24817.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.24818931836645675,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 0.0,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 1.4210854715202004e-14
+        },
+        "output_doubling_chance": 0.05
+      },
+      {
+        "spot": "PierWalk",
+        "method": [
+          "Perch",
+          "Pike"
+        ],
+        "level": 36,
+        "xp": 2660.0,
+        "successes": {
+          "Perch": 78,
+          "Pike": 56
+        },
+        "attempts": {
+          "Perch": 79.56,
+          "Pike": 80.64
+        },
+        "success_chances": {
+          "Perch": 0.9803921568627451,
+          "Pike": 0.6944444444444444
+        },
+        "raw_inputs": {
+          "RawPerch": 75.582,
+          "RawPike": 76.60799999999999
+        },
+        "casts": 191.51999999999995,
+        "expected_catch": {
+          "RawPerch": 76.60799999999999,
+          "RawPike": 76.60799999999999
+        },
+        "fishing_seconds": 2298.2399999999993,
+        "cooking_seconds": 480.6,
+        "seconds": 2778.8399999999992,
+        "rate": 3446.04223344993,
+        "xp_start": 24817.0,
+        "xp_end": 27477.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 1.274189318366453,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 0.0,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 1.4210854715202004e-14
+        },
+        "output_doubling_chance": 0.05
+      },
+      {
+        "spot": "PierWalk",
+        "method": [
+          "Perch",
+          "Pike"
+        ],
+        "level": 37,
+        "xp": 2940.0,
+        "successes": {
+          "Perch": 88,
+          "Pike": 61
+        },
+        "attempts": {
+          "Perch": 89.16556291390728,
+          "Pike": 87.25827814569537
+        },
+        "success_chances": {
+          "Perch": 0.9869281045751634,
+          "Pike": 0.6990740740740741
+        },
+        "raw_inputs": {
+          "RawPerch": 84.7072847682119,
+          "RawPike": 82.8953642384106
+        },
+        "casts": 208.58273862461365,
+        "expected_catch": {
+          "RawPerch": 83.43309544984547,
+          "RawPike": 83.43309544984547
+        },
+        "fishing_seconds": 2502.992863495364,
+        "cooking_seconds": 529.2715231788079,
+        "seconds": 3032.264386674172,
+        "rate": 3490.460807610735,
+        "xp_start": 27477.0,
+        "xp_end": 30417.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 1.4210854715202004e-14,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 0.0,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 0.5377312114348882
+        },
+        "output_doubling_chance": 0.05
+      },
+      {
+        "spot": "PierWalk",
+        "method": [
+          "Perch",
+          "Pike"
+        ],
+        "level": 38,
+        "xp": 3234.0,
+        "successes": {
+          "Perch": 95,
+          "Pike": 68
+        },
+        "attempts": {
+          "Perch": 95.625,
+          "Pike": 96.63157894736842
+        },
+        "success_chances": {
+          "Perch": 0.9934640522875817,
+          "Pike": 0.7037037037037037
+        },
+        "raw_inputs": {
+          "RawPerch": 90.84375,
+          "RawPike": 91.8
+        },
+        "casts": 228.15567197141274,
+        "expected_catch": {
+          "RawPerch": 91.26226878856511,
+          "RawPike": 91.26226878856511
+        },
+        "fishing_seconds": 2737.868063656953,
+        "cooking_seconds": 576.7697368421052,
+        "seconds": 3314.6378004990584,
+        "rate": 3512.419968856657,
+        "xp_start": 30417.0,
+        "xp_end": 33651.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.41851878856512315,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 0.0,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 0.0
+        },
+        "output_doubling_chance": 0.05
+      },
+      {
+        "spot": "RapidRuns",
+        "method": [
+          "Trout",
+          "Salmon"
+        ],
+        "level": 39,
+        "xp": 3577.0,
+        "successes": {
+          "Trout": 64,
+          "Salmon": 77
+        },
+        "attempts": {
+          "Trout": 75.7124183006536,
+          "Salmon": 113.73856209150325
+        },
+        "success_chances": {
+          "Trout": 0.8453038674033149,
+          "Salmon": 0.6769911504424779
+        },
+        "raw_inputs": {
+          "RawTrout": 71.92679738562092,
+          "RawSalmon": 108.05163398692808
+        },
+        "casts": 200.09561849431125,
+        "expected_catch": {
+          "RawTrout": 72.03442265795205,
+          "RawSalmon": 108.05163398692808
+        },
+        "fishing_seconds": 2601.2430404260463,
+        "cooking_seconds": 568.3529411764705,
+        "seconds": 3169.595981602517,
+        "rate": 4062.725998753132,
+        "xp_start": 33651.0,
+        "xp_end": 37228.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.41851878856512315,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 0.10762527233113417,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 0.0,
+          "RawSalmon": 0.0
+        },
+        "output_doubling_chance": 0.05
+      },
+      {
+        "spot": "RapidRuns",
+        "method": [
+          "Trout",
+          "Salmon"
+        ],
+        "level": 40,
+        "xp": 3956.0,
+        "successes": {
+          "Trout": 71,
+          "Salmon": 85
+        },
+        "attempts": {
+          "Trout": 83.44805194805194,
+          "Salmon": 124.74025974025975
+        },
+        "success_chances": {
+          "Trout": 0.850828729281768,
+          "Salmon": 0.6814159292035398
+        },
+        "raw_inputs": {
+          "RawTrout": 79.27564935064935,
+          "RawSalmon": 118.50324675324676
+        },
+        "casts": 219.9111779953284,
+        "expected_catch": {
+          "RawTrout": 79.16802407831821,
+          "RawSalmon": 118.75203611747733
+        },
+        "fishing_seconds": 2858.845313939269,
+        "cooking_seconds": 624.5649350649351,
+        "seconds": 3483.410249004204,
+        "rate": 4088.4073313131057,
+        "xp_start": 37228.0,
+        "xp_end": 41184.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.41851878856512315,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 0.0,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 0.0,
+          "RawSalmon": 0.24878936423057496
+        },
+        "output_doubling_chance": 0.05
+      },
+      {
+        "spot": "RapidRuns",
+        "method": [
+          "Trout",
+          "Salmon"
+        ],
+        "level": 41,
+        "xp": 4343.0,
+        "successes": {
+          "Trout": 77,
+          "Salmon": 94
+        },
+        "attempts": {
+          "Trout": 89.91612903225806,
+          "Salmon": 137.05806451612904
+        },
+        "success_chances": {
+          "Trout": 0.856353591160221,
+          "Salmon": 0.6858407079646017
+        },
+        "raw_inputs": {
+          "RawTrout": 85.42032258064515,
+          "RawSalmon": 130.20516129032256
+        },
+        "casts": 240.65994801128147,
+        "expected_catch": {
+          "RawTrout": 86.63758128406133,
+          "RawSalmon": 129.956371926092
+        },
+        "fishing_seconds": 3128.579324146659,
+        "cooking_seconds": 680.9225806451614,
+        "seconds": 3809.5019047918204,
+        "rate": 4104.158598879714,
+        "xp_start": 41184.0,
+        "xp_end": 45527.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.41851878856512315,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 1.217258703416178,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 0.0,
+          "RawSalmon": 0.0
+        },
+        "output_doubling_chance": 0.05
+      },
+      {
+        "spot": "RapidRuns",
+        "method": [
+          "Trout",
+          "Salmon"
+        ],
+        "level": 42,
+        "xp": 4814.0,
+        "successes": {
+          "Trout": 87,
+          "Salmon": 103
+        },
+        "attempts": {
+          "Trout": 100.9423076923077,
+          "Salmon": 149.21794871794873
+        },
+        "success_chances": {
+          "Trout": 0.861878453038674,
+          "Salmon": 0.6902654867256637
+        },
+        "raw_inputs": {
+          "RawTrout": 95.8951923076923,
+          "RawSalmon": 141.7570512820513
+        },
+        "casts": 262.9942600118781,
+        "expected_catch": {
+          "RawTrout": 94.67793360427612,
+          "RawSalmon": 142.01690040641418
+        },
+        "fishing_seconds": 3418.9253801544155,
+        "cooking_seconds": 750.4807692307693,
+        "seconds": 4169.406149385185,
+        "rate": 4156.563160093079,
+        "xp_start": 45527.0,
+        "xp_end": 50341.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.41851878856512315,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 0.0,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 0.0,
+          "RawSalmon": 0.2598491243628871
+        },
+        "output_doubling_chance": 0.05
+      },
+      {
+        "spot": "RapidRuns",
+        "method": [
+          "Trout",
+          "Salmon"
+        ],
+        "level": 43,
+        "xp": 5309.0,
+        "successes": {
+          "Trout": 94,
+          "Salmon": 115
+        },
+        "attempts": {
+          "Trout": 108.36942675159236,
+          "Salmon": 165.54140127388536
+        },
+        "success_chances": {
+          "Trout": 0.8674033149171271,
+          "Salmon": 0.6946902654867256
+        },
+        "raw_inputs": {
+          "RawTrout": 102.95095541401274,
+          "RawSalmon": 157.26433121019107
+        },
+        "casts": 290.7490408996818,
+        "expected_catch": {
+          "RawTrout": 104.66965472388544,
+          "RawSalmon": 157.0044820858282
+        },
+        "fishing_seconds": 3779.7375316958633,
+        "cooking_seconds": 821.7324840764331,
+        "seconds": 4601.470015772296,
+        "rate": 4153.542223352342,
+        "xp_start": 50341.0,
+        "xp_end": 55650.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.41851878856512315,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 1.7186993098727044,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 0.0,
+          "RawSalmon": 0.0
+        },
+        "output_doubling_chance": 0.05
+      },
+      {
+        "spot": "RapidRuns",
+        "method": [
+          "Trout",
+          "Salmon"
+        ],
+        "level": 44,
+        "xp": 5880.0,
+        "successes": {
+          "Trout": 106,
+          "Salmon": 126
+        },
+        "attempts": {
+          "Trout": 121.43037974683544,
+          "Salmon": 180.22784810126583
+        },
+        "success_chances": {
+          "Trout": 0.8729281767955801,
+          "Salmon": 0.6991150442477876
+        },
+        "raw_inputs": {
+          "RawTrout": 115.35886075949367,
+          "RawSalmon": 171.21645569620253
+        },
+        "casts": 317.0675105485232,
+        "expected_catch": {
+          "RawTrout": 114.14430379746835,
+          "RawSalmon": 171.21645569620256
+        },
+        "fishing_seconds": 4121.877637130802,
+        "cooking_seconds": 904.9746835443038,
+        "seconds": 5026.852320675106,
+        "rate": 4210.985055784798,
+        "xp_start": 55650.0,
+        "xp_end": 61530.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.41851878856512315,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 0.5041423478473916,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 0.0,
+          "RawSalmon": 2.842170943040401e-14
+        },
+        "output_doubling_chance": 0.05
+      },
+      {
+        "spot": "RapidRuns",
+        "method": [
+          "Trout",
+          "Salmon"
+        ],
+        "level": 45,
+        "xp": 6467.0,
+        "successes": {
+          "Trout": 116,
+          "Salmon": 139
+        },
+        "attempts": {
+          "Trout": 132.0503144654088,
+          "Salmon": 197.57232704402517
+        },
+        "success_chances": {
+          "Trout": 0.8784530386740331,
+          "Salmon": 0.7035398230088495
+        },
+        "raw_inputs": {
+          "RawTrout": 125.44779874213836,
+          "RawSalmon": 187.6937106918239
+        },
+        "casts": 347.58094572559975,
+        "expected_catch": {
+          "RawTrout": 125.12914046121591,
+          "RawSalmon": 187.69371069182387
+        },
+        "fishing_seconds": 4518.552294432797,
+        "cooking_seconds": 988.867924528302,
+        "seconds": 5507.420218961099,
+        "rate": 4227.242352026606,
+        "xp_start": 61530.0,
+        "xp_end": 67997.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.41851878856512315,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 0.18548406692494268,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 0.0,
+          "RawSalmon": 0.0
+        },
+        "output_doubling_chance": 0.05
+      },
+      {
+        "spot": "RapidRuns",
+        "method": [
+          "Trout",
+          "Salmon"
+        ],
+        "level": 46,
+        "xp": 7133.0,
+        "successes": {
+          "Trout": 127,
+          "Salmon": 154
+        },
+        "attempts": {
+          "Trout": 143.66875000000002,
+          "Salmon": 217.525
+        },
+        "success_chances": {
+          "Trout": 0.8839779005524862,
+          "Salmon": 0.7079646017699115
+        },
+        "raw_inputs": {
+          "RawTrout": 136.48531250000002,
+          "RawSalmon": 206.64875
+        },
+        "casts": 382.6828703703704,
+        "expected_catch": {
+          "RawTrout": 137.76583333333332,
+          "RawSalmon": 206.64875
+        },
+        "fishing_seconds": 4974.877314814815,
+        "cooking_seconds": 1083.5812500000002,
+        "seconds": 6058.458564814815,
+        "rate": 4238.503857917349,
+        "xp_start": 67997.0,
+        "xp_end": 75130.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.41851878856512315,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 1.4660049002582412,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 0.0,
+          "RawSalmon": 0.0
+        },
+        "output_doubling_chance": 0.05
+      },
+      {
+        "spot": "RapidRuns",
+        "method": [
+          "Trout",
+          "Salmon"
+        ],
+        "level": 47,
+        "xp": 7883.0,
+        "successes": {
+          "Trout": 142,
+          "Salmon": 169
+        },
+        "attempts": {
+          "Trout": 159.63975155279505,
+          "Salmon": 237.22981366459626
+        },
+        "success_chances": {
+          "Trout": 0.8895027624309392,
+          "Salmon": 0.7123893805309734
+        },
+        "raw_inputs": {
+          "RawTrout": 151.6577639751553,
+          "RawSalmon": 225.36832298136645
+        },
+        "casts": 417.3487462617897,
+        "expected_catch": {
+          "RawTrout": 150.2455486542443,
+          "RawSalmon": 225.36832298136645
+        },
+        "fishing_seconds": 5425.533701403266,
+        "cooking_seconds": 1190.608695652174,
+        "seconds": 6616.14239705544,
+        "rate": 4289.32726910929,
+        "xp_start": 75130.0,
+        "xp_end": 83013.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.41851878856512315,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 0.053789579347238714,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 0.0,
+          "RawSalmon": 0.0
+        },
+        "output_doubling_chance": 0.05
+      },
+      {
+        "spot": "RapidRuns",
+        "method": [
+          "Trout",
+          "Salmon"
+        ],
+        "level": 48,
+        "xp": 8707.0,
+        "successes": {
+          "Trout": 155,
+          "Salmon": 188
+        },
+        "attempts": {
+          "Trout": 173.179012345679,
+          "Salmon": 262.2716049382716
+        },
+        "success_chances": {
+          "Trout": 0.8950276243093923,
+          "Salmon": 0.7168141592920354
+        },
+        "raw_inputs": {
+          "RawTrout": 164.52006172839506,
+          "RawSalmon": 249.158024691358
+        },
+        "casts": 461.4037494284408,
+        "expected_catch": {
+          "RawTrout": 166.1053497942387,
+          "RawSalmon": 249.15802469135804
+        },
+        "fishing_seconds": 5998.24874256973,
+        "cooking_seconds": 1306.3518518518517,
+        "seconds": 7304.600594421581,
+        "rate": 4291.158646502573,
+        "xp_start": 83013.0,
+        "xp_end": 91720.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.41851878856512315,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 1.6390776451908664,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 0.0,
+          "RawSalmon": 2.842170943040401e-14
+        },
+        "output_doubling_chance": 0.05
+      },
+      {
+        "spot": "ShimmeringDepths",
+        "method": [
+          "Glowfin"
+        ],
+        "level": 49,
+        "xp": 9614.0,
+        "successes": {
+          "Glowfin": 437
+        },
+        "attempts": {
+          "Glowfin": 699.7361963190183
+        },
+        "success_chances": {
+          "Glowfin": 0.6245210727969349
+        },
+        "raw_inputs": {
+          "RawGlowfin": 664.7493865030674
+        },
+        "casts": 664.7493865030674,
+        "expected_catch": {
+          "RawGlowfin": 664.7493865030674
+        },
+        "fishing_seconds": 4653.245705521472,
+        "cooking_seconds": 2099.208588957055,
+        "seconds": 6752.454294478526,
+        "rate": 5125.603001608006,
+        "xp_start": 91720.0,
+        "xp_end": 101334.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.41851878856512315,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 1.6390776451908664,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 0.0,
+          "RawSalmon": 2.842170943040401e-14,
+          "RawGlowfin": 0.0
+        },
+        "output_doubling_chance": 0.05
+      },
+      {
+        "spot": "ShimmeringDepths",
+        "method": [
+          "Glowfin"
+        ],
+        "level": 50,
+        "xp": 10626.0,
+        "successes": {
+          "Glowfin": 483
+        },
+        "attempts": {
+          "Glowfin": 768.6768292682927
+        },
+        "success_chances": {
+          "Glowfin": 0.6283524904214559
+        },
+        "raw_inputs": {
+          "RawGlowfin": 730.2429878048781
+        },
+        "casts": 730.2429878048781,
+        "expected_catch": {
+          "RawGlowfin": 730.2429878048781
+        },
+        "fishing_seconds": 5111.700914634147,
+        "cooking_seconds": 2306.0304878048782,
+        "seconds": 7417.731402439025,
+        "rate": 5157.048418795783,
+        "xp_start": 101334.0,
+        "xp_end": 111960.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.41851878856512315,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 1.6390776451908664,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 0.0,
+          "RawSalmon": 2.842170943040401e-14,
+          "RawGlowfin": 0.0
+        },
+        "output_doubling_chance": 0.05
+      },
+      {
+        "spot": "ShimmeringDepths",
+        "method": [
+          "Glowfin"
+        ],
+        "level": 51,
+        "xp": 11704.0,
+        "successes": {
+          "Glowfin": 532
+        },
+        "attempts": {
+          "Glowfin": 841.5272727272727
+        },
+        "success_chances": {
+          "Glowfin": 0.632183908045977
+        },
+        "raw_inputs": {
+          "RawGlowfin": 799.450909090909
+        },
+        "casts": 799.4509090909091,
+        "expected_catch": {
+          "RawGlowfin": 799.4509090909091
+        },
+        "fishing_seconds": 5596.156363636364,
+        "cooking_seconds": 2524.581818181818,
+        "seconds": 8120.738181818182,
+        "rate": 5188.493835983562,
+        "xp_start": 111960.0,
+        "xp_end": 123664.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.41851878856512315,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 1.6390776451908664,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 0.0,
+          "RawSalmon": 2.842170943040401e-14,
+          "RawGlowfin": 1.1368683772161603e-13
+        },
+        "output_doubling_chance": 0.05
+      },
+      {
+        "spot": "ShimmeringDepths",
+        "method": [
+          "Glowfin"
+        ],
+        "level": 52,
+        "xp": 12936.0,
+        "successes": {
+          "Glowfin": 588
+        },
+        "attempts": {
+          "Glowfin": 924.5060240963854
+        },
+        "success_chances": {
+          "Glowfin": 0.6360153256704981
+        },
+        "raw_inputs": {
+          "RawGlowfin": 878.2807228915661
+        },
+        "casts": 878.2807228915661,
+        "expected_catch": {
+          "RawGlowfin": 878.2807228915661
+        },
+        "fishing_seconds": 6147.965060240963,
+        "cooking_seconds": 2773.5180722891564,
+        "seconds": 8921.48313253012,
+        "rate": 5219.939253171342,
+        "xp_start": 123664.0,
+        "xp_end": 136600.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.41851878856512315,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 1.6390776451908664,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 0.0,
+          "RawSalmon": 2.842170943040401e-14,
+          "RawGlowfin": 1.1368683772161603e-13
+        },
+        "output_doubling_chance": 0.05
+      },
+      {
+        "spot": "ShimmeringDepths",
+        "method": [
+          "Glowfin"
+        ],
+        "level": 53,
+        "xp": 14278.0,
+        "successes": {
+          "Glowfin": 649
+        },
+        "attempts": {
+          "Glowfin": 1014.305389221557
+        },
+        "success_chances": {
+          "Glowfin": 0.6398467432950191
+        },
+        "raw_inputs": {
+          "RawGlowfin": 963.5901197604791
+        },
+        "casts": 963.590119760479,
+        "expected_catch": {
+          "RawGlowfin": 963.590119760479
+        },
+        "fishing_seconds": 6745.130838323353,
+        "cooking_seconds": 3042.916167664671,
+        "seconds": 9788.047005988024,
+        "rate": 5251.384670359121,
+        "xp_start": 136600.0,
+        "xp_end": 150878.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.41851878856512315,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 1.6390776451908664,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 0.0,
+          "RawSalmon": 2.842170943040401e-14,
+          "RawGlowfin": 0.0
+        },
+        "output_doubling_chance": 0.05
+      },
+      {
+        "spot": "ShimmeringDepths",
+        "method": [
+          "Glowfin"
+        ],
+        "level": 54,
+        "xp": 15774.0,
+        "successes": {
+          "Glowfin": 717
+        },
+        "attempts": {
+          "Glowfin": 1113.9107142857142
+        },
+        "success_chances": {
+          "Glowfin": 0.6436781609195402
+        },
+        "raw_inputs": {
+          "RawGlowfin": 1058.2151785714284
+        },
+        "casts": 1058.2151785714286,
+        "expected_catch": {
+          "RawGlowfin": 1058.2151785714286
+        },
+        "fishing_seconds": 7407.50625,
+        "cooking_seconds": 3341.7321428571427,
+        "seconds": 10749.238392857143,
+        "rate": 5282.830087546899,
+        "xp_start": 150878.0,
+        "xp_end": 166652.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.41851878856512315,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 1.6390776451908664,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 0.0,
+          "RawSalmon": 2.842170943040401e-14,
+          "RawGlowfin": 2.2737367544323206e-13
+        },
+        "output_doubling_chance": 0.05
+      },
+      {
+        "spot": "ShimmeringDepths",
+        "method": [
+          "Glowfin"
+        ],
+        "level": 55,
+        "xp": 17402.0,
+        "successes": {
+          "Glowfin": 791
+        },
+        "attempts": {
+          "Glowfin": 1221.603550295858
+        },
+        "success_chances": {
+          "Glowfin": 0.6475095785440613
+        },
+        "raw_inputs": {
+          "RawGlowfin": 1160.523372781065
+        },
+        "casts": 1160.5233727810648,
+        "expected_catch": {
+          "RawGlowfin": 1160.5233727810648
+        },
+        "fishing_seconds": 8123.663609467454,
+        "cooking_seconds": 3664.810650887574,
+        "seconds": 11788.474260355028,
+        "rate": 5314.27550473468,
+        "xp_start": 166652.0,
+        "xp_end": 184054.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.41851878856512315,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 1.6390776451908664,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 0.0,
+          "RawSalmon": 2.842170943040401e-14,
+          "RawGlowfin": 0.0
+        },
+        "output_doubling_chance": 0.05
+      },
+      {
+        "spot": "ShimmeringDepths",
+        "method": [
+          "Glowfin"
+        ],
+        "level": 56,
+        "xp": 19206.0,
+        "successes": {
+          "Glowfin": 873
+        },
+        "attempts": {
+          "Glowfin": 1340.3117647058825
+        },
+        "success_chances": {
+          "Glowfin": 0.6513409961685823
+        },
+        "raw_inputs": {
+          "RawGlowfin": 1273.2961764705883
+        },
+        "casts": 1273.2961764705883,
+        "expected_catch": {
+          "RawGlowfin": 1273.2961764705883
+        },
+        "fishing_seconds": 8913.073235294118,
+        "cooking_seconds": 4020.9352941176476,
+        "seconds": 12934.008529411765,
+        "rate": 5345.720921922458,
+        "xp_start": 184054.0,
+        "xp_end": 203260.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.41851878856512315,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 1.6390776451908664,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 0.0,
+          "RawSalmon": 2.842170943040401e-14,
+          "RawGlowfin": 0.0
+        },
+        "output_doubling_chance": 0.05
+      },
+      {
+        "spot": "ShimmeringDepths",
+        "method": [
+          "Glowfin"
+        ],
+        "level": 57,
+        "xp": 21208.0,
+        "successes": {
+          "Glowfin": 964
+        },
+        "attempts": {
+          "Glowfin": 1471.3684210526317
+        },
+        "success_chances": {
+          "Glowfin": 0.6551724137931034
+        },
+        "raw_inputs": {
+          "RawGlowfin": 1397.8
+        },
+        "casts": 1397.8,
+        "expected_catch": {
+          "RawGlowfin": 1397.8
+        },
+        "fishing_seconds": 9784.6,
+        "cooking_seconds": 4414.105263157895,
+        "seconds": 14198.705263157895,
+        "rate": 5377.1663391102375,
+        "xp_start": 203260.0,
+        "xp_end": 224468.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.41851878856512315,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 1.6390776451908664,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 0.0,
+          "RawSalmon": 2.842170943040401e-14,
+          "RawGlowfin": 0.0
+        },
+        "output_doubling_chance": 0.05
+      },
+      {
+        "spot": "ShimmeringDepths",
+        "method": [
+          "Glowfin"
+        ],
+        "level": 58,
+        "xp": 23430.0,
+        "successes": {
+          "Glowfin": 1065
+        },
+        "attempts": {
+          "Glowfin": 1616.0755813953488
+        },
+        "success_chances": {
+          "Glowfin": 0.6590038314176245
+        },
+        "raw_inputs": {
+          "RawGlowfin": 1535.2718023255813
+        },
+        "casts": 1535.2718023255811,
+        "expected_catch": {
+          "RawGlowfin": 1535.2718023255811
+        },
+        "fishing_seconds": 10746.902616279069,
+        "cooking_seconds": 4848.226744186046,
+        "seconds": 15595.129360465115,
+        "rate": 5408.611756298017,
+        "xp_start": 224468.0,
+        "xp_end": 247898.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.41851878856512315,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 1.6390776451908664,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 0.0,
+          "RawSalmon": 2.842170943040401e-14,
+          "RawGlowfin": -2.2737367544323206e-13
+        },
+        "output_doubling_chance": 0.05
+      },
+      {
+        "spot": "ShimmeringDepths",
+        "method": [
+          "Glowfin"
+        ],
+        "level": 59,
+        "xp": 25850.0,
+        "successes": {
+          "Glowfin": 1175
+        },
+        "attempts": {
+          "Glowfin": 1772.6878612716762
+        },
+        "success_chances": {
+          "Glowfin": 0.6628352490421456
+        },
+        "raw_inputs": {
+          "RawGlowfin": 1684.0534682080922
+        },
+        "casts": 1684.0534682080927,
+        "expected_catch": {
+          "RawGlowfin": 1684.0534682080927
+        },
+        "fishing_seconds": 11788.374277456649,
+        "cooking_seconds": 5318.063583815028,
+        "seconds": 17106.437861271676,
+        "rate": 5440.057173485796,
+        "xp_start": 247898.0,
+        "xp_end": 273748.0,
+        "proficiency_bonus": 45,
+        "preservation_chance": 0.05,
+        "leftover_raw": {
+          "RawShrimp": 1.023435323430789,
+          "RawSardine": 0.0,
+          "RawPerch": 0.41851878856512315,
+          "RawHerring": 0.7208354373802166,
+          "RawTrout": 1.6390776451908664,
+          "RawMackerel": -2.842170943040401e-14,
+          "RawPike": 0.0,
+          "RawSalmon": 2.842170943040401e-14,
+          "RawGlowfin": 2.2737367544323206e-13
+        },
+        "output_doubling_chance": 0.05
+      }
+    ],
+    "upgrades": [
+      {
+        "id": "MelvorBase:CopperCookstation",
+        "name": "Copper Cookstation",
+        "level": 5,
+        "gp": 2000,
+        "bars": {
+          "CopperBar": 25
+        },
+        "ore": {
+          "CopperOre": 25
+        },
+        "smelting_seconds": 62.5,
+        "mining_seconds": 94.9875,
+        "funding_casts": 18.88888888888889,
+        "funding_seconds": 264.44444444444446,
+        "bonuses": {
+          "FlatProficiency": 10
+        },
+        "food_sold": {
+          "Shrimp": 78
+        },
+        "funding_fish": "RawSeaBream",
+        "funding_fish_sold": 17,
+        "gp_left": 52
+      },
+      {
+        "id": "MelvorBase:IronCookstation",
+        "name": "Iron Cookstation",
+        "level": 10,
+        "gp": 15000,
+        "bars": {
+          "IronBar": 50
+        },
+        "ore": {
+          "IronOre": 50
+        },
+        "smelting_seconds": 125.0,
+        "mining_seconds": 233.264832,
+        "funding_casts": 178.88888888888889,
+        "funding_seconds": 2504.4444444444443,
+        "bonuses": {
+          "FlatProficiency": 10,
+          "PreservationChance": 0.05
+        },
+        "food_sold": {
+          "Sardine": 42,
+          "Shrimp": 69
+        },
+        "funding_fish": "RawSeaBream",
+        "funding_fish_sold": 161,
+        "gp_left": 52
+      },
+      {
+        "id": "MelvorBase:SteelCookstation",
+        "name": "Steel Cookstation",
+        "level": 25,
+        "gp": 50000,
+        "bars": {
+          "SteelBar": 100
+        },
+        "ore": {
+          "IronOre": 100,
+          "Coal": 100
+        },
+        "smelting_seconds": 250.0,
+        "mining_seconds": 829.479114,
+        "funding_casts": 411.1111111111111,
+        "funding_seconds": 5755.555555555555,
+        "bonuses": {
+          "FlatProficiency": 10
+        },
+        "food_sold": {
+          "Trout": 50,
+          "Perch": 198,
+          "Herring": 50,
+          "Sardine": 156,
+          "Shrimp": 162
+        },
+        "funding_fish": "RawSeaBream",
+        "funding_fish_sold": 370,
+        "gp_left": 64
+      },
+      {
+        "id": "MelvorBase:MithrilCookstation",
+        "name": "Mithril Cookstation",
+        "level": 35,
+        "gp": 100000,
+        "bars": {
+          "MithrilBar": 150
+        },
+        "ore": {
+          "MithrilOre": 150,
+          "Coal": 300
+        },
+        "smelting_seconds": 375.0,
+        "mining_seconds": 2107.9827175781247,
+        "funding_casts": 696.6666666666666,
+        "funding_seconds": 9753.333333333332,
+        "bonuses": {
+          "FlatProficiency": 15,
+          "DoublingChance": 0.05
+        },
+        "food_sold": {
+          "Pike": 125,
+          "Trout": 61,
+          "Perch": 175,
+          "Mackerel": 611,
+          "Herring": 61
+        },
+        "funding_fish": "RawSeaBream",
+        "funding_fish_sold": 627,
+        "gp_left": 15
+      }
+    ],
+    "final_expected_raw_inventory": {
+      "RawShrimp": 1.023435323430789,
+      "RawSardine": 0.0,
+      "RawPerch": 0.41851878856512315,
+      "RawHerring": 0.7208354373802166,
+      "RawTrout": 1.6390776451908664,
+      "RawMackerel": -2.842170943040401e-14,
+      "RawPike": 0.0,
+      "RawSalmon": 2.842170943040401e-14,
+      "RawGlowfin": 2.2737367544323206e-13
+    }
+  },
+  "station_comparison": [
+    {
+      "station": null,
+      "reward_sales": {
+        "elapsed_seconds": 305121.715690991,
+        "fishing_seconds": 227131.81741221208,
+        "cooking_seconds": 77989.89827877894,
+        "funding_seconds": 0,
+        "mining_seconds": 0,
+        "smithing_seconds": 0,
+        "chef_hat_seconds": 0,
+        "fur_seconds": 0,
+        "mitt_crafting_seconds": 0,
+        "mitt_batches": 0,
+        "final_xp": 273751.0,
+        "effective_xp_per_hour": 3229.8704068577636
+      },
+      "keep_food": {
+        "elapsed_seconds": 305121.715690991,
+        "fishing_seconds": 227131.81741221208,
+        "cooking_seconds": 77989.89827877894,
+        "funding_seconds": 0,
+        "mining_seconds": 0,
+        "smithing_seconds": 0,
+        "chef_hat_seconds": 0,
+        "fur_seconds": 0,
+        "mitt_crafting_seconds": 0,
+        "mitt_batches": 0,
+        "final_xp": 273751.0,
+        "effective_xp_per_hour": 3229.8704068577636
+      }
+    },
+    {
+      "station": "CopperCookstation",
+      "reward_sales": {
+        "elapsed_seconds": 281292.1428493308,
+        "fishing_seconds": 209013.82237244878,
+        "cooking_seconds": 71856.38853243759,
+        "funding_seconds": 264.44444444444446,
+        "mining_seconds": 94.9875,
+        "smithing_seconds": 62.5,
+        "chef_hat_seconds": 0,
+        "fur_seconds": 0,
+        "mitt_crafting_seconds": 0,
+        "mitt_batches": 0,
+        "final_xp": 273751.0,
+        "effective_xp_per_hour": 3503.4878330315387
+      },
+      "keep_food": {
+        "elapsed_seconds": 281401.03173821967,
+        "fishing_seconds": 209013.82237244878,
+        "cooking_seconds": 71856.38853243759,
+        "funding_seconds": 373.3333333333333,
+        "mining_seconds": 94.9875,
+        "smithing_seconds": 62.5,
+        "chef_hat_seconds": 0,
+        "fur_seconds": 0,
+        "mitt_crafting_seconds": 0,
+        "mitt_batches": 0,
+        "final_xp": 273751.0,
+        "effective_xp_per_hour": 3502.1321489566867
+      }
+    },
+    {
+      "station": "IronCookstation",
+      "reward_sales": {
+        "elapsed_seconds": 254073.9471166933,
+        "fishing_seconds": 185041.56861885515,
+        "cooking_seconds": 65747.73727694926,
+        "funding_seconds": 2768.8888888888887,
+        "mining_seconds": 328.252332,
+        "smithing_seconds": 187.5,
+        "chef_hat_seconds": 0,
+        "fur_seconds": 0,
+        "mitt_crafting_seconds": 0,
+        "mitt_batches": 0,
+        "final_xp": 273748.0,
+        "effective_xp_per_hour": 3878.7636874369264
+      },
+      "keep_food": {
+        "elapsed_seconds": 254462.8360055822,
+        "fishing_seconds": 185041.56861885515,
+        "cooking_seconds": 65747.73727694926,
+        "funding_seconds": 3157.777777777778,
+        "mining_seconds": 328.252332,
+        "smithing_seconds": 187.5,
+        "chef_hat_seconds": 0,
+        "fur_seconds": 0,
+        "mitt_crafting_seconds": 0,
+        "mitt_batches": 0,
+        "final_xp": 273748.0,
+        "effective_xp_per_hour": 3872.835874462945
+      }
+    },
+    {
+      "station": "SteelCookstation",
+      "reward_sales": {
+        "elapsed_seconds": 244841.25135260122,
+        "fishing_seconds": 173187.37427294365,
+        "cooking_seconds": 61534.20118921314,
+        "funding_seconds": 8524.444444444443,
+        "mining_seconds": 1157.731446,
+        "smithing_seconds": 437.5,
+        "chef_hat_seconds": 0,
+        "fur_seconds": 0,
+        "mitt_crafting_seconds": 0,
+        "mitt_batches": 0,
+        "final_xp": 273748.0,
+        "effective_xp_per_hour": 4025.0276232282868
+      },
+      "keep_food": {
+        "elapsed_seconds": 248730.14024149012,
+        "fishing_seconds": 173187.37427294365,
+        "cooking_seconds": 61534.20118921314,
+        "funding_seconds": 12413.333333333332,
+        "mining_seconds": 1157.731446,
+        "smithing_seconds": 437.5,
+        "chef_hat_seconds": 0,
+        "fur_seconds": 0,
+        "mitt_crafting_seconds": 0,
+        "mitt_batches": 0,
+        "final_xp": 273748.0,
+        "effective_xp_per_hour": 3962.096427249198
+      }
+    },
+    {
+      "station": "MithrilCookstation",
+      "reward_sales": {
+        "elapsed_seconds": 238551.63402116942,
+        "fishing_seconds": 159559.3568169985,
+        "cooking_seconds": 56636.28526281503,
+        "funding_seconds": 18277.777777777774,
+        "mining_seconds": 3265.7141635781245,
+        "smithing_seconds": 812.5,
+        "chef_hat_seconds": 0,
+        "fur_seconds": 0,
+        "mitt_crafting_seconds": 0,
+        "mitt_batches": 0,
+        "final_xp": 273748.0,
+        "effective_xp_per_hour": 4131.150910131875
+      },
+      "keep_food": {
+        "elapsed_seconds": 251213.85624339164,
+        "fishing_seconds": 159559.3568169985,
+        "cooking_seconds": 56636.28526281503,
+        "funding_seconds": 30939.999999999996,
+        "mining_seconds": 3265.7141635781245,
+        "smithing_seconds": 812.5,
+        "chef_hat_seconds": 0,
+        "fur_seconds": 0,
+        "mitt_crafting_seconds": 0,
+        "mitt_batches": 0,
+        "final_xp": 273748.0,
+        "effective_xp_per_hour": 3922.9237381125713
+      }
+    },
+    {
+      "station": "AdamantCookstation",
+      "reward_sales": {
+        "elapsed_seconds": 246229.81533610256,
+        "fishing_seconds": 154806.1981807056,
+        "cooking_seconds": 43804.24656753059,
+        "funding_seconds": 38562.22222222222,
+        "mining_seconds": 7744.648365644164,
+        "smithing_seconds": 1312.5,
+        "chef_hat_seconds": 0,
+        "fur_seconds": 0,
+        "mitt_crafting_seconds": 0,
+        "mitt_batches": 0,
+        "final_xp": 273752.0,
+        "effective_xp_per_hour": 4002.387763865181
+      },
+      "keep_food": {
+        "elapsed_seconds": 284900.9264472137,
+        "fishing_seconds": 154806.1981807056,
+        "cooking_seconds": 43804.24656753059,
+        "funding_seconds": 77233.33333333333,
+        "mining_seconds": 7744.648365644164,
+        "smithing_seconds": 1312.5,
+        "chef_hat_seconds": 0,
+        "fur_seconds": 0,
+        "mitt_crafting_seconds": 0,
+        "mitt_batches": 0,
+        "final_xp": 273752.0,
+        "effective_xp_per_hour": 3459.1224826451885
+      }
+    },
+    {
+      "station": "RuneCookstation",
+      "reward_sales": {
+        "elapsed_seconds": 290313.3619093642,
+        "fishing_seconds": 150923.2139431704,
+        "cooking_seconds": 42972.178516630185,
+        "funding_seconds": 75444.44444444444,
+        "mining_seconds": 18786.025005119165,
+        "smithing_seconds": 2187.5,
+        "chef_hat_seconds": 0,
+        "fur_seconds": 0,
+        "mitt_crafting_seconds": 0,
+        "mitt_batches": 0,
+        "final_xp": 273752.0,
+        "effective_xp_per_hour": 3394.6325912056204
+      },
+      "keep_food": {
+        "elapsed_seconds": 384688.91746491974,
+        "fishing_seconds": 150923.2139431704,
+        "cooking_seconds": 42972.178516630185,
+        "funding_seconds": 169820.0,
+        "mining_seconds": 18786.025005119165,
+        "smithing_seconds": 2187.5,
+        "chef_hat_seconds": 0,
+        "fur_seconds": 0,
+        "mitt_crafting_seconds": 0,
+        "mitt_batches": 0,
+        "final_xp": 273752.0,
+        "effective_xp_per_hour": 2561.828935687677
+      }
+    }
+  ],
+  "fishing_level_alternatives": {
+    "fund_upgrades_with_glowfin_at_fishing_49": {
+      "summary": {
+        "elapsed_seconds": 244948.85624339164,
+        "fishing_seconds": 159559.3568169985,
+        "cooking_seconds": 56636.28526281503,
+        "funding_seconds": 24675.0,
+        "mining_seconds": 3265.7141635781245,
+        "smithing_seconds": 812.5,
+        "chef_hat_seconds": 0,
+        "fur_seconds": 0,
+        "mitt_crafting_seconds": 0,
+        "mitt_batches": 0,
+        "final_xp": 273748.0,
+        "effective_xp_per_hour": 4023.259447354889
+      },
+      "upgrades": [
+        {
+          "id": "MelvorBase:CopperCookstation",
+          "name": "Copper Cookstation",
+          "level": 5,
+          "gp": 2000,
+          "bars": {
+            "CopperBar": 25
+          },
+          "ore": {
+            "CopperOre": 25
+          },
+          "smelting_seconds": 62.5,
+          "mining_seconds": 94.9875,
+          "funding_casts": 50.0,
+          "funding_seconds": 350.0,
+          "bonuses": {
+            "FlatProficiency": 10
+          },
+          "food_sold": {
+            "Shrimp": 78
+          },
+          "funding_fish": "RawGlowfin",
+          "funding_fish_sold": 50,
+          "gp_left": 24
+        },
+        {
+          "id": "MelvorBase:IronCookstation",
+          "name": "Iron Cookstation",
+          "level": 10,
+          "gp": 15000,
+          "bars": {
+            "IronBar": 50
+          },
+          "ore": {
+            "IronOre": 50
+          },
+          "smelting_seconds": 125.0,
+          "mining_seconds": 233.264832,
+          "funding_casts": 483.0,
+          "funding_seconds": 3381.0,
+          "bonuses": {
+            "FlatProficiency": 10,
+            "PreservationChance": 0.05
+          },
+          "food_sold": {
+            "Sardine": 42,
+            "Shrimp": 69
+          },
+          "funding_fish": "RawGlowfin",
+          "funding_fish_sold": 483,
+          "gp_left": 24
+        },
+        {
+          "id": "MelvorBase:SteelCookstation",
+          "name": "Steel Cookstation",
+          "level": 25,
+          "gp": 50000,
+          "bars": {
+            "SteelBar": 100
+          },
+          "ore": {
+            "IronOre": 100,
+            "Coal": 100
+          },
+          "smelting_seconds": 250.0,
+          "mining_seconds": 829.479114,
+          "funding_casts": 1109.0,
+          "funding_seconds": 7763.0,
+          "bonuses": {
+            "FlatProficiency": 10
+          },
+          "food_sold": {
+            "Trout": 50,
+            "Perch": 198,
+            "Herring": 50,
+            "Sardine": 156,
+            "Shrimp": 162
+          },
+          "funding_fish": "RawGlowfin",
+          "funding_fish_sold": 1109,
+          "gp_left": 8
+        },
+        {
+          "id": "MelvorBase:MithrilCookstation",
+          "name": "Mithril Cookstation",
+          "level": 35,
+          "gp": 100000,
+          "bars": {
+            "MithrilBar": 150
+          },
+          "ore": {
+            "MithrilOre": 150,
+            "Coal": 300
+          },
+          "smelting_seconds": 375.0,
+          "mining_seconds": 2107.9827175781247,
+          "funding_casts": 1883.0,
+          "funding_seconds": 13181.0,
+          "bonuses": {
+            "FlatProficiency": 15,
+            "DoublingChance": 0.05
+          },
+          "food_sold": {
+            "Pike": 125,
+            "Trout": 61,
+            "Perch": 175,
+            "Mackerel": 611,
+            "Herring": 61
+          },
+          "funding_fish": "RawGlowfin",
+          "funding_fish_sold": 1883,
+          "gp_left": 15
+        }
+      ]
+    },
+    "fishing_39_without_upgrades": {
+      "elapsed_seconds": 338503.90979339625,
+      "fishing_seconds": 277087.34868842486,
+      "cooking_seconds": 61416.56110497136,
+      "funding_seconds": 0,
+      "mining_seconds": 0,
+      "smithing_seconds": 0,
+      "chef_hat_seconds": 0,
+      "fur_seconds": 0,
+      "mitt_crafting_seconds": 0,
+      "mitt_batches": 0,
+      "final_xp": 273747.0,
+      "effective_xp_per_hour": 2911.30817544024
+    }
+  },
+  "ingredient_scenarios": [
+    {
+      "recipe": "Beef",
+      "level": 10,
+      "success_chance": 0.7021276595744681,
+      "preservation_chance": 0.05,
+      "intermediate_doubling_chance": 0,
+      "intermediate_attempts_per_final_attempt": {},
+      "remaining_materials_per_final_attempt": {
+        "RawBeef": 0.95
+      },
+      "known_materials_per_final_attempt": {},
+      "known_seconds_per_item": {},
+      "expected_xp_per_final_attempt": 2.8085106382978724,
+      "known_seconds_per_final_attempt": 3.0,
+      "fish_route_xp_per_hour": 2045.1364485981308,
+      "remaining_seconds_per_final_attempt_to_beat_fish": 1.943747545452446,
+      "xp_per_hour_if_remaining_materials_ready": 3370.212765957447,
+      "enemy": "MagicCow",
+      "average_item_per_kill": 3.658536585365854,
+      "max_seconds_per_kill_to_beat_fish": 7.4855489555293175
+    },
+    {
+      "recipe": "Chicken",
+      "level": 15,
+      "success_chance": 0.697986577181208,
+      "preservation_chance": 0.05,
+      "intermediate_doubling_chance": 0,
+      "intermediate_attempts_per_final_attempt": {},
+      "remaining_materials_per_final_attempt": {
+        "RawChicken": 0.95
+      },
+      "known_materials_per_final_attempt": {},
+      "known_seconds_per_item": {},
+      "expected_xp_per_final_attempt": 3.48993288590604,
+      "known_seconds_per_final_attempt": 3.0,
+      "fish_route_xp_per_hour": 2119.626168224299,
+      "remaining_seconds_per_final_attempt_to_beat_fish": 2.927346330030894,
+      "xp_per_hour_if_remaining_materials_ready": 4187.919463087248,
+      "enemy": "GiantChicken",
+      "average_item_per_kill": 3.75,
+      "max_seconds_per_kill_to_beat_fish": 11.555314460648267
+    },
+    {
+      "recipe": "BeefSandwich",
+      "level": 15,
+      "success_chance": 0.6797385620915033,
+      "preservation_chance": 0.05,
+      "intermediate_doubling_chance": 0,
+      "intermediate_attempts_per_final_attempt": {
+        "Bread": 0.95
+      },
+      "remaining_materials_per_final_attempt": {
+        "Flour": 0.9025,
+        "Milk": 0.9025,
+        "RawBeef": 0.95,
+        "Lettuce": 0.95,
+        "Onion": 0.95
+      },
+      "known_materials_per_final_attempt": {
+        "BucketofWater": 0.9025
+      },
+      "known_seconds_per_item": {
+        "BucketofWater": 0.9259259259259258
+      },
+      "expected_xp_per_final_attempt": 23.78267973856209,
+      "known_seconds_per_final_attempt": 6.685648148148148,
+      "fish_route_xp_per_hour": 2119.626168224299,
+      "remaining_seconds_per_final_attempt_to_beat_fish": 33.70715712210811,
+      "xp_per_hour_if_remaining_materials_ready": 12806.185004297406
+    },
+    {
+      "recipe": "ChickenSandwich",
+      "level": 20,
+      "success_chance": 0.5767195767195767,
+      "preservation_chance": 0.05,
+      "intermediate_doubling_chance": 0,
+      "intermediate_attempts_per_final_attempt": {
+        "Bread": 0.95
+      },
+      "remaining_materials_per_final_attempt": {
+        "Flour": 0.9025,
+        "Milk": 0.9025,
+        "RawChicken": 0.95,
+        "Lettuce": 0.95,
+        "Onion": 0.95
+      },
+      "known_materials_per_final_attempt": {
+        "BucketofWater": 0.9025
+      },
+      "known_seconds_per_item": {
+        "BucketofWater": 0.9259259259259258
+      },
+      "expected_xp_per_final_attempt": 26.665343915343918,
+      "known_seconds_per_final_attempt": 6.685648148148148,
+      "fish_route_xp_per_hour": 2235.385671778439,
+      "remaining_seconds_per_final_attempt_to_beat_fish": 36.25783104972367,
+      "xp_per_hour_if_remaining_materials_ready": 14358.40414692295
+    },
+    {
+      "recipe": "CakeBase",
+      "level": 23,
+      "success_chance": 1,
+      "preservation_chance": 0.05,
+      "intermediate_doubling_chance": 0,
+      "intermediate_attempts_per_final_attempt": {},
+      "remaining_materials_per_final_attempt": {
+        "Flour": 1.9,
+        "Egg": 1.9,
+        "Milk": 1.9,
+        "Sugar": 1.9
+      },
+      "known_materials_per_final_attempt": {
+        "BucketofWater": 0.95
+      },
+      "known_seconds_per_item": {
+        "BucketofWater": 0.9259259259259258
+      },
+      "expected_xp_per_final_attempt": 20,
+      "known_seconds_per_final_attempt": 3.8796296296296298,
+      "fish_route_xp_per_hour": 2453.1954077034598,
+      "remaining_seconds_per_final_attempt_to_beat_fish": 25.469846475660432,
+      "xp_per_hour_if_remaining_materials_ready": 18558.472553699285
+    },
+    {
+      "recipe": "StrawberryCake",
+      "level": 23,
+      "success_chance": 0.5803108808290155,
+      "preservation_chance": 0.05,
+      "intermediate_doubling_chance": 0,
+      "intermediate_attempts_per_final_attempt": {
+        "CakeBase": 0.95
+      },
+      "remaining_materials_per_final_attempt": {
+        "Flour": 1.805,
+        "Egg": 1.805,
+        "Milk": 1.805,
+        "Sugar": 1.805,
+        "Strawberry": 7.6
+      },
+      "known_materials_per_final_attempt": {
+        "BucketofWater": 0.9025
+      },
+      "known_seconds_per_item": {
+        "BucketofWater": 0.9259259259259258
+      },
+      "expected_xp_per_final_attempt": 49.1761658031088,
+      "known_seconds_per_final_attempt": 6.685648148148148,
+      "fish_route_xp_per_hour": 2453.1954077034598,
+      "remaining_seconds_per_final_attempt_to_beat_fish": 65.47908701125804,
+      "xp_per_hour_if_remaining_materials_ready": 26479.73584135268
+    },
+    {
+      "recipe": "TroutSushi",
+      "level": 23,
+      "success_chance": 0.5803108808290155,
+      "preservation_chance": 0.05,
+      "intermediate_doubling_chance": 0,
+      "intermediate_attempts_per_final_attempt": {
+        "SushiBase": 0.95
+      },
+      "remaining_materials_per_final_attempt": {
+        "Grain": 0.9025,
+        "Seaweed": 0.9025
+      },
+      "known_materials_per_final_attempt": {
+        "RawTrout": 0.95
+      },
+      "known_seconds_per_item": {
+        "RawTrout": 24.0
+      },
+      "expected_xp_per_final_attempt": 28.542746113989637,
+      "known_seconds_per_final_attempt": 28.65,
+      "fish_route_xp_per_hour": 2453.1954077034598,
+      "remaining_seconds_per_final_attempt_to_beat_fish": 13.235732252594978,
+      "xp_per_hour_if_remaining_materials_ready": 3586.5230719149286
+    },
+    {
+      "recipe": "BananaPancake",
+      "level": 36,
+      "success_chance": 0.6276150627615062,
+      "preservation_chance": 0.05,
+      "intermediate_doubling_chance": 0.05,
+      "intermediate_attempts_per_final_attempt": {
+        "SweetDough": 0.9047619047619047
+      },
+      "remaining_materials_per_final_attempt": {
+        "Flour": 0.8595238095238094,
+        "Egg": 0.8595238095238094,
+        "Milk": 0.8595238095238094,
+        "Sugar": 0.8595238095238094,
+        "Honey": 0.95,
+        "Banana": 1.9
+      },
+      "known_materials_per_final_attempt": {
+        "BucketofWater": 0.8595238095238094
+      },
+      "known_seconds_per_item": {
+        "BucketofWater": 0.9259259259259258
+      },
+      "expected_xp_per_final_attempt": 72.21677625024904,
+      "known_seconds_per_final_attempt": 6.5101410934744255,
+      "fish_route_xp_per_hour": 3461.210571184996,
+      "remaining_seconds_per_final_attempt_to_beat_fish": 68.60242116010971,
+      "xp_per_hour_if_remaining_materials_ready": 39934.67895211876
+    },
+    {
+      "recipe": "SweetDough",
+      "level": 36,
+      "success_chance": 1,
+      "preservation_chance": 0.05,
+      "intermediate_doubling_chance": 0.05,
+      "intermediate_attempts_per_final_attempt": {},
+      "remaining_materials_per_final_attempt": {
+        "Flour": 0.95,
+        "Egg": 0.95,
+        "Milk": 0.95,
+        "Sugar": 0.95
+      },
+      "known_materials_per_final_attempt": {
+        "BucketofWater": 0.95
+      },
+      "known_seconds_per_item": {
+        "BucketofWater": 0.9259259259259258
+      },
+      "expected_xp_per_final_attempt": 16,
+      "known_seconds_per_final_attempt": 3.8796296296296298,
+      "fish_route_xp_per_hour": 3461.210571184996,
+      "remaining_seconds_per_final_attempt_to_beat_fish": 12.761946725050173,
+      "xp_per_hour_if_remaining_materials_ready": 14846.778042959426
+    },
+    {
+      "recipe": "SalmonSoup",
+      "level": 39,
+      "success_chance": 0.6270491803278688,
+      "preservation_chance": 0.05,
+      "intermediate_doubling_chance": 0.05,
+      "intermediate_attempts_per_final_attempt": {
+        "SoupBase": 0.9047619047619047
+      },
+      "remaining_materials_per_final_attempt": {
+        "Onion": 0.8595238095238094,
+        "Garlic": 0.8595238095238094
+      },
+      "known_materials_per_final_attempt": {
+        "BucketofWater": 0.8595238095238094,
+        "RawSalmon": 0.95
+      },
+      "known_seconds_per_item": {
+        "RawSalmon": 24.074074074074073,
+        "BucketofWater": 0.9259259259259258
+      },
+      "expected_xp_per_final_attempt": 43.05152224824356,
+      "known_seconds_per_final_attempt": 29.38051146384479,
+      "fish_route_xp_per_hour": 4064.574295853406,
+      "remaining_seconds_per_final_attempt_to_beat_fish": 8.750291127656553,
+      "xp_per_hour_if_remaining_materials_ready": 5275.111710849539
+    },
+    {
+      "recipe": "SalmonSushi",
+      "level": 39,
+      "success_chance": 0.6270491803278688,
+      "preservation_chance": 0.05,
+      "intermediate_doubling_chance": 0.05,
+      "intermediate_attempts_per_final_attempt": {
+        "SushiBase": 0.9047619047619047
+      },
+      "remaining_materials_per_final_attempt": {
+        "Grain": 0.8595238095238094,
+        "Seaweed": 0.8595238095238094
+      },
+      "known_materials_per_final_attempt": {
+        "RawSalmon": 0.95
+      },
+      "known_seconds_per_item": {
+        "RawSalmon": 24.074074074074073
+      },
+      "expected_xp_per_final_attempt": 41.51971116315379,
+      "known_seconds_per_final_attempt": 28.584656084656082,
+      "fish_route_xp_per_hour": 4064.574295853406,
+      "remaining_seconds_per_final_attempt_to_beat_fish": 8.18941896173704,
+      "xp_per_hour_if_remaining_materials_ready": 5229.062744175814
+    },
+    {
+      "recipe": "MeatBait",
+      "level": 45,
+      "success_chance": 1,
+      "preservation_chance": 0.05,
+      "intermediate_doubling_chance": 0.05,
+      "intermediate_attempts_per_final_attempt": {},
+      "remaining_materials_per_final_attempt": {
+        "RawMeat": 2.8499999999999996
+      },
+      "known_materials_per_final_attempt": {},
+      "known_seconds_per_item": {},
+      "expected_xp_per_final_attempt": 10,
+      "known_seconds_per_final_attempt": 3.0,
+      "fish_route_xp_per_hour": 4223.96936627903,
+      "remaining_seconds_per_final_attempt_to_beat_fish": 5.522789082562179,
+      "xp_per_hour_if_remaining_materials_ready": 12000.0
+    },
+    {
+      "recipe": "LobsterSandwich",
+      "level": 49,
+      "success_chance": 0.5699300699300699,
+      "preservation_chance": 0.05,
+      "intermediate_doubling_chance": 0.05,
+      "intermediate_attempts_per_final_attempt": {
+        "Bread": 0.9047619047619047
+      },
+      "remaining_materials_per_final_attempt": {
+        "Flour": 0.8595238095238094,
+        "Milk": 0.8595238095238094,
+        "Lettuce": 0.95,
+        "Onion": 0.95
+      },
+      "known_materials_per_final_attempt": {
+        "BucketofWater": 0.8595238095238094,
+        "RawLobster": 0.95
+      },
+      "known_seconds_per_item": {
+        "RawLobster": 28.0,
+        "BucketofWater": 0.9259259259259258
+      },
+      "expected_xp_per_final_attempt": 79.75457875457874,
+      "known_seconds_per_final_attempt": 33.110141093474425,
+      "fish_route_xp_per_hour": 5125.603001608006,
+      "remaining_seconds_per_final_attempt_to_beat_fish": 22.905996603184725,
+      "xp_per_hour_if_remaining_materials_ready": 8671.55723395786
+    },
+    {
+      "recipe": "ApplePie",
+      "level": 50,
+      "success_chance": 0.5173501577287066,
+      "preservation_chance": 0.05,
+      "intermediate_doubling_chance": 0.05,
+      "intermediate_attempts_per_final_attempt": {
+        "SweetDough": 0.9047619047619047
+      },
+      "remaining_materials_per_final_attempt": {
+        "Flour": 0.8595238095238094,
+        "Egg": 0.8595238095238094,
+        "Milk": 0.8595238095238094,
+        "Sugar": 0.8595238095238094,
+        "Apple": 1.9
+      },
+      "known_materials_per_final_attempt": {
+        "BucketofWater": 0.8595238095238094
+      },
+      "known_seconds_per_item": {
+        "BucketofWater": 0.9259259259259258
+      },
+      "expected_xp_per_final_attempt": 94.14811476641128,
+      "known_seconds_per_final_attempt": 6.5101410934744255,
+      "fish_route_xp_per_hour": 5157.0484187957845,
+      "remaining_seconds_per_final_attempt_to_beat_fish": 59.21218408846064,
+      "xp_per_hour_if_remaining_materials_ready": 52062.34523838774
+    },
+    {
+      "recipe": "ApplePancake",
+      "level": 51,
+      "success_chance": 0.514018691588785,
+      "preservation_chance": 0.05,
+      "intermediate_doubling_chance": 0.05,
+      "intermediate_attempts_per_final_attempt": {
+        "SweetDough": 0.9047619047619047
+      },
+      "remaining_materials_per_final_attempt": {
+        "Flour": 0.8595238095238094,
+        "Egg": 0.8595238095238094,
+        "Milk": 0.8595238095238094,
+        "Sugar": 0.8595238095238094,
+        "Honey": 0.95,
+        "Apple": 1.9
+      },
+      "known_materials_per_final_attempt": {
+        "BucketofWater": 0.8595238095238094
+      },
+      "known_seconds_per_item": {
+        "BucketofWater": 0.9259259259259258
+      },
+      "expected_xp_per_final_attempt": 97.23319982198487,
+      "known_seconds_per_final_attempt": 6.5101410934744255,
+      "fish_route_xp_per_hour": 5188.493835983563,
+      "remaining_seconds_per_final_attempt_to_beat_fish": 60.95443155987052,
+      "xp_per_hour_if_remaining_materials_ready": 53768.346082393655
+    },
+    {
+      "recipe": "SeaBreamSoup",
+      "level": 58,
+      "success_chance": 0.5196374622356495,
+      "preservation_chance": 0.05,
+      "intermediate_doubling_chance": 0.05,
+      "intermediate_attempts_per_final_attempt": {
+        "SoupBase": 0.9047619047619047
+      },
+      "remaining_materials_per_final_attempt": {
+        "Onion": 0.8595238095238094,
+        "Garlic": 0.8595238095238094
+      },
+      "known_materials_per_final_attempt": {
+        "BucketofWater": 0.8595238095238094,
+        "RawSeaBream": 0.95
+      },
+      "known_seconds_per_item": {
+        "RawSeaBream": 15.555555555555555,
+        "BucketofWater": 0.9259259259259258
+      },
+      "expected_xp_per_final_attempt": 59.990504963314635,
+      "known_seconds_per_final_attempt": 21.287918871252202,
+      "fish_route_xp_per_hour": 5408.611756298018,
+      "remaining_seconds_per_final_attempt_to_beat_fish": 18.642071965389547,
+      "xp_per_hour_if_remaining_materials_ready": 10144.994406173679
+    }
+  ],
+  "boost_scenarios": {
+    "chef": {
+      "one_hat_per_successful_stage": 0.003,
+      "thieving_level_assumed": 30,
+      "success_chance": 0.38461538461538464,
+      "attempt_interval_seconds": 3,
+      "stun_seconds_per_failure": 2,
+      "expected_seconds": 3666.6666666666665,
+      "description": "Fixed base Thieving 30 including expected stun time; no replenishment, Thieving XP progress, GP or other loot credited."
+    },
+    "rabbit_oven_mitts": {
+      "per_batch": 25,
+      "fur_per_batch": 1,
+      "seconds_per_batch": 6,
+      "proficiency": 30,
+      "seconds_per_fur_scenario": 40,
+      "description": "Scenario includes full hunting, trap supplies and retries in seconds per fur. Rounded batch count. One mitt charged per cook attempt, before any Toolbelt preservation."
+    },
+    "route_totals": {
+      "chef_hat": {
+        "elapsed_seconds": 228001.95686889486,
+        "fishing_seconds": 147355.13110424904,
+        "cooking_seconds": 54624.16715662328,
+        "funding_seconds": 18277.777777777774,
+        "mining_seconds": 3265.7141635781245,
+        "smithing_seconds": 812.5,
+        "chef_hat_seconds": 3666.6666666666665,
+        "fur_seconds": 0,
+        "mitt_crafting_seconds": 0,
+        "mitt_batches": 0,
+        "final_xp": 273747.0,
+        "effective_xp_per_hour": 4322.283955513038,
+        "station": "MithrilCookstation",
+        "stages": [
+          {
+            "level_start": 1,
+            "level_end": 6,
+            "spot": "ShallowPools",
+            "method": [
+              "Shrimp"
+            ],
+            "xp_start": 0,
+            "xp_end": 515.0,
+            "attempts": {
+              "Shrimp": 122.18374709701982
+            },
+            "successes": {
+              "Shrimp": 103
+            },
+            "raw_inputs": {
+              "RawShrimp": 120.96190962604962
+            },
+            "expected_catch": {
+              "RawShrimp": 120.96190962604962
+            },
+            "xp": 515.0,
+            "casts": 151.202387032562,
+            "seconds": 1273.7655634864313,
+            "fishing_seconds": 907.214322195372,
+            "cooking_seconds": 366.55124129105945,
+            "effective_xp_per_hour": 1455.5268670675987
+          },
+          {
+            "level_start": 6,
+            "level_end": 18,
+            "spot": "CalmShallows",
+            "method": [
+              "Sardine",
+              "Shrimp"
+            ],
+            "xp_start": 515.0,
+            "xp_end": 3525.0,
+            "attempts": {
+              "Sardine": 204.51873687347972,
+              "Shrimp": 203.53752985187566
+            },
+            "successes": {
+              "Sardine": 200,
+              "Shrimp": 202
+            },
+            "raw_inputs": {
+              "RawSardine": 194.5735495047449,
+              "RawShrimp": 193.60215455335688
+            },
+            "expected_catch": {
+              "RawSardine": 194.57354950474493,
+              "RawShrimp": 194.57354950474493
+            },
+            "xp": 3010.0,
+            "casts": 486.4338737618623,
+            "seconds": 5115.639790270965,
+            "fishing_seconds": 3891.4709900948983,
+            "cooking_seconds": 1224.168800176066,
+            "effective_xp_per_hour": 2118.2101250772466
+          },
+          {
+            "level_start": 18,
+            "level_end": 23,
+            "spot": "DockWaters",
+            "method": [
+              "Perch"
+            ],
+            "xp_start": 3525.0,
+            "xp_end": 6297.0,
+            "attempts": {
+              "Perch": 254.186191966739
+            },
+            "successes": {
+              "Perch": 198
+            },
+            "raw_inputs": {
+              "RawPerch": 238.9350204487346
+            },
+            "expected_catch": {
+              "RawPerch": 238.9350204487346
+            },
+            "xp": 2772.0,
+            "casts": 298.6687755609183,
+            "seconds": 4047.915107070318,
+            "fishing_seconds": 3285.3565311701013,
+            "cooking_seconds": 762.5585759002169,
+            "effective_xp_per_hour": 2465.269091876399
+          },
+          {
+            "level_start": 23,
+            "level_end": 27,
+            "spot": "PebbleBank",
+            "method": [
+              "Herring",
+              "Trout"
+            ],
+            "xp_start": 6297.0,
+            "xp_end": 9738.0,
+            "attempts": {
+              "Herring": 124.05480951897849,
+              "Trout": 155.94206547342367
+            },
+            "successes": {
+              "Herring": 111,
+              "Trout": 111
+            },
+            "raw_inputs": {
+              "RawHerring": 116.61152094783975,
+              "RawTrout": 146.58554154501823
+            },
+            "expected_catch": {
+              "RawHerring": 117.2684332360146,
+              "RawTrout": 146.58554154501823
+            },
+            "xp": 3441.0,
+            "casts": 293.17108309003646,
+            "seconds": 4358.043622057644,
+            "fishing_seconds": 3518.0529970804378,
+            "cooking_seconds": 839.9906249772064,
+            "effective_xp_per_hour": 2842.4681059413565
+          },
+          {
+            "level_start": 27,
+            "level_end": 32,
+            "spot": "WindsweptShores",
+            "method": [
+              "Mackerel"
+            ],
+            "xp_start": 9738.0,
+            "xp_end": 16459.0,
+            "attempts": {
+              "Mackerel": 826.8581348123658
+            },
+            "successes": {
+              "Mackerel": 611
+            },
+            "raw_inputs": {
+              "RawMackerel": 777.2466467236239
+            },
+            "expected_catch": {
+              "RawMackerel": 777.2466467236239
+            },
+            "xp": 6721.0,
+            "casts": 863.607385248471,
+            "seconds": 7662.218715927924,
+            "fishing_seconds": 5181.644311490826,
+            "cooking_seconds": 2480.5744044370977,
+            "effective_xp_per_hour": 3157.7798672991576
+          },
+          {
+            "level_start": 32,
+            "level_end": 36,
+            "spot": "PierWalk",
+            "method": [
+              "Perch",
+              "Pike"
+            ],
+            "xp_start": 16459.0,
+            "xp_end": 24817.0,
+            "attempts": {
+              "Perch": 258.47147892562936,
+              "Pike": 259.3444994909874
+            },
+            "successes": {
+              "Perch": 245,
+              "Pike": 176
+            },
+            "raw_inputs": {
+              "RawPerch": 242.9631901900916,
+              "RawPike": 243.78382952152813
+            },
+            "expected_catch": {
+              "RawPerch": 243.78382952152816,
+              "RawPike": 243.78382952152816
+            },
+            "xp": 8358.0,
+            "casts": 609.4595738038204,
+            "seconds": 8866.962820895695,
+            "fishing_seconds": 7313.514885645844,
+            "cooking_seconds": 1553.4479352498502,
+            "effective_xp_per_hour": 3393.3603430808776
+          },
+          {
+            "level_start": 36,
+            "level_end": 39,
+            "spot": "WindsweptShores",
+            "method": [
+              "Mackerel"
+            ],
+            "xp_start": 24817.0,
+            "xp_end": 33650.0,
+            "attempts": {
+              "Mackerel": 932.3258827927307
+            },
+            "successes": {
+              "Mackerel": 803
+            },
+            "raw_inputs": {
+              "RawMackerel": 876.3863298251667
+            },
+            "expected_catch": {
+              "RawMackerel": 876.3863298251667
+            },
+            "xp": 8833.0,
+            "casts": 973.7625886946297,
+            "seconds": 8639.55318054597,
+            "fishing_seconds": 5842.575532167778,
+            "cooking_seconds": 2796.9776483781916,
+            "effective_xp_per_hour": 3680.607010048001
+          },
+          {
+            "level_start": 39,
+            "level_end": 49,
+            "spot": "RapidRuns",
+            "method": [
+              "Trout",
+              "Salmon"
+            ],
+            "xp_start": 33650.0,
+            "xp_end": 91719.0,
+            "attempts": {
+              "Trout": 1117.7073201165806,
+              "Salmon": 1679.0027893350386
+            },
+            "successes": {
+              "Trout": 1039,
+              "Salmon": 1250
+            },
+            "raw_inputs": {
+              "RawTrout": 1050.644880909586,
+              "RawSalmon": 1578.2626219749363
+            },
+            "expected_catch": {
+              "RawTrout": 1052.175081316624,
+              "RawSalmon": 1578.2626219749366
+            },
+            "xp": 58069.0,
+            "casts": 2922.708559212845,
+            "seconds": 46385.341598121835,
+            "fishing_seconds": 37995.21126976698,
+            "cooking_seconds": 8390.130328354857,
+            "effective_xp_per_hour": 4506.777201538696
+          },
+          {
+            "level_start": 49,
+            "level_end": 60,
+            "spot": "ShimmeringDepths",
+            "method": [
+              "Glowfin"
+            ],
+            "xp_start": 91719.0,
+            "xp_end": 273747.0,
+            "attempts": {
+              "Glowfin": 12069.922532619577
+            },
+            "successes": {
+              "Glowfin": 8274
+            },
+            "raw_inputs": {
+              "RawGlowfin": 11345.727180662401
+            },
+            "expected_catch": {
+              "RawGlowfin": 11345.727180662401
+            },
+            "xp": 182028.0,
+            "casts": 11345.727180662401,
+            "seconds": 115629.85786249554,
+            "fishing_seconds": 79420.09026463682,
+            "cooking_seconds": 36209.76759785873,
+            "effective_xp_per_hour": 5667.228275756156
+          }
+        ],
+        "upgrades": [
+          {
+            "id": "MelvorBase:CopperCookstation",
+            "name": "Copper Cookstation",
+            "level": 5,
+            "gp": 2000,
+            "bars": {
+              "CopperBar": 25
+            },
+            "ore": {
+              "CopperOre": 25
+            },
+            "smelting_seconds": 62.5,
+            "mining_seconds": 94.9875,
+            "funding_casts": 18.88888888888889,
+            "funding_seconds": 264.44444444444446,
+            "bonuses": {
+              "FlatProficiency": 10
+            },
+            "food_sold": {
+              "Shrimp": 78
+            },
+            "funding_fish": "RawSeaBream",
+            "funding_fish_sold": 17,
+            "gp_left": 52
+          },
+          {
+            "id": "MelvorBase:IronCookstation",
+            "name": "Iron Cookstation",
+            "level": 10,
+            "gp": 15000,
+            "bars": {
+              "IronBar": 50
+            },
+            "ore": {
+              "IronOre": 50
+            },
+            "smelting_seconds": 125.0,
+            "mining_seconds": 233.264832,
+            "funding_casts": 178.88888888888889,
+            "funding_seconds": 2504.4444444444443,
+            "bonuses": {
+              "FlatProficiency": 10,
+              "PreservationChance": 0.05
+            },
+            "food_sold": {
+              "Sardine": 42,
+              "Shrimp": 69
+            },
+            "funding_fish": "RawSeaBream",
+            "funding_fish_sold": 161,
+            "gp_left": 52
+          },
+          {
+            "id": "MelvorBase:SteelCookstation",
+            "name": "Steel Cookstation",
+            "level": 25,
+            "gp": 50000,
+            "bars": {
+              "SteelBar": 100
+            },
+            "ore": {
+              "IronOre": 100,
+              "Coal": 100
+            },
+            "smelting_seconds": 250.0,
+            "mining_seconds": 829.479114,
+            "funding_casts": 411.1111111111111,
+            "funding_seconds": 5755.555555555555,
+            "bonuses": {
+              "FlatProficiency": 10
+            },
+            "food_sold": {
+              "Trout": 50,
+              "Perch": 198,
+              "Herring": 50,
+              "Sardine": 158,
+              "Shrimp": 158
+            },
+            "funding_fish": "RawSeaBream",
+            "funding_fish_sold": 370,
+            "gp_left": 76
+          },
+          {
+            "id": "MelvorBase:MithrilCookstation",
+            "name": "Mithril Cookstation",
+            "level": 35,
+            "gp": 100000,
+            "bars": {
+              "MithrilBar": 150
+            },
+            "ore": {
+              "MithrilOre": 150,
+              "Coal": 300
+            },
+            "smelting_seconds": 375.0,
+            "mining_seconds": 2107.9827175781247,
+            "funding_casts": 696.6666666666666,
+            "funding_seconds": 9753.333333333332,
+            "bonuses": {
+              "FlatProficiency": 15,
+              "DoublingChance": 0.05
+            },
+            "food_sold": {
+              "Pike": 125,
+              "Trout": 61,
+              "Perch": 175,
+              "Mackerel": 611,
+              "Herring": 61
+            },
+            "funding_fish": "RawSeaBream",
+            "funding_fish_sold": 627,
+            "gp_left": 27
+          }
+        ]
+      },
+      "mitts_at_40_seconds_per_fur": {
+        "elapsed_seconds": 236039.30659392755,
+        "fishing_seconds": 132611.97295693192,
+        "cooking_seconds": 50141.78614008418,
+        "funding_seconds": 18433.333333333336,
+        "mining_seconds": 3265.7141635781245,
+        "smithing_seconds": 812.5,
+        "chef_hat_seconds": 0,
+        "fur_seconds": 26760,
+        "mitt_crafting_seconds": 4014,
+        "mitt_batches": 669,
+        "final_xp": 273747.0,
+        "effective_xp_per_hour": 4175.106316912698,
+        "station": "MithrilCookstation",
+        "stages": [
+          {
+            "level_start": 1,
+            "level_end": 6,
+            "spot": "ShallowPools",
+            "method": [
+              "Shrimp"
+            ],
+            "xp_start": 0,
+            "xp_end": 515.0,
+            "attempts": {
+              "Shrimp": 103.0
+            },
+            "successes": {
+              "Shrimp": 103
+            },
+            "raw_inputs": {
+              "RawShrimp": 103.0
+            },
+            "expected_catch": {
+              "RawShrimp": 103.0
+            },
+            "xp": 515.0,
+            "casts": 128.75,
+            "seconds": 1081.5,
+            "fishing_seconds": 772.5,
+            "cooking_seconds": 309.0,
+            "effective_xp_per_hour": 1714.2857142857142
+          },
+          {
+            "level_start": 6,
+            "level_end": 12,
+            "spot": "CalmShallows",
+            "method": [
+              "Sardine",
+              "Shrimp"
+            ],
+            "xp_start": 515.0,
+            "xp_end": 1585.0,
+            "attempts": {
+              "Sardine": 72.0,
+              "Shrimp": 70.0
+            },
+            "successes": {
+              "Sardine": 72,
+              "Shrimp": 70
+            },
+            "raw_inputs": {
+              "RawSardine": 70.55,
+              "RawShrimp": 68.6
+            },
+            "expected_catch": {
+              "RawSardine": 70.55,
+              "RawShrimp": 70.55
+            },
+            "xp": 1070.0,
+            "casts": 176.375,
+            "seconds": 1837.0,
+            "fishing_seconds": 1411.0,
+            "cooking_seconds": 426.0,
+            "effective_xp_per_hour": 2096.8971148611868
+          },
+          {
+            "level_start": 12,
+            "level_end": 18,
+            "spot": "QuietBend",
+            "method": [
+              "Herring"
+            ],
+            "xp_start": 1585.0,
+            "xp_end": 3525.0,
+            "attempts": {
+              "Herring": 208.84869152322088
+            },
+            "successes": {
+              "Herring": 194
+            },
+            "raw_inputs": {
+              "RawHerring": 198.40625694705986
+            },
+            "expected_catch": {
+              "RawHerring": 198.40625694705983
+            },
+            "xp": 1940.0,
+            "casts": 248.00782118382477,
+            "seconds": 2858.616465224086,
+            "fishing_seconds": 2232.070390654423,
+            "cooking_seconds": 626.5460745696627,
+            "effective_xp_per_hour": 2443.139919245
+          },
+          {
+            "level_start": 18,
+            "level_end": 23,
+            "spot": "DockWaters",
+            "method": [
+              "Perch"
+            ],
+            "xp_start": 3525.0,
+            "xp_end": 6297.0,
+            "attempts": {
+              "Perch": 217.65629083542584
+            },
+            "successes": {
+              "Perch": 198
+            },
+            "raw_inputs": {
+              "RawPerch": 206.77347629365454
+            },
+            "expected_catch": {
+              "RawPerch": 206.7734762936545
+            },
+            "xp": 2772.0,
+            "casts": 258.4668453670681,
+            "seconds": 3496.104171544027,
+            "fishing_seconds": 2843.1352990377495,
+            "cooking_seconds": 652.9688725062775,
+            "effective_xp_per_hour": 2854.3771896798958
+          },
+          {
+            "level_start": 23,
+            "level_end": 27,
+            "spot": "PebbleBank",
+            "method": [
+              "Herring",
+              "Trout"
+            ],
+            "xp_start": 6297.0,
+            "xp_end": 9739.0,
+            "attempts": {
+              "Herring": 109.51275485078301,
+              "Trout": 136.1281224000897
+            },
+            "successes": {
+              "Herring": 109,
+              "Trout": 112
+            },
+            "raw_inputs": {
+              "RawHerring": 104.03711710824388,
+              "RawTrout": 129.32171628008518
+            },
+            "expected_catch": {
+              "RawHerring": 104.03711710824386,
+              "RawTrout": 130.04639638530483
+            },
+            "xp": 3442.0,
+            "casts": 260.09279277060966,
+            "seconds": 3858.0361449999336,
+            "fishing_seconds": 3121.113513247316,
+            "cooking_seconds": 736.9226317526181,
+            "effective_xp_per_hour": 3211.7895048907617
+          },
+          {
+            "level_start": 27,
+            "level_end": 39,
+            "spot": "WindsweptShores",
+            "method": [
+              "Mackerel"
+            ],
+            "xp_start": 9739.0,
+            "xp_end": 33653.0,
+            "attempts": {
+              "Mackerel": 2404.6724587587146
+            },
+            "successes": {
+              "Mackerel": 2174
+            },
+            "raw_inputs": {
+              "RawMackerel": 2284.438835820779
+            },
+            "expected_catch": {
+              "RawMackerel": 2284.438835820779
+            },
+            "xp": 23914.0,
+            "casts": 2538.265373134199,
+            "seconds": 22443.609615081336,
+            "fishing_seconds": 15229.592238805193,
+            "cooking_seconds": 7214.017376276145,
+            "effective_xp_per_hour": 3835.853567072839
+          },
+          {
+            "level_start": 39,
+            "level_end": 49,
+            "spot": "RapidRuns",
+            "method": [
+              "Trout",
+              "Salmon"
+            ],
+            "xp_start": 33653.0,
+            "xp_end": 91719.0,
+            "attempts": {
+              "Trout": 1014.0,
+              "Salmon": 1522.044615798682
+            },
+            "successes": {
+              "Trout": 1014,
+              "Salmon": 1268
+            },
+            "raw_inputs": {
+              "RawTrout": 963.2999999999998,
+              "RawSalmon": 1445.942385008748
+            },
+            "expected_catch": {
+              "RawTrout": 963.9615900058318,
+              "RawSalmon": 1445.9423850087476
+            },
+            "xp": 58066.0,
+            "casts": 2677.6710833495326,
+            "seconds": 42417.85793093997,
+            "fishing_seconds": 34809.72408354393,
+            "cooking_seconds": 7608.133847396046,
+            "effective_xp_per_hour": 4928.056488385899
+          },
+          {
+            "level_start": 49,
+            "level_end": 60,
+            "spot": "ShimmeringDepths",
+            "method": [
+              "Glowfin"
+            ],
+            "xp_start": 91719.0,
+            "xp_end": 273747.0,
+            "attempts": {
+              "Glowfin": 10856.065779194481
+            },
+            "successes": {
+              "Glowfin": 8274
+            },
+            "raw_inputs": {
+              "RawGlowfin": 10313.262490234756
+            },
+            "expected_catch": {
+              "RawGlowfin": 10313.262490234756
+            },
+            "xp": 182028.0,
+            "casts": 10313.262490234756,
+            "seconds": 104761.03476922674,
+            "fishing_seconds": 72192.8374316433,
+            "cooking_seconds": 32568.197337583442,
+            "effective_xp_per_hour": 6255.195946121876
+          }
+        ],
+        "upgrades": [
+          {
+            "id": "MelvorBase:CopperCookstation",
+            "name": "Copper Cookstation",
+            "level": 5,
+            "gp": 2000,
+            "bars": {
+              "CopperBar": 25
+            },
+            "ore": {
+              "CopperOre": 25
+            },
+            "smelting_seconds": 62.5,
+            "mining_seconds": 94.9875,
+            "funding_casts": 18.88888888888889,
+            "funding_seconds": 264.44444444444446,
+            "bonuses": {
+              "FlatProficiency": 10
+            },
+            "food_sold": {
+              "Shrimp": 78
+            },
+            "funding_fish": "RawSeaBream",
+            "funding_fish_sold": 17,
+            "gp_left": 52
+          },
+          {
+            "id": "MelvorBase:IronCookstation",
+            "name": "Iron Cookstation",
+            "level": 10,
+            "gp": 15000,
+            "bars": {
+              "IronBar": 50
+            },
+            "ore": {
+              "IronOre": 50
+            },
+            "smelting_seconds": 125.0,
+            "mining_seconds": 233.264832,
+            "funding_casts": 178.88888888888889,
+            "funding_seconds": 2504.4444444444443,
+            "bonuses": {
+              "FlatProficiency": 10,
+              "PreservationChance": 0.05
+            },
+            "food_sold": {
+              "Sardine": 43,
+              "Shrimp": 67
+            },
+            "funding_fish": "RawSeaBream",
+            "funding_fish_sold": 161,
+            "gp_left": 58
+          },
+          {
+            "id": "MelvorBase:SteelCookstation",
+            "name": "Steel Cookstation",
+            "level": 25,
+            "gp": 50000,
+            "bars": {
+              "SteelBar": 100
+            },
+            "ore": {
+              "IronOre": 100,
+              "Coal": 100
+            },
+            "smelting_seconds": 250.0,
+            "mining_seconds": 829.479114,
+            "funding_casts": 390.0,
+            "funding_seconds": 5460.0,
+            "bonuses": {
+              "FlatProficiency": 10
+            },
+            "food_sold": {
+              "Trout": 50,
+              "Perch": 198,
+              "Herring": 244,
+              "Sardine": 29,
+              "Shrimp": 28
+            },
+            "funding_fish": "RawSeaBream",
+            "funding_fish_sold": 351,
+            "gp_left": 40
+          },
+          {
+            "id": "MelvorBase:MithrilCookstation",
+            "name": "Mithril Cookstation",
+            "level": 35,
+            "gp": 100000,
+            "bars": {
+              "MithrilBar": 150
+            },
+            "ore": {
+              "MithrilOre": 150,
+              "Coal": 300
+            },
+            "smelting_seconds": 375.0,
+            "mining_seconds": 2107.9827175781247,
+            "funding_casts": 728.8888888888889,
+            "funding_seconds": 10204.444444444445,
+            "bonuses": {
+              "FlatProficiency": 15,
+              "DoublingChance": 0.05
+            },
+            "food_sold": {
+              "Trout": 62,
+              "Mackerel": 1152,
+              "Herring": 59
+            },
+            "funding_fish": "RawSeaBream",
+            "funding_fish_sold": 656,
+            "gp_left": 56
+          }
+        ]
+      },
+      "chef_hat_and_mitts_at_40_seconds_per_fur": {
+        "elapsed_seconds": 228475.2180883171,
+        "fishing_seconds": 132894.85571707806,
+        "cooking_seconds": 50855.575369683545,
+        "funding_seconds": 8228.888888888889,
+        "mining_seconds": 1157.731446,
+        "smithing_seconds": 437.5,
+        "chef_hat_seconds": 3666.6666666666665,
+        "fur_seconds": 27160,
+        "mitt_crafting_seconds": 4074,
+        "mitt_batches": 679,
+        "final_xp": 273759.0,
+        "effective_xp_per_hour": 4313.519900521738,
+        "station": "SteelCookstation",
+        "stages": [
+          {
+            "level_start": 1,
+            "level_end": 6,
+            "spot": "ShallowPools",
+            "method": [
+              "Shrimp"
+            ],
+            "xp_start": 0,
+            "xp_end": 515.0,
+            "attempts": {
+              "Shrimp": 103.0
+            },
+            "successes": {
+              "Shrimp": 103
+            },
+            "raw_inputs": {
+              "RawShrimp": 101.97
+            },
+            "expected_catch": {
+              "RawShrimp": 101.97
+            },
+            "xp": 515.0,
+            "casts": 127.46249999999999,
+            "seconds": 1073.775,
+            "fishing_seconds": 764.775,
+            "cooking_seconds": 309.0,
+            "effective_xp_per_hour": 1726.618705035971
+          },
+          {
+            "level_start": 6,
+            "level_end": 12,
+            "spot": "CalmShallows",
+            "method": [
+              "Sardine",
+              "Shrimp"
+            ],
+            "xp_start": 515.0,
+            "xp_end": 1585.0,
+            "attempts": {
+              "Sardine": 72.0,
+              "Shrimp": 70.0
+            },
+            "successes": {
+              "Sardine": 72,
+              "Shrimp": 70
+            },
+            "raw_inputs": {
+              "RawSardine": 69.83,
+              "RawShrimp": 67.89999999999999
+            },
+            "expected_catch": {
+              "RawSardine": 69.83,
+              "RawShrimp": 69.83
+            },
+            "xp": 1070.0,
+            "casts": 174.575,
+            "seconds": 1822.6,
+            "fishing_seconds": 1396.6,
+            "cooking_seconds": 426.0,
+            "effective_xp_per_hour": 2113.4642817952376
+          },
+          {
+            "level_start": 12,
+            "level_end": 18,
+            "spot": "QuietBend",
+            "method": [
+              "Herring"
+            ],
+            "xp_start": 1585.0,
+            "xp_end": 3525.0,
+            "attempts": {
+              "Herring": 195.13607130059034
+            },
+            "successes": {
+              "Herring": 194
+            },
+            "raw_inputs": {
+              "RawHerring": 183.42790702255488
+            },
+            "expected_catch": {
+              "RawHerring": 183.42790702255488
+            },
+            "xp": 1940.0,
+            "casts": 229.2848837781936,
+            "seconds": 2648.9721679055133,
+            "fishing_seconds": 2063.5639540037423,
+            "cooking_seconds": 585.408213901771,
+            "effective_xp_per_hour": 2636.494291867967
+          },
+          {
+            "level_start": 18,
+            "level_end": 23,
+            "spot": "DockWaters",
+            "method": [
+              "Perch"
+            ],
+            "xp_start": 3525.0,
+            "xp_end": 6297.0,
+            "attempts": {
+              "Perch": 203.0650801203716
+            },
+            "successes": {
+              "Perch": 198
+            },
+            "raw_inputs": {
+              "RawPerch": 190.8811753131493
+            },
+            "expected_catch": {
+              "RawPerch": 190.8811753131493
+            },
+            "xp": 2772.0,
+            "casts": 238.6014691414366,
+            "seconds": 3233.8114009169176,
+            "fishing_seconds": 2624.6161605558027,
+            "cooking_seconds": 609.1952403611148,
+            "effective_xp_per_hour": 3085.894247626961
+          },
+          {
+            "level_start": 23,
+            "level_end": 27,
+            "spot": "PebbleBank",
+            "method": [
+              "Herring",
+              "Trout"
+            ],
+            "xp_start": 6297.0,
+            "xp_end": 9731.0,
+            "attempts": {
+              "Herring": 104.0,
+              "Trout": 129.82987993657025
+            },
+            "successes": {
+              "Herring": 104,
+              "Trout": 114
+            },
+            "raw_inputs": {
+              "RawHerring": 97.75999999999999,
+              "RawTrout": 122.04008714037604
+            },
+            "expected_catch": {
+              "RawHerring": 97.76,
+              "RawTrout": 122.2
+            },
+            "xp": 3434.0,
+            "casts": 244.4,
+            "seconds": 3634.2896398097105,
+            "fishing_seconds": 2932.8,
+            "cooking_seconds": 701.4896398097108,
+            "effective_xp_per_hour": 3401.6000993930934
+          },
+          {
+            "level_start": 27,
+            "level_end": 39,
+            "spot": "WindsweptShores",
+            "method": [
+              "Mackerel"
+            ],
+            "xp_start": 9731.0,
+            "xp_end": 33656.0,
+            "attempts": {
+              "Mackerel": 2356.675717411455
+            },
+            "successes": {
+              "Mackerel": 2175
+            },
+            "raw_inputs": {
+              "RawMackerel": 2215.2751743667677
+            },
+            "expected_catch": {
+              "RawMackerel": 2215.2751743667677
+            },
+            "xp": 23925.0,
+            "casts": 2461.4168604075194,
+            "seconds": 21838.528314679483,
+            "fishing_seconds": 14768.501162445114,
+            "cooking_seconds": 7070.027152234366,
+            "effective_xp_per_hour": 3943.9470809992677
+          },
+          {
+            "level_start": 39,
+            "level_end": 49,
+            "spot": "RapidRuns",
+            "method": [
+              "Trout",
+              "Salmon"
+            ],
+            "xp_start": 33656.0,
+            "xp_end": 91731.0,
+            "attempts": {
+              "Trout": 1033.2997255525565,
+              "Salmon": 1548.8354256078842
+            },
+            "successes": {
+              "Trout": 1031,
+              "Salmon": 1256
+            },
+            "raw_inputs": {
+              "RawTrout": 971.301742019403,
+              "RawSalmon": 1455.9053000714111
+            },
+            "expected_catch": {
+              "RawTrout": 971.1418291597793,
+              "RawSalmon": 1456.712743739669
+            },
+            "xp": 58075.0,
+            "casts": 2697.616192110498,
+            "seconds": 42815.41595091779,
+            "fishing_seconds": 35069.01049743647,
+            "cooking_seconds": 7746.405453481321,
+            "effective_xp_per_hour": 4883.054277451633
+          },
+          {
+            "level_start": 49,
+            "level_end": 60,
+            "spot": "ShimmeringDepths",
+            "method": [
+              "Glowfin"
+            ],
+            "xp_start": 91731.0,
+            "xp_end": 273759.0,
+            "attempts": {
+              "Glowfin": 11136.016556631754
+            },
+            "successes": {
+              "Glowfin": 8274
+            },
+            "raw_inputs": {
+              "RawGlowfin": 10467.855563233848
+            },
+            "expected_catch": {
+              "RawGlowfin": 10467.855563233847
+            },
+            "xp": 182028.0,
+            "casts": 10467.855563233847,
+            "seconds": 106683.0386125322,
+            "fishing_seconds": 73274.98894263692,
+            "cooking_seconds": 33408.04966989526,
+            "effective_xp_per_hour": 6142.502205810071
+          }
+        ],
+        "upgrades": [
+          {
+            "id": "MelvorBase:CopperCookstation",
+            "name": "Copper Cookstation",
+            "level": 5,
+            "gp": 2000,
+            "bars": {
+              "CopperBar": 25
+            },
+            "ore": {
+              "CopperOre": 25
+            },
+            "smelting_seconds": 62.5,
+            "mining_seconds": 94.9875,
+            "funding_casts": 18.88888888888889,
+            "funding_seconds": 264.44444444444446,
+            "bonuses": {
+              "FlatProficiency": 10
+            },
+            "food_sold": {
+              "Shrimp": 78
+            },
+            "funding_fish": "RawSeaBream",
+            "funding_fish_sold": 17,
+            "gp_left": 52
+          },
+          {
+            "id": "MelvorBase:IronCookstation",
+            "name": "Iron Cookstation",
+            "level": 10,
+            "gp": 15000,
+            "bars": {
+              "IronBar": 50
+            },
+            "ore": {
+              "IronOre": 50
+            },
+            "smelting_seconds": 125.0,
+            "mining_seconds": 233.264832,
+            "funding_casts": 178.88888888888889,
+            "funding_seconds": 2504.4444444444443,
+            "bonuses": {
+              "FlatProficiency": 10,
+              "PreservationChance": 0.05
+            },
+            "food_sold": {
+              "Sardine": 43,
+              "Shrimp": 67
+            },
+            "funding_fish": "RawSeaBream",
+            "funding_fish_sold": 161,
+            "gp_left": 58
+          },
+          {
+            "id": "MelvorBase:SteelCookstation",
+            "name": "Steel Cookstation",
+            "level": 25,
+            "gp": 50000,
+            "bars": {
+              "SteelBar": 100
+            },
+            "ore": {
+              "IronOre": 100,
+              "Coal": 100
+            },
+            "smelting_seconds": 250.0,
+            "mining_seconds": 829.479114,
+            "funding_casts": 390.0,
+            "funding_seconds": 5460.0,
+            "bonuses": {
+              "FlatProficiency": 10
+            },
+            "food_sold": {
+              "Trout": 51,
+              "Perch": 198,
+              "Herring": 242,
+              "Sardine": 29,
+              "Shrimp": 28
+            },
+            "funding_fish": "RawSeaBream",
+            "funding_fish_sold": 351,
+            "gp_left": 50
+          }
+        ]
+      }
+    }
+  },
+  "sources": [
+    {
+      "name": "SteamDB public branch",
+      "url": "https://steamdb.info/app/3218350/depots/#branches",
+      "scope": "Steam build 27079290, December 2, 2026.",
+      "accessed_on": "2026-12-07"
+    },
+    {
+      "name": "Melvor 2 Wiki build information",
+      "url": "https://melvor2wiki.github.io/",
+      "scope": "The community database identifies Steam Early Access v0.11.8-alpha, build 27079290.",
+      "accessed_on": "2026-12-07"
+    },
+    {
+      "name": "Official v0.11.8-alpha patch notes",
+      "url": "https://news.melvoridle.com/game-update-v0-11-8-alpha/",
+      "scope": "Cooking recipe order and recipe completion stop condition fixes.",
+      "accessed_on": "2026-12-07"
+    },
+    {
+      "name": "Official v0.11.7-alpha patch notes",
+      "url": "https://news.melvoridle.com/game-update-v0-11-7-alpha/",
+      "scope": "Journeyman Chef changed to +30 Proficiency.",
+      "accessed_on": "2026-12-07"
+    },
+    {
+      "name": "Melvor 2 Wiki Cooking",
+      "url": "https://melvor2wiki.github.io/skill-cooking/",
+      "scope": "Unlock, levels, inputs, XP, difficulty, tools and guild ranks.",
+      "accessed_on": "2026-12-07"
+    },
+    {
+      "name": "Cooking mechanics reference",
+      "url": "https://melvoridle.wiki/melvor-idle-2/mechanics/cooking",
+      "scope": "Demo 0.11.2. Success and failure rules were checked in the target assembly.",
+      "accessed_on": "2026-12-07"
+    },
+    {
+      "name": "Melvor 2 Wiki Fishing",
+      "url": "https://melvor2wiki.github.io/skill-fishing/",
+      "scope": "Fishing locations, intervals, catch tables and levels. Installed table gives Windswept Shores a 0.2% Steadfast Net roll and Shimmering Depths a 0.02% Glowstone Ring roll before its Glow Spore roll.",
+      "accessed_on": "2026-12-07"
+    },
+    {
+      "name": "Fishing mechanics reference",
+      "url": "https://melvoridle.wiki/melvor-idle-2/mechanics/fishing",
+      "scope": "Demo 0.11.2. Weighted catches, uniform cast time and special product rules checked against the installed implementation and data.",
+      "accessed_on": "2026-12-07"
+    },
+    {
+      "name": "Melvor 2 Wiki Cooking training",
+      "url": "https://melvor2wiki.github.io/training-cooking/",
+      "scope": "The published example uses different fishing assumptions and preset recipe choices. This guide compares mixed catches and funds stations explicitly.",
+      "accessed_on": "2026-12-07"
+    },
+    {
+      "name": "Melvor2 XP Table",
+      "url": "https://melvor2.com/xp-table/",
+      "scope": "Cumulative XP thresholds. The online table does not identify the target build, so thresholds were checked against StandardExperienceTable.",
+      "accessed_on": "2026-12-07"
+    },
+    {
+      "name": "Melvor 2 Wiki Farming",
+      "url": "https://melvor2wiki.github.io/skill-farming/",
+      "scope": "Crops, orchard and Grain Mill.",
+      "accessed_on": "2026-12-07"
+    },
+    {
+      "name": "Melvor 2 Wiki Ranching",
+      "url": "https://melvor2wiki.github.io/skill-ranching/",
+      "scope": "Milk, eggs, upkeep and shared animal products.",
+      "accessed_on": "2026-12-07"
+    },
+    {
+      "name": "Melvor 2 Wiki Thieving",
+      "url": "https://melvor2wiki.github.io/skill-thieving/",
+      "scope": "Cooking Stall and Chef requirements and loot.",
+      "accessed_on": "2026-12-07"
+    },
+    {
+      "name": "Chef's Hat",
+      "url": "https://melvor2wiki.github.io/item-chef-s-hat/",
+      "scope": "Modifiers and base drop rate per successful Chef stage.",
+      "accessed_on": "2026-12-07"
+    },
+    {
+      "name": "Rabbit Oven Mitts",
+      "url": "https://melvor2wiki.github.io/item-rabbit-oven-mitts/",
+      "scope": "Beastcrafting recipe and gloves.",
+      "accessed_on": "2026-12-07"
+    },
+    {
+      "name": "Melvor 2 Wiki Hunting",
+      "url": "https://melvor2wiki.github.io/skill-hunting/",
+      "scope": "Bushland Rabbit and trapping prerequisites.",
+      "accessed_on": "2026-12-07"
+    },
+    {
+      "name": "Magic Cow",
+      "url": "https://melvor2wiki.github.io/enemy-magic-cow/",
+      "scope": "Raw Beef drop table.",
+      "accessed_on": "2026-12-07"
+    },
+    {
+      "name": "Giant Chicken",
+      "url": "https://melvor2wiki.github.io/enemy-giant-chicken/",
+      "scope": "Raw Chicken drop table.",
+      "accessed_on": "2026-12-07"
+    },
+    {
+      "name": "Seaweed Clump",
+      "url": "https://melvor2wiki.github.io/item-seaweed-clump/",
+      "scope": "Sea Edge coproduct and contents.",
+      "accessed_on": "2026-12-07"
+    }
+  ]
+}
