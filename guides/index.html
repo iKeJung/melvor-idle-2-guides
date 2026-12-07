@@ -121,6 +121,11 @@
     .combat-link:hover { background: var(--cover-text); color: var(--pine); }
     .combat-link:active { background: var(--cover-muted); color: var(--pine); }
     .combat-entry p { margin-block-start: 0.5rem; color: var(--cover-muted); font-size: 0.875rem; }
+    .combat-entry code {
+      display: inline-block;
+      max-inline-size: 100%;
+      overflow-wrap: anywhere;
+    }
     .cover-art {
       display: block;
       width: 100%;
@@ -321,10 +326,13 @@
         <h1>Route library</h1>
         <p class="hero-summary">Find a route for your next skill level or a way to earn GP. See the requirements and check the calculations behind each guide.</p>
         <div class="combat-entry">
-          <a class="combat-link" href="http://127.0.0.1:8772/?from=dashboard" aria-describedby="local-combat-help">
-            Combat simulator <span class="arrow" aria-hidden="true"></span>
+          <a class="combat-link" href="http://127.0.0.1:8772/?from=dashboard" aria-describedby="combat-help">
+            <span data-pages-text="Set up combat simulator">Combat simulator</span>
+            <span class="arrow" aria-hidden="true"></span>
           </a>
-          <p id="local-combat-help">Start with <code>.\compare-combat.ps1 -Open</code>.</p>
+          <p id="combat-help" data-pages-text="Requires Melvor Idle 2 on Steam for Windows and a local save.">
+            In PowerShell from the repository root, run <code>.\compare-combat.ps1 -Open</code>.
+          </p>
         </div>
       </div>
       <img class="cover-art" src="assets/forest-trail.jpg" width="1056" height="704" alt="">
