@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Melvor Idle 2 Fletching 51–80, with material counts, full-chain times, and alternatives for banked supplies.">
+  <title>Fletching 51–80 · Melvor Idle 2</title>
+  <link rel="stylesheet" href="../../assets/guide.css">
+  <script src="../../assets/guide.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-content">Skip to guide content</a>
+<header class="guide-cover">
+  <div class="guide-wrap">
+    <div class="guide-masthead">
+      <span class="guide-wordmark">Melvor Idle 2</span>
+      <a href="../../index.html">Route library</a>
+    </div>
+    <div class="guide-heading">
+      <div>
+        <h1>Fletching from level 51 to 80</h1>
+        <p class="guide-lead"><strong>Make Maple Bows to 60, Yew Bows to 75, and Magic Bows to 80.</strong></p>
+        <p class="guide-context">At base rates, Woodcutting supplies the logs and Flax and takes 66% of the route. Start with an empty bank, Woodcutting 75, and Crafting 1.</p>
+      </div>
+      <dl class="guide-facts">
+        <div><dt>Gathering and crafting time</dt><dd>≈ 197 h 16 min</dd></div>
+        <div><dt>With the Bowstring exchange</dt><dd>≈ 188 h 56 min</dd></div>
+        <div><dt>XP needed from level 51</dt><dd>1,874,122</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+<main class="guide-wrap guide-layout">
+  <aside class="guide-sidebar">
+    <p id="guide-contents">On this page</p>
+    <nav aria-labelledby="guide-contents">
+      <a class="guide-primary" href="#route">Recommended route</a>
+      <details class="guide-jump" open>
+        <summary>More sections and files</summary>
+        <div class="guide-secondary">
+          <a href="#materials">Materials</a>
+          <a href="#comparison">Recipe comparison</a>
+          <a href="#adjustments">Stock, shops, and bonuses</a>
+          <a href="#method">Calculation method</a>
+          <a href="#sources">Sources</a>
+        </div>
+        <div class="guide-resources">
+          <a href="calculations.json">Calculations JSON</a>
+        </div>
+      </details>
+    </nav>
+  </aside>
+  <article class="guide-article" id="guide-content" tabindex="-1">
+    <section id="route">
+      <h2>Recommended route</h2>
+      <div class="table-wrap" role="region" aria-label="Recommended route by level" tabindex="0"><table>
+        <thead><tr><th scope="col">Levels</th><th scope="col">Make</th><th scope="col" class="num">Effective XP/h</th><th scope="col" class="num">Stage time</th></tr></thead>
+        <tbody>
+          <tr data-recipe="MapleBow"><th class="level-range" scope="row">51 → 60</th><td>2,790 Maple Bows</td><td class="num">6,525</td><td class="num">24 h 48 min</td></tr>
+          <tr data-recipe="YewBow"><th class="level-range" scope="row">60 → 75</th><td>7,938 Yew Bows</td><td class="num">9,235</td><td class="num">101 h 26 min</td></tr>
+          <tr data-recipe="MagicBow"><th class="level-range" scope="row">75 → 80</th><td>4,262 Magic Bows</td><td class="num">10,920</td><td class="num">71 h 02 min</td></tr>
+          <tr class="total"><th scope="row" colspan="3">Total</th><td class="num">197 h 16 min</td></tr>
+        </tbody>
+      </table></div>
+      <p>Gather Flax from Flax Bush and turn it into Bowstrings at Crafting 1. Cut Maple Logs at Woodcutting 45, Yew Logs at 60, and Magic Logs at 75. Make the bows for each band and switch as soon as the next bow unlocks. <a href="https://melvor2wiki.github.io/skill-woodcutting/">Woodcutting actions</a> · <a href="https://melvor2wiki.github.io/item-bowstring/">Bowstring sources</a>.</p>
+      <p>If you can cut Yew but cannot cut Magic, make a total of <strong>14,512 Yew Bows from 60 to 80</strong>. This uses 29,024 Yew Logs and 14,512 Bowstrings for those levels. With the Maple stage included, the trip takes <strong>210 h 14 min</strong>, about 13 hours longer at base rates.</p>
+    </section>
+
+    <section id="materials">
+      <h2>Materials to prepare</h2>
+      <div class="table-wrap" role="region" aria-label="Log, Flax, and Bowstring counts by stage" tabindex="0"><table>
+        <thead><tr><th scope="col">Levels</th><th scope="col">Logs</th><th scope="col" class="num">Flax</th><th scope="col" class="num">Bowstrings</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">51 → 60</th><td>5,580 Maple Logs</td><td class="num">2,790</td><td class="num">2,790</td></tr>
+          <tr><th scope="row">60 → 75</th><td>15,876 Yew Logs</td><td class="num">7,938</td><td class="num">7,938</td></tr>
+          <tr><th scope="row">75 → 80</th><td>8,524 Magic Logs</td><td class="num">4,262</td><td class="num">4,262</td></tr>
+          <tr class="total"><th scope="row">Total</th><td>29,980 logs</td><td class="num">14,990</td><td class="num">14,990</td></tr>
+        </tbody>
+      </table></div>
+      <p>Flax becomes Bowstring at 1:1. For each Bowstring already in the bank, skip one Flax and one conversion. Whole batches carry 23 XP past level 60 and 29 XP past level 75. The final bow leaves you at 1,986,131 XP, 66 XP into level 80.</p>
+    </section>
+
+    <section id="comparison">
+      <h2>Recipe comparison</h2>
+      <p>The full-chain rate includes gathering and processing. Arrow chains also earn Fletching XP from Arrow Shaft and Headless Arrows batches. Base rates for the other recipes through level 79 are in the <a href="calculations.json">calculations JSON</a>.</p>
+      <div class="table-wrap" role="region" aria-label="Final crafting and full-chain Fletching rates" tabindex="0"><table>
+        <thead><tr><th scope="col">Recipe</th><th scope="col" class="num" aria-label="Unlock level">Lv.</th><th scope="col" class="num">Final XP/h</th><th scope="col" class="num">Chain XP/h</th></tr></thead>
+        <tbody>
+          <tr data-recipe="MapleBow"><th scope="row">Maple Bow</th><td class="num">45</td><td class="num">17,400</td><td class="num good">6,525</td></tr>
+          <tr data-recipe="RubyBolts"><th scope="row">Ruby Bolts</th><td class="num">45</td><td class="num">26,100</td><td class="num">3,651</td></tr>
+          <tr data-recipe="AdamantSpear"><th scope="row">Adamant Spear</th><td class="num">51</td><td class="num">38,400</td><td class="num">4,240</td></tr>
+          <tr data-recipe="Adamant2HCrossbow"><th scope="row">Adamant 2H Crossbow</th><td class="num">55</td><td class="num">62,100</td><td class="num">4,752</td></tr>
+          <tr data-recipe="RuneArrows"><th scope="row">Rune Arrows</th><td class="num">55</td><td class="num">27,000</td><td class="num">5,302</td></tr>
+          <tr data-recipe="YewBow"><th scope="row">Yew Bow</th><td class="num">60</td><td class="num">30,343</td><td class="num good">9,235</td></tr>
+          <tr data-recipe="YewBoomerang"><th scope="row">Yew Boomerang</th><td class="num">63</td><td class="num">48,600</td><td class="num">6,075</td></tr>
+          <tr data-recipe="DawnsteelArrows"><th scope="row">Dawnsteel Arrows</th><td class="num">65</td><td class="num">37,800</td><td class="num">6,287</td></tr>
+          <tr data-recipe="EmeraldBolts"><th scope="row">Emerald Bolts</th><td class="num">65</td><td class="num">51,300</td><td class="num">6,156</td></tr>
+          <tr data-recipe="Rune2HCrossbow"><th scope="row">Rune 2H Crossbow</th><td class="num">70</td><td class="num">101,945</td><td class="num">6,477</td></tr>
+          <tr data-recipe="DawnsteelJavelin"><th scope="row">Dawnsteel Javelin</th><td class="num">73</td><td class="num">53,100</td><td class="num">5,973</td></tr>
+          <tr data-recipe="MagicBow"><th scope="row">Magic Bow</th><td class="num">75</td><td class="num">40,950</td><td class="num good">10,920</td></tr>
+          <tr data-recipe="DawnsteelCrossbow"><th scope="row">Dawnsteel Crossbow</th><td class="num">77</td><td class="num">84,000</td><td class="num">6,618</td></tr>
+          <tr data-recipe="MagicBoomerang"><th scope="row">Magic Boomerang</th><td class="num">78</td><td class="num">75,600</td><td class="num">6,873</td></tr>
+          <tr data-recipe="MeteoriteJavelin"><th scope="row">Meteorite Javelin</th><td class="num">78</td><td class="num">41,400</td><td class="num">5,319</td></tr>
+          <tr data-recipe="DawnsteelSpear"><th scope="row">Dawnsteel Spear</th><td class="num">79</td><td class="num">74,025</td><td class="num">6,490</td></tr>
+        </tbody>
+      </table></div>
+      <p>One Rune 2H Crossbow takes six Yew Logs, a Bowstring, and two heads. The heads take six Runite Bars, whose recipe uses 36 Coal in total. A Dawnsteel Crossbow takes one head made from three Dawnsteel Bars, which use 24 Coal.</p>
+      <p>Bolts use the level 10 Smithing recipe that makes 10 Headless Bolts per Iron Bar. With the Ironsteel unlock and the 25-bolt pack, Emerald Bolts rise to about 6,241 XP/h. Meteorite requires the Meteorite Sightings Log equipped for mining and Iridan Major 2 for smelting. Dense Coal requires Mining 80 and 50 Dense Cave Trail completions. It raises Rune 2H Crossbow to about 8,258 XP/h and Dawnsteel Arrows to about 8,563 XP/h with other base timings. <a href="https://melvor2wiki.github.io/skill-smithing/">Smithing inputs and unlocks</a> · <a href="https://melvor2wiki.github.io/skill-mining/">Mining actions</a>.</p>
+    </section>
+
+    <section id="adjustments">
+      <h2>Stock, shops, and bonuses</h2>
+      <h3>Use components already in the bank</h3>
+      <p>From level 70, use banked Rune Crossbow Heads in pairs for <strong>20,389 XP/h</strong> while still gathering the Yew Logs and Bowstring. At 79, banked Dawnsteel Spear Heads give <strong>32,900 XP/h</strong> with freshly cut Magic Logs. Recheck the rate when the stock runs out.</p>
+      <div class="table-wrap" role="region" aria-label="Supply time limits to beat the bow route" tabindex="0"><table>
+        <thead><tr><th scope="col">Recipe and levels</th><th scope="col">Supply to time</th><th scope="col" class="num">Break-even seconds per item</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Adamant 2H Crossbow, 55–59</th><td>Adamant Crossbow Head</td><td class="num">53.17</td></tr>
+          <tr><th scope="row">Rune 2H Crossbow, 70–74</th><td>Rune Crossbow Head</td><td class="num">66.43</td></tr>
+          <tr><th scope="row">Rune 2H Crossbow, 75–79</th><td>Rune Crossbow Head</td><td class="num">47.69</td></tr>
+          <tr><th scope="row">Dawnsteel Crossbow, 77–79</th><td>Dawnsteel Crossbow Head</td><td class="num">56.46</td></tr>
+          <tr><th scope="row">Dawnsteel Spear, 79</th><td>Dawnsteel Spear Head</td><td class="num">72.46</td></tr>
+          <tr><th scope="row">Emerald Bolts, 65–74</th><td>Uncut Emerald</td><td class="num">12.87</td></tr>
+          <tr><th scope="row">Emerald Bolts, 75–79</th><td>Uncut Emerald</td><td class="num">9.44</td></tr>
+        </tbody>
+      </table></div>
+      <p>Beat the listed time to beat the bow rate, holding other inputs at base speeds. Emerald Dragon averages 2.83 Uncut Emeralds per kill, so it can make Emerald Bolts faster if your total cycle is under 36.4 s before 75 or 26.7 s from 75. For Rune 2H Crossbow at 70–74, Kelsarin Wastelander averages 0.83 Runite Bars per kill and needs a cycle under 14.0 s after allowing time to smith the heads. Include respawn and the time to replace food, ammo, and other consumables. <a href="https://melvor2wiki.github.io/enemy-emerald-dragon/">Emerald Dragon loot</a> · <a href="https://melvor2wiki.github.io/enemy-kelsarin-wastelander/">Kelsarin Wastelander loot</a>.</p>
+
+      <h3>Exchange Bowstrings or buy Fletching Station I</h3>
+      <p>With <strong>Skilled Crafter</strong> already unlocked, exchange 1 Flax for 1 Bowstring at Cedric's Crafting Counter. The exchange costs zero GP and saves <strong>8 h 20 min</strong> across the route. Crafting level alone leaves the exchange locked. If you need the rank, compare the remaining conversion time with the time to earn it. <a href="https://melvor2wiki.github.io/item-bowstring/">Exchange requirements</a>.</p>
+      <p>If you lack <strong>Fletching Station I</strong>, sell the first 14 Maple Bows for 2,030 GP and gather 50 Normal Logs (2 min 30 s). The station costs 2,000 GP and adds 3% Skip Step Chance. The remaining bow crafts save about 1 h 29 min on average. After gathering the upgrade logs, the same route saves <strong>about 1 h 27 min</strong>, reaching 80 in about 195 h 49 min with crafted strings. The gold comes from bows already counted in the route. <a href="https://melvor2wiki.github.io/skill-fletching/">Fletching shop upgrades</a>.</p>
+
+      <h3>Use faster Woodcutting or harvest trees in parallel</h3>
+      <p>Measure seconds per log after cutting bonuses and doubling. With crafted strings, Maple, Yew, and Magic Boomerangs beat their matching bows below <strong>2.88 s</strong>, <strong>3.91 s</strong>, and <strong>4.86 s</strong> per log, respectively. With the Bowstring exchange, the cutoffs fall to 2.06 s, 3.06 s, and 4.00 s. Boomerangs unlock at Fletching 48, 63, and 78. <a href="https://melvor2wiki.github.io/skill-woodcutting/">Woodcutting bonuses</a>.</p>
+      <p>If you already have tree plots and seeds, a healthy Yew harvest gives 250 logs after 36 hours at Farming 60, and Magic gives 250 after 48 hours at Farming 75. Each plot can replace about 58 minutes of Yew cutting or 83 minutes of Magic cutting. Plant while working on the previous band and count only the waiting that delays you, plus seed acquisition and plot upkeep. <a href="https://melvor2wiki.github.io/item-yew-log/">Yew sources</a> · <a href="https://melvor2wiki.github.io/item-magic-log/">Magic sources</a>.</p>
+      <p>Thieving can fill gaps as a byproduct. Even at 100% success with base loot and timings, Craftsman averages 135 Bowstrings/h, Bandit Woodcutter about 82 Yew Logs/h, and Carpenter 27 Magic Logs/h. The direct chains yield 900 Bowstrings/h, 257 Yew Logs/h, and 180 Magic Logs/h at base rates. <a href="https://melvor2wiki.github.io/skill-thieving/">Thieving loot</a>.</p>
+
+      <h3>Recalculate with current XP and bonuses</h3>
+      <p>For each band, subtract your current XP from the next milestone, divide by XP per finished bow, and round up. Use the new XP total as the next band's starting point. Apply preservation to expected ingredient consumption and apply Woodcutting or Crafting doubling to their yields. Fletching doubling adds finished products while the craft itself awards the same XP.</p>
+    </section>
+
+    <section id="method">
+      <h2>Calculation method</h2>
+      <h3>Worked example for Yew Bow</h3>
+      <p>Cut 2 Yew Logs at 14 s each, gather 1 Flax in 2 s, craft 1 Bowstring in 2 s, and finish the bow in seven 2 s steps. One finished bow gives 118 Fletching XP after 46 s across the chain.</p>
+      <p class="formula">118 × 3,600 ÷ 46 ≈ 9,235 XP/h</p>
+      <p>Level 60 starts at 273,740 XP and level 75 at 1,210,418 XP. The Maple stage ends at 273,763 XP, leaving 936,655 XP for this stage. Round up 936,655 ÷ 118 to 7,938 bows, or 365,148 s of gathering and crafting.</p>
+      <ul>
+        <li>Comparisons use proportional input batches over long runs. The recommended route uses whole batches and carries surplus XP to the next band.</li>
+        <li>Mining counts 1.5 s per hit and caps the wait at the guaranteed break when prospecting reaches 0.9999. Arrow chains use a 30 s full Giant Chicken cycle as a scenario, with an expected 27.5 Feathers per kill.</li>
+        <li>All active production is sequential in the base route. The estimate excludes auxiliary skill leveling, gear and rank unlock time, quest XP, and menu time. Sea Griffin Arrows use a quest-specific action and feathers.</li>
+      </ul>
+    </section>
+
+    <section id="sources">
+      <h2>Sources</h2>
+      <p>Checked on <time datetime="2026-12-06">2026-12-06</time>. Recipe inputs, yields, and timing come from the installed Windows Early Access <strong>0.11.8-alpha</strong> package. Its Steam manifest matches public build <strong>27079290</strong>. Route times and break-even points are calculated estimates. <a href="https://steamdb.info/app/3218350/depots/#branches">Steam public branch</a> · <a href="https://news.melvoridle.com/game-update-v0-11-8-alpha/">Official patch notes</a>.</p>
+      <p>The installed XP formula matches the build-marked table from 26886380 for the route milestones. The other community XP table is two XP higher at 51 and 60 and three XP higher at 75 and 80. The installed formula sets the thresholds used here. The build-marked Fletching guide reports craft-only rates, and the community recipe pages consulted here list the multi-step timings. <a href="https://melvor2.com/xp-table/">Build-marked XP table</a> · <a href="https://melvor2wiki.github.io/xp-table/">Alternate XP table</a> · <a href="https://melvor2.com/guides/melvor-idle-2-fletching-guide/">Build-marked Fletching guide</a> · <a href="https://melvor2wiki.github.io/skill-fletching/">Community recipe and upgrade tables</a>.</p>
+    </section>
+  </article>
+</main>
+</body>
+</html>

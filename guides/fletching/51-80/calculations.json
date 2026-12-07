@@ -1,0 +1,3694 @@
+{
+  "schema_version": 1,
+  "guide_id": "fletching-51-80",
+  "units": {
+    "time": "seconds",
+    "effective_rate": "Fletching XP/hour",
+    "xp": "Fletching XP",
+    "probabilities": "fraction",
+    "item_quantities": "items",
+    "currency": "GP"
+  },
+  "reference_build": {
+    "version": "0.11.8-alpha",
+    "steam_build": 27079290,
+    "windows_depot": 3218351,
+    "channel": "Steam public Early Access (Windows)",
+    "package_sha256": "7bdd9a6dbcd3c5f86f741822c30f8aeb37833f71c129f10aa1162d7e1edd560a",
+    "accessed_on": "2026-12-06"
+  },
+  "sources": [
+    {
+      "name": "SteamDB public branches",
+      "url": "https://steamdb.info/app/3218350/depots/#branches",
+      "version_or_build": "Steam public build 27079290",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "name": "Official patch notes",
+      "url": "https://news.melvoridle.com/game-update-v0-11-8-alpha/",
+      "version_or_build": "0.11.8-alpha",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "name": "Version-labeled Fletching guide",
+      "url": "https://melvor2.com/guides/melvor-idle-2-fletching-guide/",
+      "version_or_build": "Early Access build 26886380",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "name": "Version-labeled XP table",
+      "url": "https://melvor2.com/xp-table/",
+      "version_or_build": "Early Access build 26886380",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "name": "Fletching recipes and station upgrades",
+      "url": "https://melvor2wiki.github.io/skill-fletching/",
+      "version_or_build": "Community reference, exact build unspecified",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "name": "Woodcutting crops and mechanics",
+      "url": "https://melvor2wiki.github.io/skill-woodcutting/",
+      "version_or_build": "Community reference, exact build unspecified",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "name": "Mining actions",
+      "url": "https://melvor2wiki.github.io/skill-mining/",
+      "version_or_build": "Community reference, exact build unspecified",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "name": "Smithing components",
+      "url": "https://melvor2wiki.github.io/skill-smithing/",
+      "version_or_build": "Community reference, exact build unspecified",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "name": "Bowstring recipe and exchange",
+      "url": "https://melvor2wiki.github.io/item-bowstring/",
+      "version_or_build": "Community reference, exact build unspecified",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "name": "Farming and plots",
+      "url": "https://melvor2wiki.github.io/skill-farming/",
+      "version_or_build": "Community reference, exact build unspecified",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "name": "Yew Log sources",
+      "url": "https://melvor2wiki.github.io/item-yew-log/",
+      "version_or_build": "Community reference, exact build unspecified",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "name": "Magic Log sources",
+      "url": "https://melvor2wiki.github.io/item-magic-log/",
+      "version_or_build": "Community reference, exact build unspecified",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "name": "Thieving sources",
+      "url": "https://melvor2wiki.github.io/skill-thieving/",
+      "version_or_build": "Community reference, exact build unspecified",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "name": "Emerald Dragon loot",
+      "url": "https://melvor2wiki.github.io/enemy-emerald-dragon/",
+      "version_or_build": "Community reference, exact build unspecified",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "name": "Kelsarin Wastelander loot",
+      "url": "https://melvor2wiki.github.io/enemy-kelsarin-wastelander/",
+      "version_or_build": "Community reference, exact build unspecified",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "name": "Feather sources",
+      "url": "https://melvor2wiki.github.io/item-feathers/",
+      "version_or_build": "Community reference, exact build unspecified",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "name": "Alternate XP table",
+      "url": "https://melvor2wiki.github.io/xp-table/",
+      "version_or_build": "Community reference, exact build unspecified",
+      "accessed_on": "2026-12-06"
+    }
+  ],
+  "assumptions": {
+    "scope": "Base repeatable active sources, zero starting stock, auxiliary levels already met.",
+    "main_route_auxiliary_levels": {
+      "Woodcutting": 75,
+      "Crafting": 1
+    },
+    "current_xp": 111943,
+    "target_xp": 1986065,
+    "threshold_xp_to_earn": 1874122,
+    "bonuses": "No equipment, guild, shop upgrade, pet, potion, Astrology, event or Agility modifiers.",
+    "time": "Gathering and processing are sequential. No menu time, offline cap delays, quest XP, skill training or unlock time.",
+    "comparisons": "Rates use proportional batch allocation and expected drops. Main route uses whole batches and carries XP forward.",
+    "mining": "Base mining resets after each break. Expected break duration uses a capped geometric distribution.",
+    "combat": "Giant Chicken uses an assumed 30 s full-cycle time with respawn and supply time. Other combat sources use break-even times only."
+  },
+  "xp_thresholds_by_level": {
+    "51": 111943,
+    "52": 123658,
+    "53": 136592,
+    "54": 150871,
+    "55": 166634,
+    "56": 184038,
+    "57": 203252,
+    "58": 224464,
+    "59": 247884,
+    "60": 273740,
+    "61": 302286,
+    "62": 333802,
+    "63": 368597,
+    "64": 407013,
+    "65": 449426,
+    "66": 496252,
+    "67": 547951,
+    "68": 605030,
+    "69": 668048,
+    "70": 737625,
+    "71": 814442,
+    "72": 899254,
+    "73": 992892,
+    "74": 1096275,
+    "75": 1210418,
+    "76": 1336440,
+    "77": 1475578,
+    "78": 1629197,
+    "79": 1798805,
+    "80": 1986065
+  },
+  "xp_formula": "floor(0.25 * sum(floor(i + 300 * pow(pow(2, 1/7), i)), i=1..level-1)); matches the installed StandardExperienceTable",
+  "recipe_inputs": {
+    "Adamant2HCrossbow": {
+      "name": "Adamant 2H Crossbow",
+      "skill": "Fletching",
+      "level": 55,
+      "category": "Crossbows",
+      "additional_requirements": [],
+      "inputs": {
+        "MahoganyLog": 6,
+        "AdamantCrossbowHead": 2,
+        "Bowstring": 1
+      },
+      "output": {
+        "Adamant2HCrossbow": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 10,
+      "seconds": 20.0,
+      "fletching_xp": 345
+    },
+    "AdamantArrows": {
+      "name": "Adamant Arrows",
+      "skill": "Fletching",
+      "level": 45,
+      "category": "Arrows",
+      "additional_requirements": [],
+      "inputs": {
+        "AdamantArrowtips": 4,
+        "HeadlessArrows": 4
+      },
+      "output": {
+        "AdamantArrows": 4
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 21
+    },
+    "AdamantArrowtips": {
+      "name": "Adamant Arrowtips",
+      "skill": "Smithing",
+      "level": 45,
+      "category": "AdamantGear",
+      "additional_requirements": [],
+      "inputs": {
+        "AdamantiteBar": 1
+      },
+      "output": {
+        "AdamantArrowtips": 10
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 0
+    },
+    "AdamantCrossbow": {
+      "name": "Adamant Crossbow",
+      "skill": "Fletching",
+      "level": 49,
+      "category": "Crossbows",
+      "additional_requirements": [],
+      "inputs": {
+        "MapleLog": 3,
+        "AdamantCrossbowHead": 1,
+        "Bowstring": 1
+      },
+      "output": {
+        "AdamantCrossbow": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 7,
+      "seconds": 14.0,
+      "fletching_xp": 145
+    },
+    "AdamantCrossbowHead": {
+      "name": "Adamant Crossbow Head",
+      "skill": "Smithing",
+      "level": 49,
+      "category": "AdamantGear",
+      "additional_requirements": [],
+      "inputs": {
+        "AdamantiteBar": 3
+      },
+      "output": {
+        "AdamantCrossbowHead": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 7,
+      "seconds": 14.0,
+      "fletching_xp": 0
+    },
+    "AdamantJavelin": {
+      "name": "Adamant Javelin",
+      "skill": "Fletching",
+      "level": 46,
+      "category": "Javelins",
+      "additional_requirements": [],
+      "inputs": {
+        "MapleLog": 1,
+        "AdamantJavelinHeads": 3
+      },
+      "output": {
+        "AdamantJavelin": 3
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 24
+    },
+    "AdamantJavelinHeads": {
+      "name": "Adamant Javelin Heads",
+      "skill": "Smithing",
+      "level": 46,
+      "category": "AdamantGear",
+      "additional_requirements": [],
+      "inputs": {
+        "AdamantiteBar": 1
+      },
+      "output": {
+        "AdamantJavelinHeads": 8
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 0
+    },
+    "AdamantSpear": {
+      "name": "Adamant Spear",
+      "skill": "Fletching",
+      "level": 51,
+      "category": "Spears",
+      "additional_requirements": [],
+      "inputs": {
+        "AdamantSpearHead": 1,
+        "MapleLog": 1
+      },
+      "output": {
+        "AdamantSpear": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 6,
+      "seconds": 12.0,
+      "fletching_xp": 128
+    },
+    "AdamantSpearHead": {
+      "name": "Adamant Spear Head",
+      "skill": "Smithing",
+      "level": 51,
+      "category": "AdamantGear",
+      "additional_requirements": [],
+      "inputs": {
+        "AdamantiteBar": 3
+      },
+      "output": {
+        "AdamantSpearHead": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 7,
+      "seconds": 14.0,
+      "fletching_xp": 0
+    },
+    "AdamantiteBar": {
+      "name": "Adamantite Bar",
+      "skill": "Smithing",
+      "level": 45,
+      "category": "Smelting",
+      "additional_requirements": [],
+      "inputs": {
+        "AdamantiteOre": 1,
+        "Coal": 4
+      },
+      "output": {
+        "AdamantiteBar": 1
+      },
+      "seconds_per_step": 2.5,
+      "steps": 1,
+      "seconds": 2.5,
+      "fletching_xp": 0
+    },
+    "AdamantiteOre": {
+      "game_id": "AdamantiteOre",
+      "name": "Adamantite Ore",
+      "skill": "Mining",
+      "level": 45,
+      "additional_requirements": [],
+      "inputs": {},
+      "output": {
+        "AdamantiteOre": 1
+      },
+      "seconds_per_hit": 1.5,
+      "break_chance_per_hit": 0.125,
+      "guaranteed_break_hit": 8,
+      "mean_hits": 5.251128673553467,
+      "seconds": 7.8766930103302,
+      "fletching_xp": 0
+    },
+    "ArrowShaft": {
+      "name": "Arrow Shaft",
+      "skill": "Fletching",
+      "level": 1,
+      "category": "Arrows",
+      "additional_requirements": [],
+      "inputs": {
+        "NormalLog": 1
+      },
+      "output": {
+        "ArrowShaft": 20
+      },
+      "seconds_per_step": 2.0,
+      "steps": 1,
+      "seconds": 2.0,
+      "fletching_xp": 2
+    },
+    "Bowstring": {
+      "name": "Bowstring",
+      "skill": "Crafting",
+      "level": 1,
+      "category": "Resources",
+      "additional_requirements": [],
+      "inputs": {
+        "Flax": 1
+      },
+      "output": {
+        "Bowstring": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 1,
+      "seconds": 2.0,
+      "fletching_xp": 0
+    },
+    "BowstringExchange": {
+      "name": "Bowstring shop exchange",
+      "skill": "Shop",
+      "level": null,
+      "seconds": 0,
+      "fletching_xp": 0,
+      "inputs": {
+        "Flax": 1
+      },
+      "output": {
+        "Bowstring": 1
+      },
+      "gp": 0,
+      "rank": "Skilled Crafter"
+    },
+    "Coal": {
+      "game_id": "Coal",
+      "name": "Coal",
+      "skill": "Mining",
+      "level": 25,
+      "additional_requirements": [],
+      "inputs": {},
+      "output": {
+        "Coal": 1
+      },
+      "seconds_per_hit": 1.5,
+      "break_chance_per_hit": 0.33,
+      "guaranteed_break_hit": 4,
+      "mean_hits": 2.419663,
+      "seconds": 3.6294945,
+      "fletching_xp": 0
+    },
+    "CopperArrows": {
+      "name": "Copper Arrows",
+      "skill": "Fletching",
+      "level": 5,
+      "category": "Arrows",
+      "additional_requirements": [],
+      "inputs": {
+        "CopperArrowtips": 4,
+        "HeadlessArrows": 4
+      },
+      "output": {
+        "CopperArrows": 4
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 6
+    },
+    "CopperArrowtips": {
+      "name": "Copper Arrowtips",
+      "skill": "Smithing",
+      "level": 5,
+      "category": "CopperGear",
+      "additional_requirements": [],
+      "inputs": {
+        "CopperBar": 1
+      },
+      "output": {
+        "CopperArrowtips": 10
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 0
+    },
+    "CopperBar": {
+      "name": "Copper Bar",
+      "skill": "Smithing",
+      "level": 5,
+      "category": "Smelting",
+      "additional_requirements": [],
+      "inputs": {
+        "CopperOre": 1
+      },
+      "output": {
+        "CopperBar": 1
+      },
+      "seconds_per_step": 2.5,
+      "steps": 1,
+      "seconds": 2.5,
+      "fletching_xp": 0
+    },
+    "CopperJavelin": {
+      "name": "Copper Javelin",
+      "skill": "Fletching",
+      "level": 5,
+      "category": "Javelins",
+      "additional_requirements": [],
+      "inputs": {
+        "NormalLog": 1,
+        "CopperJavelinHeads": 3
+      },
+      "output": {
+        "CopperJavelin": 3
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 5
+    },
+    "CopperJavelinHeads": {
+      "name": "Copper Javelin Heads",
+      "skill": "Smithing",
+      "level": 5,
+      "category": "CopperGear",
+      "additional_requirements": [],
+      "inputs": {
+        "CopperBar": 1
+      },
+      "output": {
+        "CopperJavelinHeads": 8
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 0
+    },
+    "CopperOre": {
+      "game_id": "CopperOre",
+      "name": "Copper Ore",
+      "skill": "Mining",
+      "level": 5,
+      "additional_requirements": [],
+      "inputs": {},
+      "output": {
+        "CopperOre": 1
+      },
+      "seconds_per_hit": 1.5,
+      "break_chance_per_hit": 0.3,
+      "guaranteed_break_hit": 4,
+      "mean_hits": 2.5330000000000004,
+      "seconds": 3.7995000000000005,
+      "fletching_xp": 0
+    },
+    "DawnsteelArrows": {
+      "name": "Dawnsteel Arrows",
+      "skill": "Fletching",
+      "level": 65,
+      "category": "Arrows",
+      "additional_requirements": [],
+      "inputs": {
+        "DawnsteelArrowtips": 4,
+        "HeadlessArrows": 4
+      },
+      "output": {
+        "DawnsteelArrows": 4
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 42
+    },
+    "DawnsteelArrowtips": {
+      "name": "Dawnsteel Arrowtips",
+      "skill": "Smithing",
+      "level": 70,
+      "category": "DawnsteelGear",
+      "additional_requirements": [],
+      "inputs": {
+        "DawnsteelBar": 1
+      },
+      "output": {
+        "DawnsteelArrowtips": 10
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 0
+    },
+    "DawnsteelBar": {
+      "name": "Dawnsteel Bar",
+      "skill": "Smithing",
+      "level": 70,
+      "category": "Smelting",
+      "additional_requirements": [],
+      "inputs": {
+        "DawnsteelOre": 1,
+        "Coal": 8
+      },
+      "output": {
+        "DawnsteelBar": 1
+      },
+      "seconds_per_step": 2.5,
+      "steps": 1,
+      "seconds": 2.5,
+      "fletching_xp": 0
+    },
+    "DawnsteelCrossbow": {
+      "name": "Dawnsteel Crossbow",
+      "skill": "Fletching",
+      "level": 77,
+      "category": "Crossbows",
+      "additional_requirements": [],
+      "inputs": {
+        "MagicLog": 3,
+        "DawnsteelCrossbowHead": 1,
+        "Bowstring": 1
+      },
+      "output": {
+        "DawnsteelCrossbow": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 9,
+      "seconds": 18.0,
+      "fletching_xp": 420
+    },
+    "DawnsteelCrossbowHead": {
+      "name": "Dawnsteel Crossbow Head",
+      "skill": "Smithing",
+      "level": 77,
+      "category": "DawnsteelGear",
+      "additional_requirements": [],
+      "inputs": {
+        "DawnsteelBar": 3
+      },
+      "output": {
+        "DawnsteelCrossbowHead": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 9,
+      "seconds": 18.0,
+      "fletching_xp": 0
+    },
+    "DawnsteelJavelin": {
+      "name": "Dawnsteel Javelin",
+      "skill": "Fletching",
+      "level": 73,
+      "category": "Javelins",
+      "additional_requirements": [],
+      "inputs": {
+        "YewLog": 1,
+        "DawnsteelJavelinHeads": 3
+      },
+      "output": {
+        "DawnsteelJavelin": 3
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 59
+    },
+    "DawnsteelJavelinHeads": {
+      "name": "Dawnsteel Javelin Heads",
+      "skill": "Smithing",
+      "level": 73,
+      "category": "DawnsteelGear",
+      "additional_requirements": [],
+      "inputs": {
+        "DawnsteelBar": 1
+      },
+      "output": {
+        "DawnsteelJavelinHeads": 8
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 0
+    },
+    "DawnsteelOre": {
+      "game_id": "DawnsteelOre",
+      "name": "Dawnsteel Ore",
+      "skill": "Mining",
+      "level": 70,
+      "additional_requirements": [],
+      "inputs": {},
+      "output": {
+        "DawnsteelOre": 1
+      },
+      "seconds_per_hit": 1.5,
+      "break_chance_per_hit": 0.09,
+      "guaranteed_break_hit": 12,
+      "mean_hits": 7.528050139848835,
+      "seconds": 11.292075209773252,
+      "fletching_xp": 0
+    },
+    "DawnsteelSpear": {
+      "name": "Dawnsteel Spear",
+      "skill": "Fletching",
+      "level": 79,
+      "category": "Spears",
+      "additional_requirements": [],
+      "inputs": {
+        "DawnsteelSpearHead": 1,
+        "MagicLog": 1
+      },
+      "output": {
+        "DawnsteelSpear": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 8,
+      "seconds": 16.0,
+      "fletching_xp": 329
+    },
+    "DawnsteelSpearHead": {
+      "name": "Dawnsteel Spear Head",
+      "skill": "Smithing",
+      "level": 79,
+      "category": "DawnsteelGear",
+      "additional_requirements": [],
+      "inputs": {
+        "DawnsteelBar": 3
+      },
+      "output": {
+        "DawnsteelSpearHead": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 9,
+      "seconds": 18.0,
+      "fletching_xp": 0
+    },
+    "DenseCoal": {
+      "game_id": "DenseCoal",
+      "name": "Dense Coal",
+      "skill": "Mining",
+      "level": 80,
+      "additional_requirements": [
+        {
+          "type": "AgilityCourseStatistic",
+          "data": {
+            "Value": 50,
+            "Statistic": "MelvorBase:AgilityCourseCompleted",
+            "Course": "MelvorBase:DenseCaveTrail",
+            "IsOr": false
+          }
+        }
+      ],
+      "inputs": {},
+      "output": {
+        "Coal": 3
+      },
+      "seconds_per_hit": 1.5,
+      "break_chance_per_hit": 0.24,
+      "guaranteed_break_hit": 5,
+      "mean_hits": 3.1101977599999997,
+      "seconds": 4.665296639999999,
+      "fletching_xp": 0
+    },
+    "Emerald": {
+      "name": "Emerald",
+      "skill": "Crafting",
+      "level": 65,
+      "category": "Resources",
+      "additional_requirements": [],
+      "inputs": {
+        "UncutEmerald": 1
+      },
+      "output": {
+        "Emerald": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 1,
+      "seconds": 2.0,
+      "fletching_xp": 0
+    },
+    "EmeraldBolts": {
+      "name": "Emerald Bolts",
+      "skill": "Fletching",
+      "level": 65,
+      "category": "Bolts",
+      "additional_requirements": [],
+      "inputs": {
+        "Emerald": 1,
+        "HeadlessBolts": 3
+      },
+      "output": {
+        "EmeraldBolts": 3
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 57
+    },
+    "EmeraldVein": {
+      "game_id": "Emerald",
+      "name": "Emerald Vein",
+      "skill": "Mining",
+      "level": 65,
+      "additional_requirements": [],
+      "inputs": {},
+      "output": {
+        "UncutEmerald": 1
+      },
+      "seconds_per_hit": 1.5,
+      "break_chance_per_hit": 0.04,
+      "guaranteed_break_hit": 25,
+      "mean_hits": 15.99008207854955,
+      "seconds": 23.985123117824326,
+      "fletching_xp": 0
+    },
+    "FlaxBush": {
+      "game_id": "FlaxBush",
+      "name": "Flax Bush",
+      "skill": "Woodcutting",
+      "level": 5,
+      "additional_requirements": [],
+      "inputs": {},
+      "output": {
+        "Flax": 1
+      },
+      "seconds_per_hit": 1.0,
+      "health": 2,
+      "seconds": 2.0,
+      "fletching_xp": 0
+    },
+    "GiantChicken": {
+      "name": "Giant Chicken",
+      "skill": "Combat",
+      "inputs": {},
+      "output": {
+        "Feathers": 27.5
+      },
+      "seconds": 30,
+      "fletching_xp": 0,
+      "basis": "Assumed full kill cycle with respawn and supply time"
+    },
+    "HeadlessArrows": {
+      "name": "Headless Arrows",
+      "skill": "Fletching",
+      "level": 1,
+      "category": "Arrows",
+      "additional_requirements": [],
+      "inputs": {
+        "ArrowShaft": 10,
+        "Feathers": 1
+      },
+      "output": {
+        "HeadlessArrows": 10
+      },
+      "seconds_per_step": 2.0,
+      "steps": 1,
+      "seconds": 2.0,
+      "fletching_xp": 3
+    },
+    "HeadlessBoltPack": {
+      "name": "Headless Bolt Pack",
+      "skill": "Smithing",
+      "level": 50,
+      "category": "IronsteelGear",
+      "additional_requirements": [],
+      "inputs": {
+        "IronsteelBar": 1
+      },
+      "output": {
+        "HeadlessBolts": 25
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 0
+    },
+    "HeadlessBolts": {
+      "name": "Headless Bolts",
+      "skill": "Smithing",
+      "level": 10,
+      "category": "IronGear",
+      "additional_requirements": [],
+      "inputs": {
+        "IronBar": 1
+      },
+      "output": {
+        "HeadlessBolts": 10
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 0
+    },
+    "Iron2HCrossbow": {
+      "name": "Iron 2H Crossbow",
+      "skill": "Fletching",
+      "level": 20,
+      "category": "Crossbows",
+      "additional_requirements": [],
+      "inputs": {
+        "OakLog": 6,
+        "IronCrossbowHead": 2,
+        "Bowstring": 1
+      },
+      "output": {
+        "Iron2HCrossbow": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 7,
+      "seconds": 14.0,
+      "fletching_xp": 75
+    },
+    "IronArrows": {
+      "name": "Iron Arrows",
+      "skill": "Fletching",
+      "level": 10,
+      "category": "Arrows",
+      "additional_requirements": [],
+      "inputs": {
+        "IronArrowtips": 4,
+        "HeadlessArrows": 4
+      },
+      "output": {
+        "IronArrows": 4
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 7
+    },
+    "IronArrowtips": {
+      "name": "Iron Arrowtips",
+      "skill": "Smithing",
+      "level": 10,
+      "category": "IronGear",
+      "additional_requirements": [],
+      "inputs": {
+        "IronBar": 1
+      },
+      "output": {
+        "IronArrowtips": 10
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 0
+    },
+    "IronBar": {
+      "name": "Iron Bar",
+      "skill": "Smithing",
+      "level": 10,
+      "category": "Smelting",
+      "additional_requirements": [],
+      "inputs": {
+        "IronOre": 1
+      },
+      "output": {
+        "IronBar": 1
+      },
+      "seconds_per_step": 2.5,
+      "steps": 1,
+      "seconds": 2.5,
+      "fletching_xp": 0
+    },
+    "IronCrossbow": {
+      "name": "Iron Crossbow",
+      "skill": "Fletching",
+      "level": 13,
+      "category": "Crossbows",
+      "additional_requirements": [],
+      "inputs": {
+        "OakLog": 3,
+        "IronCrossbowHead": 1,
+        "Bowstring": 1
+      },
+      "output": {
+        "IronCrossbow": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 4,
+      "seconds": 8.0,
+      "fletching_xp": 26
+    },
+    "IronCrossbowHead": {
+      "name": "Iron Crossbow Head",
+      "skill": "Smithing",
+      "level": 13,
+      "category": "IronGear",
+      "additional_requirements": [],
+      "inputs": {
+        "IronBar": 3
+      },
+      "output": {
+        "IronCrossbowHead": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 4,
+      "seconds": 8.0,
+      "fletching_xp": 0
+    },
+    "IronJavelin": {
+      "name": "Iron Javelin",
+      "skill": "Fletching",
+      "level": 10,
+      "category": "Javelins",
+      "additional_requirements": [],
+      "inputs": {
+        "OakLog": 1,
+        "IronJavelinHeads": 3
+      },
+      "output": {
+        "IronJavelin": 3
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 7
+    },
+    "IronJavelinHeads": {
+      "name": "Iron Javelin Heads",
+      "skill": "Smithing",
+      "level": 10,
+      "category": "IronGear",
+      "additional_requirements": [],
+      "inputs": {
+        "IronBar": 1
+      },
+      "output": {
+        "IronJavelinHeads": 8
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 0
+    },
+    "IronOre": {
+      "game_id": "IronOre",
+      "name": "Iron Ore",
+      "skill": "Mining",
+      "level": 10,
+      "additional_requirements": [],
+      "inputs": {},
+      "output": {
+        "IronOre": 1
+      },
+      "seconds_per_hit": 1.5,
+      "break_chance_per_hit": 0.24,
+      "guaranteed_break_hit": 5,
+      "mean_hits": 3.1101977599999997,
+      "seconds": 4.665296639999999,
+      "fletching_xp": 0
+    },
+    "IronsteelBar": {
+      "name": "Ironsteel Bar",
+      "skill": "Smithing",
+      "level": 50,
+      "category": "Smelting",
+      "additional_requirements": [
+        {
+          "type": "AstrologyMajorNodeUnlocked",
+          "data": {
+            "Component": {
+              "Entity": "MelvorBase:Astrology",
+              "Component": "Action"
+            },
+            "MajorNode": "MelvorBase:IridanMajor2",
+            "IsOr": false
+          }
+        }
+      ],
+      "inputs": {
+        "IronOre": 3,
+        "Coal": 1
+      },
+      "output": {
+        "IronsteelBar": 1
+      },
+      "seconds_per_step": 2.5,
+      "steps": 1,
+      "seconds": 2.5,
+      "fletching_xp": 0
+    },
+    "MagicBoomerang": {
+      "name": "Magic Boomerang",
+      "skill": "Fletching",
+      "level": 78,
+      "category": "Boomerangs",
+      "additional_requirements": [],
+      "inputs": {
+        "MagicLog": 2
+      },
+      "output": {
+        "MagicBoomerang": 3
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 84
+    },
+    "MagicBow": {
+      "name": "Magic Bow",
+      "skill": "Fletching",
+      "level": 75,
+      "category": "Bows",
+      "additional_requirements": [],
+      "inputs": {
+        "MagicLog": 2,
+        "Bowstring": 1
+      },
+      "output": {
+        "MagicBow": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 8,
+      "seconds": 16.0,
+      "fletching_xp": 182
+    },
+    "MagicTree": {
+      "game_id": "MagicTree",
+      "name": "Magic Tree",
+      "skill": "Woodcutting",
+      "level": 75,
+      "additional_requirements": [],
+      "inputs": {},
+      "output": {
+        "MagicLog": 1
+      },
+      "seconds_per_hit": 1.0,
+      "health": 20,
+      "seconds": 20.0,
+      "fletching_xp": 0
+    },
+    "MahoganyTree": {
+      "game_id": "MahoganyTree",
+      "name": "Mahogany Tree",
+      "skill": "Woodcutting",
+      "level": 55,
+      "additional_requirements": [],
+      "inputs": {},
+      "output": {
+        "MahoganyLog": 1
+      },
+      "seconds_per_hit": 1.0,
+      "health": 10,
+      "seconds": 10.0,
+      "fletching_xp": 0
+    },
+    "MapleBoomerang": {
+      "name": "Maple Boomerang",
+      "skill": "Fletching",
+      "level": 48,
+      "category": "Boomerangs",
+      "additional_requirements": [],
+      "inputs": {
+        "MapleLog": 2
+      },
+      "output": {
+        "MapleBoomerang": 3
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 26
+    },
+    "MapleBow": {
+      "name": "Maple Bow",
+      "skill": "Fletching",
+      "level": 45,
+      "category": "Bows",
+      "additional_requirements": [],
+      "inputs": {
+        "MapleLog": 2,
+        "Bowstring": 1
+      },
+      "output": {
+        "MapleBow": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 6,
+      "seconds": 12.0,
+      "fletching_xp": 58
+    },
+    "MapleTree": {
+      "game_id": "MapleTree",
+      "name": "Maple Tree",
+      "skill": "Woodcutting",
+      "level": 45,
+      "additional_requirements": [],
+      "inputs": {},
+      "output": {
+        "MapleLog": 1
+      },
+      "seconds_per_hit": 1.0,
+      "health": 8,
+      "seconds": 8.0,
+      "fletching_xp": 0
+    },
+    "MeteoriteBar": {
+      "name": "Meteorite Bar",
+      "skill": "Smithing",
+      "level": 75,
+      "category": "Smelting",
+      "additional_requirements": [
+        {
+          "type": "AstrologyMajorNodeUnlocked",
+          "data": {
+            "Component": {
+              "Entity": "MelvorBase:Astrology",
+              "Component": "Action"
+            },
+            "MajorNode": "MelvorBase:IridanMajor2",
+            "IsOr": false
+          }
+        }
+      ],
+      "inputs": {
+        "MeteoriteOre": 1,
+        "Coal": 10
+      },
+      "output": {
+        "MeteoriteBar": 1
+      },
+      "seconds_per_step": 2.5,
+      "steps": 1,
+      "seconds": 2.5,
+      "fletching_xp": 0
+    },
+    "MeteoriteJavelin": {
+      "name": "Meteorite Javelin",
+      "skill": "Fletching",
+      "level": 78,
+      "category": "Javelins",
+      "additional_requirements": [],
+      "inputs": {
+        "MagicLog": 1,
+        "MeteoriteJavelinHead": 3
+      },
+      "output": {
+        "MeteoriteJavelin": 3
+      },
+      "seconds_per_step": 2.0,
+      "steps": 3,
+      "seconds": 6.0,
+      "fletching_xp": 69
+    },
+    "MeteoriteJavelinHead": {
+      "name": "Meteorite Javelin Head",
+      "skill": "Smithing",
+      "level": 78,
+      "category": "MeteoriteGear",
+      "additional_requirements": [],
+      "inputs": {
+        "MeteoriteBar": 1
+      },
+      "output": {
+        "MeteoriteJavelinHead": 8
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 0
+    },
+    "MeteoriteOre": {
+      "game_id": "MeteoriteOre",
+      "name": "Meteorite Ore",
+      "skill": "Mining",
+      "level": 75,
+      "additional_requirements": [
+        {
+          "type": "ToolbeltItemEquipped",
+          "data": {
+            "Component": {
+              "Entity": "MelvorBase:Mining",
+              "Component": "Toolbelt"
+            },
+            "IsOr": false,
+            "Item": "MelvorBase:MeteoriteSightingsLog",
+            "Quantity": 1
+          }
+        }
+      ],
+      "inputs": {},
+      "output": {
+        "MeteoriteOre": 1
+      },
+      "seconds_per_hit": 1.5,
+      "break_chance_per_hit": 0.08,
+      "guaranteed_break_hit": 13,
+      "mean_hits": 8.271836541968852,
+      "seconds": 12.407754812953279,
+      "fletching_xp": 0
+    },
+    "Mithril2HCrossbow": {
+      "name": "Mithril 2H Crossbow",
+      "skill": "Fletching",
+      "level": 44,
+      "category": "Crossbows",
+      "additional_requirements": [],
+      "inputs": {
+        "TeakLog": 6,
+        "MithrilCrossbowHead": 2,
+        "Bowstring": 1
+      },
+      "output": {
+        "Mithril2HCrossbow": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 9,
+      "seconds": 18.0,
+      "fletching_xp": 193
+    },
+    "MithrilArrows": {
+      "name": "Mithril Arrows",
+      "skill": "Fletching",
+      "level": 35,
+      "category": "Arrows",
+      "additional_requirements": [],
+      "inputs": {
+        "MithrilArrowtips": 4,
+        "HeadlessArrows": 4
+      },
+      "output": {
+        "MithrilArrows": 4
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 14
+    },
+    "MithrilArrowtips": {
+      "name": "Mithril Arrowtips",
+      "skill": "Smithing",
+      "level": 35,
+      "category": "MithrilGear",
+      "additional_requirements": [],
+      "inputs": {
+        "MithrilBar": 1
+      },
+      "output": {
+        "MithrilArrowtips": 10
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 0
+    },
+    "MithrilBar": {
+      "name": "Mithril Bar",
+      "skill": "Smithing",
+      "level": 35,
+      "category": "Smelting",
+      "additional_requirements": [],
+      "inputs": {
+        "MithrilOre": 1,
+        "Coal": 2
+      },
+      "output": {
+        "MithrilBar": 1
+      },
+      "seconds_per_step": 2.5,
+      "steps": 1,
+      "seconds": 2.5,
+      "fletching_xp": 0
+    },
+    "MithrilCrossbow": {
+      "name": "Mithril Crossbow",
+      "skill": "Fletching",
+      "level": 39,
+      "category": "Crossbows",
+      "additional_requirements": [],
+      "inputs": {
+        "TeakLog": 3,
+        "MithrilCrossbowHead": 1,
+        "Bowstring": 1
+      },
+      "output": {
+        "MithrilCrossbow": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 6,
+      "seconds": 12.0,
+      "fletching_xp": 85
+    },
+    "MithrilCrossbowHead": {
+      "name": "Mithril Crossbow Head",
+      "skill": "Smithing",
+      "level": 39,
+      "category": "MithrilGear",
+      "additional_requirements": [],
+      "inputs": {
+        "MithrilBar": 3
+      },
+      "output": {
+        "MithrilCrossbowHead": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 6,
+      "seconds": 12.0,
+      "fletching_xp": 0
+    },
+    "MithrilJavelin": {
+      "name": "Mithril Javelin",
+      "skill": "Fletching",
+      "level": 36,
+      "category": "Javelins",
+      "additional_requirements": [],
+      "inputs": {
+        "TeakLog": 1,
+        "MithrilJavelinHeads": 3
+      },
+      "output": {
+        "MithrilJavelin": 3
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 16
+    },
+    "MithrilJavelinHeads": {
+      "name": "Mithril Javelin Heads",
+      "skill": "Smithing",
+      "level": 36,
+      "category": "MithrilGear",
+      "additional_requirements": [],
+      "inputs": {
+        "MithrilBar": 1
+      },
+      "output": {
+        "MithrilJavelinHeads": 8
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 0
+    },
+    "MithrilOre": {
+      "game_id": "MithrilOre",
+      "name": "Mithril Ore",
+      "skill": "Mining",
+      "level": 35,
+      "additional_requirements": [],
+      "inputs": {},
+      "output": {
+        "MithrilOre": 1
+      },
+      "seconds_per_hit": 1.5,
+      "break_chance_per_hit": 0.15,
+      "guaranteed_break_hit": 7,
+      "mean_hits": 4.529486078125,
+      "seconds": 6.7942291171875,
+      "fletching_xp": 0
+    },
+    "MithrilSpear": {
+      "name": "Mithril Spear",
+      "skill": "Fletching",
+      "level": 41,
+      "category": "Spears",
+      "additional_requirements": [],
+      "inputs": {
+        "MithrilSpearHead": 1,
+        "TeakLog": 1
+      },
+      "output": {
+        "MithrilSpear": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 5,
+      "seconds": 10.0,
+      "fletching_xp": 75
+    },
+    "MithrilSpearHead": {
+      "name": "Mithril Spear Head",
+      "skill": "Smithing",
+      "level": 41,
+      "category": "MithrilGear",
+      "additional_requirements": [],
+      "inputs": {
+        "MithrilBar": 3
+      },
+      "output": {
+        "MithrilSpearHead": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 6,
+      "seconds": 12.0,
+      "fletching_xp": 0
+    },
+    "NormalBow": {
+      "name": "Normal Bow",
+      "skill": "Fletching",
+      "level": 1,
+      "category": "Bows",
+      "additional_requirements": [],
+      "inputs": {
+        "NormalLog": 2,
+        "Bowstring": 1
+      },
+      "output": {
+        "NormalBow": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 3,
+      "seconds": 6.0,
+      "fletching_xp": 7
+    },
+    "NormalTree": {
+      "game_id": "NormalTree",
+      "name": "Normal Tree",
+      "skill": "Woodcutting",
+      "level": 1,
+      "additional_requirements": [],
+      "inputs": {},
+      "output": {
+        "NormalLog": 1
+      },
+      "seconds_per_hit": 1.0,
+      "health": 3,
+      "seconds": 3.0,
+      "fletching_xp": 0
+    },
+    "OakBoomerang": {
+      "name": "Oak Boomerang",
+      "skill": "Fletching",
+      "level": 18,
+      "category": "Boomerangs",
+      "additional_requirements": [],
+      "inputs": {
+        "OakLog": 2
+      },
+      "output": {
+        "OakBoomerang": 3
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 9
+    },
+    "OakBow": {
+      "name": "Oak Bow",
+      "skill": "Fletching",
+      "level": 15,
+      "category": "Bows",
+      "additional_requirements": [],
+      "inputs": {
+        "OakLog": 2,
+        "Bowstring": 1
+      },
+      "output": {
+        "OakBow": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 4,
+      "seconds": 8.0,
+      "fletching_xp": 16
+    },
+    "OakTree": {
+      "game_id": "OakTree",
+      "name": "Oak Tree",
+      "skill": "Woodcutting",
+      "level": 10,
+      "additional_requirements": [],
+      "inputs": {},
+      "output": {
+        "OakLog": 1
+      },
+      "seconds_per_hit": 1.0,
+      "health": 4,
+      "seconds": 4.0,
+      "fletching_xp": 0
+    },
+    "Ruby": {
+      "name": "Ruby",
+      "skill": "Crafting",
+      "level": 47,
+      "category": "Resources",
+      "additional_requirements": [],
+      "inputs": {
+        "UncutRuby": 1
+      },
+      "output": {
+        "Ruby": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 1,
+      "seconds": 2.0,
+      "fletching_xp": 0
+    },
+    "RubyBolts": {
+      "name": "Ruby Bolts",
+      "skill": "Fletching",
+      "level": 45,
+      "category": "Bolts",
+      "additional_requirements": [],
+      "inputs": {
+        "Ruby": 1,
+        "HeadlessBolts": 3
+      },
+      "output": {
+        "RubyBolts": 3
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 29
+    },
+    "RubyVein": {
+      "game_id": "Ruby",
+      "name": "Ruby Vein",
+      "skill": "Mining",
+      "level": 47,
+      "additional_requirements": [],
+      "inputs": {},
+      "output": {
+        "UncutRuby": 1
+      },
+      "seconds_per_hit": 1.5,
+      "break_chance_per_hit": 0.05,
+      "guaranteed_break_hit": 20,
+      "mean_hits": 12.830281551829161,
+      "seconds": 19.245422327743743,
+      "fletching_xp": 0
+    },
+    "Rune2HCrossbow": {
+      "name": "Rune 2H Crossbow",
+      "skill": "Fletching",
+      "level": 70,
+      "category": "Crossbows",
+      "additional_requirements": [],
+      "inputs": {
+        "YewLog": 6,
+        "RuneCrossbowHead": 2,
+        "Bowstring": 1
+      },
+      "output": {
+        "Rune2HCrossbow": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 11,
+      "seconds": 22.0,
+      "fletching_xp": 623
+    },
+    "RuneArrows": {
+      "name": "Rune Arrows",
+      "skill": "Fletching",
+      "level": 55,
+      "category": "Arrows",
+      "additional_requirements": [],
+      "inputs": {
+        "RuneArrowtips": 4,
+        "HeadlessArrows": 4
+      },
+      "output": {
+        "RuneArrows": 4
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 30
+    },
+    "RuneArrowtips": {
+      "name": "Rune Arrowtips",
+      "skill": "Smithing",
+      "level": 55,
+      "category": "RuneGear",
+      "additional_requirements": [],
+      "inputs": {
+        "RuniteBar": 1
+      },
+      "output": {
+        "RuneArrowtips": 10
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 0
+    },
+    "RuneCrossbow": {
+      "name": "Rune Crossbow",
+      "skill": "Fletching",
+      "level": 62,
+      "category": "Crossbows",
+      "additional_requirements": [],
+      "inputs": {
+        "YewLog": 3,
+        "RuneCrossbowHead": 1,
+        "Bowstring": 1
+      },
+      "output": {
+        "RuneCrossbow": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 8,
+      "seconds": 16.0,
+      "fletching_xp": 273
+    },
+    "RuneCrossbowHead": {
+      "name": "Rune Crossbow Head",
+      "skill": "Smithing",
+      "level": 62,
+      "category": "RuneGear",
+      "additional_requirements": [],
+      "inputs": {
+        "RuniteBar": 3
+      },
+      "output": {
+        "RuneCrossbowHead": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 8,
+      "seconds": 16.0,
+      "fletching_xp": 0
+    },
+    "RuneJavelin": {
+      "name": "Rune Javelin",
+      "skill": "Fletching",
+      "level": 58,
+      "category": "Javelins",
+      "additional_requirements": [],
+      "inputs": {
+        "MahoganyLog": 1,
+        "RuneJavelinHeads": 3
+      },
+      "output": {
+        "RuneJavelin": 3
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 37
+    },
+    "RuneJavelinHeads": {
+      "name": "Rune Javelin Heads",
+      "skill": "Smithing",
+      "level": 58,
+      "category": "RuneGear",
+      "additional_requirements": [],
+      "inputs": {
+        "RuniteBar": 1
+      },
+      "output": {
+        "RuneJavelinHeads": 8
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 0
+    },
+    "RuneSpear": {
+      "name": "Rune Spear",
+      "skill": "Fletching",
+      "level": 64,
+      "category": "Spears",
+      "additional_requirements": [],
+      "inputs": {
+        "RuneSpearHead": 1,
+        "YewLog": 1
+      },
+      "output": {
+        "RuneSpear": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 7,
+      "seconds": 14.0,
+      "fletching_xp": 217
+    },
+    "RuneSpearHead": {
+      "name": "Rune Spear Head",
+      "skill": "Smithing",
+      "level": 64,
+      "category": "RuneGear",
+      "additional_requirements": [],
+      "inputs": {
+        "RuniteBar": 3
+      },
+      "output": {
+        "RuneSpearHead": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 8,
+      "seconds": 16.0,
+      "fletching_xp": 0
+    },
+    "RuniteBar": {
+      "name": "Runite Bar",
+      "skill": "Smithing",
+      "level": 55,
+      "category": "Smelting",
+      "additional_requirements": [],
+      "inputs": {
+        "RuniteOre": 1,
+        "Coal": 6
+      },
+      "output": {
+        "RuniteBar": 1
+      },
+      "seconds_per_step": 2.5,
+      "steps": 1,
+      "seconds": 2.5,
+      "fletching_xp": 0
+    },
+    "RuniteOre": {
+      "game_id": "RuniteOre",
+      "name": "Runite Ore",
+      "skill": "Mining",
+      "level": 55,
+      "additional_requirements": [],
+      "inputs": {},
+      "output": {
+        "RuniteOre": 1
+      },
+      "seconds_per_hit": 1.5,
+      "break_chance_per_hit": 0.1,
+      "guaranteed_break_hit": 10,
+      "mean_hits": 6.513215599,
+      "seconds": 9.7698233985,
+      "fletching_xp": 0
+    },
+    "Sapphire": {
+      "name": "Sapphire",
+      "skill": "Crafting",
+      "level": 32,
+      "category": "Resources",
+      "additional_requirements": [],
+      "inputs": {
+        "UncutSapphire": 1
+      },
+      "output": {
+        "Sapphire": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 1,
+      "seconds": 2.0,
+      "fletching_xp": 0
+    },
+    "SapphireBolts": {
+      "name": "Sapphire Bolts",
+      "skill": "Fletching",
+      "level": 25,
+      "category": "Bolts",
+      "additional_requirements": [],
+      "inputs": {
+        "Sapphire": 1,
+        "HeadlessBolts": 3
+      },
+      "output": {
+        "SapphireBolts": 3
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 17
+    },
+    "SapphireVein": {
+      "game_id": "Sapphire",
+      "name": "Sapphire Vein",
+      "skill": "Mining",
+      "level": 32,
+      "additional_requirements": [],
+      "inputs": {},
+      "output": {
+        "UncutSapphire": 1
+      },
+      "seconds_per_hit": 1.5,
+      "break_chance_per_hit": 0.07,
+      "guaranteed_break_hit": 15,
+      "mean_hits": 9.47570197069123,
+      "seconds": 14.213552956036844,
+      "fletching_xp": 0
+    },
+    "SeaGriffinArrows": {
+      "name": "Sea Griffin Arrows",
+      "skill": "Fletching",
+      "level": 45,
+      "category": "Quests",
+      "additional_requirements": [],
+      "inputs": {
+        "AdamantArrowtips": 4,
+        "ArrowShaft": 4,
+        "SeaGriffinFeather": 4
+      },
+      "output": {
+        "SeaGriffinArrow": 4
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 15
+    },
+    "Steel2HCrossbow": {
+      "name": "Steel 2H Crossbow",
+      "skill": "Fletching",
+      "level": 35,
+      "category": "Crossbows",
+      "additional_requirements": [],
+      "inputs": {
+        "WillowLog": 6,
+        "SteelCrossbowHead": 2,
+        "Bowstring": 1
+      },
+      "output": {
+        "Steel2HCrossbow": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 8,
+      "seconds": 16.0,
+      "fletching_xp": 121
+    },
+    "SteelArrows": {
+      "name": "Steel Arrows",
+      "skill": "Fletching",
+      "level": 25,
+      "category": "Arrows",
+      "additional_requirements": [],
+      "inputs": {
+        "SteelArrowtips": 4,
+        "HeadlessArrows": 4
+      },
+      "output": {
+        "SteelArrows": 4
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 12
+    },
+    "SteelArrowtips": {
+      "name": "Steel Arrowtips",
+      "skill": "Smithing",
+      "level": 25,
+      "category": "SteelGear",
+      "additional_requirements": [],
+      "inputs": {
+        "SteelBar": 1
+      },
+      "output": {
+        "SteelArrowtips": 10
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 0
+    },
+    "SteelBar": {
+      "name": "Steel Bar",
+      "skill": "Smithing",
+      "level": 25,
+      "category": "Smelting",
+      "additional_requirements": [],
+      "inputs": {
+        "IronOre": 1,
+        "Coal": 1
+      },
+      "output": {
+        "SteelBar": 1
+      },
+      "seconds_per_step": 2.5,
+      "steps": 1,
+      "seconds": 2.5,
+      "fletching_xp": 0
+    },
+    "SteelCrossbow": {
+      "name": "Steel Crossbow",
+      "skill": "Fletching",
+      "level": 29,
+      "category": "Crossbows",
+      "additional_requirements": [],
+      "inputs": {
+        "WillowLog": 3,
+        "SteelCrossbowHead": 1,
+        "Bowstring": 1
+      },
+      "output": {
+        "SteelCrossbow": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 5,
+      "seconds": 10.0,
+      "fletching_xp": 57
+    },
+    "SteelCrossbowHead": {
+      "name": "Steel Crossbow Head",
+      "skill": "Smithing",
+      "level": 29,
+      "category": "SteelGear",
+      "additional_requirements": [],
+      "inputs": {
+        "SteelBar": 3
+      },
+      "output": {
+        "SteelCrossbowHead": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 5,
+      "seconds": 10.0,
+      "fletching_xp": 0
+    },
+    "SteelJavelin": {
+      "name": "Steel Javelin",
+      "skill": "Fletching",
+      "level": 26,
+      "category": "Javelins",
+      "additional_requirements": [],
+      "inputs": {
+        "WillowLog": 1,
+        "SteelJavelinHeads": 3
+      },
+      "output": {
+        "SteelJavelin": 3
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 13
+    },
+    "SteelJavelinHeads": {
+      "name": "Steel Javelin Heads",
+      "skill": "Smithing",
+      "level": 26,
+      "category": "SteelGear",
+      "additional_requirements": [],
+      "inputs": {
+        "SteelBar": 1
+      },
+      "output": {
+        "SteelJavelinHeads": 8
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 0
+    },
+    "SteelSpear": {
+      "name": "Steel Spear",
+      "skill": "Fletching",
+      "level": 31,
+      "category": "Spears",
+      "additional_requirements": [],
+      "inputs": {
+        "SteelSpearHead": 1,
+        "WillowLog": 1
+      },
+      "output": {
+        "SteelSpear": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 4,
+      "seconds": 8.0,
+      "fletching_xp": 44
+    },
+    "SteelSpearHead": {
+      "name": "Steel Spear Head",
+      "skill": "Smithing",
+      "level": 31,
+      "category": "SteelGear",
+      "additional_requirements": [],
+      "inputs": {
+        "SteelBar": 3
+      },
+      "output": {
+        "SteelSpearHead": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 5,
+      "seconds": 10.0,
+      "fletching_xp": 0
+    },
+    "Stone": {
+      "game_id": "Stone",
+      "name": "Stone",
+      "skill": "Mining",
+      "level": 1,
+      "additional_requirements": [],
+      "inputs": {},
+      "output": {
+        "Stone": 1
+      },
+      "seconds_per_hit": 1.5,
+      "break_chance_per_hit": 0.4,
+      "guaranteed_break_hit": 3,
+      "mean_hits": 1.96,
+      "seconds": 2.94,
+      "fletching_xp": 0
+    },
+    "StoneArrows": {
+      "name": "Stone Arrows",
+      "skill": "Fletching",
+      "level": 1,
+      "category": "Arrows",
+      "additional_requirements": [],
+      "inputs": {
+        "StoneArrowtips": 4,
+        "HeadlessArrows": 4
+      },
+      "output": {
+        "StoneArrows": 4
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 4
+    },
+    "StoneArrowtips": {
+      "name": "Stone Arrowtips",
+      "skill": "Smithing",
+      "level": 1,
+      "category": "StoneGear",
+      "additional_requirements": [],
+      "inputs": {
+        "Stone": 2
+      },
+      "output": {
+        "StoneArrowtips": 10
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 0
+    },
+    "TeakTree": {
+      "game_id": "TeakTree",
+      "name": "Teak Tree",
+      "skill": "Woodcutting",
+      "level": 35,
+      "additional_requirements": [],
+      "inputs": {},
+      "output": {
+        "TeakLog": 1
+      },
+      "seconds_per_hit": 1.0,
+      "health": 6,
+      "seconds": 6.0,
+      "fletching_xp": 0
+    },
+    "Topaz": {
+      "name": "Topaz",
+      "skill": "Crafting",
+      "level": 12,
+      "category": "Resources",
+      "additional_requirements": [],
+      "inputs": {
+        "UncutTopaz": 1
+      },
+      "output": {
+        "Topaz": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 1,
+      "seconds": 2.0,
+      "fletching_xp": 0
+    },
+    "TopazBolts": {
+      "name": "Topaz Bolts",
+      "skill": "Fletching",
+      "level": 13,
+      "category": "Bolts",
+      "additional_requirements": [],
+      "inputs": {
+        "Topaz": 1,
+        "HeadlessBolts": 3
+      },
+      "output": {
+        "TopazBolts": 3
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 10
+    },
+    "TopazVein": {
+      "game_id": "Topaz",
+      "name": "Topaz Vein",
+      "skill": "Mining",
+      "level": 12,
+      "additional_requirements": [],
+      "inputs": {},
+      "output": {
+        "UncutTopaz": 1
+      },
+      "seconds_per_hit": 1.5,
+      "break_chance_per_hit": 0.08,
+      "guaranteed_break_hit": 13,
+      "mean_hits": 8.271836541968852,
+      "seconds": 12.407754812953279,
+      "fletching_xp": 0
+    },
+    "WillowBoomerang": {
+      "name": "Willow Boomerang",
+      "skill": "Fletching",
+      "level": 33,
+      "category": "Boomerangs",
+      "additional_requirements": [],
+      "inputs": {
+        "WillowLog": 2
+      },
+      "output": {
+        "WillowBoomerang": 3
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 14
+    },
+    "WillowBow": {
+      "name": "Willow Bow",
+      "skill": "Fletching",
+      "level": 30,
+      "category": "Bows",
+      "additional_requirements": [],
+      "inputs": {
+        "WillowLog": 2,
+        "Bowstring": 1
+      },
+      "output": {
+        "WillowBow": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 5,
+      "seconds": 10.0,
+      "fletching_xp": 32
+    },
+    "WillowTree": {
+      "game_id": "WillowTree",
+      "name": "Willow Tree",
+      "skill": "Woodcutting",
+      "level": 25,
+      "additional_requirements": [],
+      "inputs": {},
+      "output": {
+        "WillowLog": 1
+      },
+      "seconds_per_hit": 1.0,
+      "health": 5,
+      "seconds": 5.0,
+      "fletching_xp": 0
+    },
+    "YewBoomerang": {
+      "name": "Yew Boomerang",
+      "skill": "Fletching",
+      "level": 63,
+      "category": "Boomerangs",
+      "additional_requirements": [],
+      "inputs": {
+        "YewLog": 2
+      },
+      "output": {
+        "YewBoomerang": 3
+      },
+      "seconds_per_step": 2.0,
+      "steps": 2,
+      "seconds": 4.0,
+      "fletching_xp": 54
+    },
+    "YewBow": {
+      "name": "Yew Bow",
+      "skill": "Fletching",
+      "level": 60,
+      "category": "Bows",
+      "additional_requirements": [],
+      "inputs": {
+        "YewLog": 2,
+        "Bowstring": 1
+      },
+      "output": {
+        "YewBow": 1
+      },
+      "seconds_per_step": 2.0,
+      "steps": 7,
+      "seconds": 14.0,
+      "fletching_xp": 118
+    },
+    "YewTree": {
+      "game_id": "YewTree",
+      "name": "Yew Tree",
+      "skill": "Woodcutting",
+      "level": 60,
+      "additional_requirements": [],
+      "inputs": {},
+      "output": {
+        "YewLog": 1
+      },
+      "seconds_per_hit": 1.0,
+      "health": 14,
+      "seconds": 14.0,
+      "fletching_xp": 0
+    }
+  },
+  "comparisons": [
+    {
+      "recipe": "ArrowShaft",
+      "level": 1,
+      "seconds_per_chain": 5.0,
+      "fletching_xp_per_chain": 2.0,
+      "full_chain_xp_per_hour": 1440.0,
+      "final_action_xp_per_hour": 3600.0,
+      "batches_per_final_batch": {
+        "ArrowShaft": 1,
+        "NormalTree": 1.0
+      }
+    },
+    {
+      "recipe": "HeadlessArrows",
+      "level": 1,
+      "seconds_per_chain": 5.590909090909091,
+      "fletching_xp_per_chain": 4.0,
+      "full_chain_xp_per_hour": 2575.609756097561,
+      "final_action_xp_per_hour": 5400.0,
+      "batches_per_final_batch": {
+        "HeadlessArrows": 1,
+        "ArrowShaft": 0.5,
+        "NormalTree": 0.5,
+        "GiantChicken": 0.03636363636363636
+      }
+    },
+    {
+      "recipe": "NormalBow",
+      "level": 1,
+      "seconds_per_chain": 16.0,
+      "fletching_xp_per_chain": 7.0,
+      "full_chain_xp_per_hour": 1575.0,
+      "final_action_xp_per_hour": 4200.0,
+      "batches_per_final_batch": {
+        "NormalBow": 1,
+        "NormalTree": 2.0,
+        "Bowstring": 1.0,
+        "FlaxBush": 1.0
+      }
+    },
+    {
+      "recipe": "StoneArrows",
+      "level": 1,
+      "seconds_per_chain": 10.188363636363636,
+      "fletching_xp_per_chain": 5.6000000000000005,
+      "full_chain_xp_per_hour": 1978.7279605967597,
+      "final_action_xp_per_hour": 3600.0,
+      "batches_per_final_batch": {
+        "StoneArrows": 1,
+        "StoneArrowtips": 0.4,
+        "Stone": 0.8,
+        "HeadlessArrows": 0.4,
+        "ArrowShaft": 0.2,
+        "NormalTree": 0.2,
+        "GiantChicken": 0.014545454545454545
+      }
+    },
+    {
+      "recipe": "CopperArrows",
+      "level": 5,
+      "seconds_per_chain": 10.356163636363636,
+      "fletching_xp_per_chain": 7.6000000000000005,
+      "full_chain_xp_per_hour": 2641.9049525183955,
+      "final_action_xp_per_hour": 5400.0,
+      "batches_per_final_batch": {
+        "CopperArrows": 1,
+        "CopperArrowtips": 0.4,
+        "CopperBar": 0.4,
+        "CopperOre": 0.4,
+        "HeadlessArrows": 0.4,
+        "ArrowShaft": 0.2,
+        "NormalTree": 0.2,
+        "GiantChicken": 0.014545454545454545
+      }
+    },
+    {
+      "recipe": "CopperJavelin",
+      "level": 5,
+      "seconds_per_chain": 10.8623125,
+      "fletching_xp_per_chain": 5.0,
+      "full_chain_xp_per_hour": 1657.1057037808478,
+      "final_action_xp_per_hour": 4500.0,
+      "batches_per_final_batch": {
+        "CopperJavelin": 1,
+        "NormalTree": 1.0,
+        "CopperJavelinHeads": 0.375,
+        "CopperBar": 0.375,
+        "CopperOre": 0.375
+      }
+    },
+    {
+      "recipe": "IronArrows",
+      "level": 10,
+      "seconds_per_chain": 10.702482292363635,
+      "fletching_xp_per_chain": 8.6,
+      "full_chain_xp_per_hour": 2892.786846476763,
+      "final_action_xp_per_hour": 6300.0,
+      "batches_per_final_batch": {
+        "IronArrows": 1,
+        "IronArrowtips": 0.4,
+        "IronBar": 0.4,
+        "IronOre": 0.4,
+        "HeadlessArrows": 0.4,
+        "ArrowShaft": 0.2,
+        "NormalTree": 0.2,
+        "GiantChicken": 0.014545454545454545
+      }
+    },
+    {
+      "recipe": "IronJavelin",
+      "level": 10,
+      "seconds_per_chain": 12.18698624,
+      "fletching_xp_per_chain": 7.0,
+      "full_chain_xp_per_hour": 2067.779474246785,
+      "final_action_xp_per_hour": 6300.0,
+      "batches_per_final_batch": {
+        "IronJavelin": 1,
+        "OakTree": 1.0,
+        "IronJavelinHeads": 0.375,
+        "IronBar": 0.375,
+        "IronOre": 0.375
+      }
+    },
+    {
+      "recipe": "IronCrossbow",
+      "level": 13,
+      "seconds_per_chain": 53.495889919999996,
+      "fletching_xp_per_chain": 26.0,
+      "full_chain_xp_per_hour": 1749.6671265768898,
+      "final_action_xp_per_hour": 11700.0,
+      "batches_per_final_batch": {
+        "IronCrossbow": 1,
+        "OakTree": 3.0,
+        "IronCrossbowHead": 1.0,
+        "IronBar": 3.0,
+        "IronOre": 3.0,
+        "Bowstring": 1.0,
+        "FlaxBush": 1.0
+      }
+    },
+    {
+      "recipe": "TopazBolts",
+      "level": 13,
+      "seconds_per_chain": 21.757343804953276,
+      "fletching_xp_per_chain": 10.0,
+      "full_chain_xp_per_hour": 1654.6137397435546,
+      "final_action_xp_per_hour": 9000.0,
+      "batches_per_final_batch": {
+        "TopazBolts": 1,
+        "Topaz": 1.0,
+        "TopazVein": 1.0,
+        "HeadlessBolts": 0.3,
+        "IronBar": 0.3,
+        "IronOre": 0.3
+      }
+    },
+    {
+      "recipe": "OakBow",
+      "level": 15,
+      "seconds_per_chain": 20.0,
+      "fletching_xp_per_chain": 16.0,
+      "full_chain_xp_per_hour": 2880.0,
+      "final_action_xp_per_hour": 7200.0,
+      "batches_per_final_batch": {
+        "OakBow": 1,
+        "OakTree": 2.0,
+        "Bowstring": 1.0,
+        "FlaxBush": 1.0
+      }
+    },
+    {
+      "recipe": "OakBoomerang",
+      "level": 18,
+      "seconds_per_chain": 12.0,
+      "fletching_xp_per_chain": 9.0,
+      "full_chain_xp_per_hour": 2700.0,
+      "final_action_xp_per_hour": 8100.0,
+      "batches_per_final_batch": {
+        "OakBoomerang": 1,
+        "OakTree": 2.0
+      }
+    },
+    {
+      "recipe": "Iron2HCrossbow",
+      "level": 20,
+      "seconds_per_chain": 100.99177983999999,
+      "fletching_xp_per_chain": 75.0,
+      "full_chain_xp_per_hour": 2673.4849155818188,
+      "final_action_xp_per_hour": 19285.714285714286,
+      "batches_per_final_batch": {
+        "Iron2HCrossbow": 1,
+        "OakTree": 6.0,
+        "IronCrossbowHead": 2.0,
+        "IronBar": 6.0,
+        "IronOre": 6.0,
+        "Bowstring": 1.0,
+        "FlaxBush": 1.0
+      }
+    },
+    {
+      "recipe": "SapphireBolts",
+      "level": 25,
+      "seconds_per_chain": 23.56314194803684,
+      "fletching_xp_per_chain": 17.0,
+      "full_chain_xp_per_hour": 2597.2767186550377,
+      "final_action_xp_per_hour": 15300.0,
+      "batches_per_final_batch": {
+        "SapphireBolts": 1,
+        "Sapphire": 1.0,
+        "SapphireVein": 1.0,
+        "HeadlessBolts": 0.3,
+        "IronBar": 0.3,
+        "IronOre": 0.3
+      }
+    },
+    {
+      "recipe": "SteelArrows",
+      "level": 25,
+      "seconds_per_chain": 12.154280092363635,
+      "fletching_xp_per_chain": 13.6,
+      "full_chain_xp_per_hour": 4028.2106079454993,
+      "final_action_xp_per_hour": 10800.0,
+      "batches_per_final_batch": {
+        "SteelArrows": 1,
+        "SteelArrowtips": 0.4,
+        "SteelBar": 0.4,
+        "IronOre": 0.4,
+        "Coal": 0.4,
+        "HeadlessArrows": 0.4,
+        "ArrowShaft": 0.2,
+        "NormalTree": 0.2,
+        "GiantChicken": 0.014545454545454545
+      }
+    },
+    {
+      "recipe": "SteelJavelin",
+      "level": 26,
+      "seconds_per_chain": 14.5480466775,
+      "fletching_xp_per_chain": 13.0,
+      "full_chain_xp_per_hour": 3216.926714455821,
+      "final_action_xp_per_hour": 11700.0,
+      "batches_per_final_batch": {
+        "SteelJavelin": 1,
+        "WillowTree": 1.0,
+        "SteelJavelinHeads": 0.375,
+        "SteelBar": 0.375,
+        "IronOre": 0.375,
+        "Coal": 0.375
+      }
+    },
+    {
+      "recipe": "SteelCrossbow",
+      "level": 29,
+      "seconds_per_chain": 71.38437342,
+      "fletching_xp_per_chain": 57.0,
+      "full_chain_xp_per_hour": 2874.578709161975,
+      "final_action_xp_per_hour": 20520.0,
+      "batches_per_final_batch": {
+        "SteelCrossbow": 1,
+        "WillowTree": 3.0,
+        "SteelCrossbowHead": 1.0,
+        "SteelBar": 3.0,
+        "IronOre": 3.0,
+        "Coal": 3.0,
+        "Bowstring": 1.0,
+        "FlaxBush": 1.0
+      }
+    },
+    {
+      "recipe": "WillowBow",
+      "level": 30,
+      "seconds_per_chain": 24.0,
+      "fletching_xp_per_chain": 32.0,
+      "full_chain_xp_per_hour": 4800.0,
+      "final_action_xp_per_hour": 11520.0,
+      "batches_per_final_batch": {
+        "WillowBow": 1,
+        "WillowTree": 2.0,
+        "Bowstring": 1.0,
+        "FlaxBush": 1.0
+      }
+    },
+    {
+      "recipe": "SteelSpear",
+      "level": 31,
+      "seconds_per_chain": 55.384373419999996,
+      "fletching_xp_per_chain": 44.0,
+      "full_chain_xp_per_hour": 2860.0124948384764,
+      "final_action_xp_per_hour": 19800.0,
+      "batches_per_final_batch": {
+        "SteelSpear": 1,
+        "SteelSpearHead": 1.0,
+        "SteelBar": 3.0,
+        "IronOre": 3.0,
+        "Coal": 3.0,
+        "WillowTree": 1.0
+      }
+    },
+    {
+      "recipe": "WillowBoomerang",
+      "level": 33,
+      "seconds_per_chain": 14.0,
+      "fletching_xp_per_chain": 14.0,
+      "full_chain_xp_per_hour": 3600.0,
+      "final_action_xp_per_hour": 12600.0,
+      "batches_per_final_batch": {
+        "WillowBoomerang": 1,
+        "WillowTree": 2.0
+      }
+    },
+    {
+      "recipe": "MithrilArrows",
+      "level": 35,
+      "seconds_per_chain": 14.457650883238637,
+      "fletching_xp_per_chain": 15.6,
+      "full_chain_xp_per_hour": 3884.448480154452,
+      "final_action_xp_per_hour": 12600.0,
+      "batches_per_final_batch": {
+        "MithrilArrows": 1,
+        "MithrilArrowtips": 0.4,
+        "MithrilBar": 0.4,
+        "MithrilOre": 0.4,
+        "Coal": 0.8,
+        "HeadlessArrows": 0.4,
+        "ArrowShaft": 0.2,
+        "NormalTree": 0.2,
+        "GiantChicken": 0.014545454545454545
+      }
+    },
+    {
+      "recipe": "Steel2HCrossbow",
+      "level": 35,
+      "seconds_per_chain": 134.76874684,
+      "fletching_xp_per_chain": 121.0,
+      "full_chain_xp_per_hour": 3232.203387014888,
+      "final_action_xp_per_hour": 27225.0,
+      "batches_per_final_batch": {
+        "Steel2HCrossbow": 1,
+        "WillowTree": 6.0,
+        "SteelCrossbowHead": 2.0,
+        "SteelBar": 6.0,
+        "IronOre": 6.0,
+        "Coal": 6.0,
+        "Bowstring": 1.0,
+        "FlaxBush": 1.0
+      }
+    },
+    {
+      "recipe": "MithrilJavelin",
+      "level": 36,
+      "seconds_per_chain": 17.707456793945312,
+      "fletching_xp_per_chain": 16.0,
+      "full_chain_xp_per_hour": 3252.8668950187753,
+      "final_action_xp_per_hour": 14400.0,
+      "batches_per_final_batch": {
+        "MithrilJavelin": 1,
+        "TeakTree": 1.0,
+        "MithrilJavelinHeads": 0.375,
+        "MithrilBar": 0.375,
+        "MithrilOre": 0.375,
+        "Coal": 0.75
+      }
+    },
+    {
+      "recipe": "MithrilCrossbow",
+      "level": 39,
+      "seconds_per_chain": 95.65965435156251,
+      "fletching_xp_per_chain": 85.0,
+      "full_chain_xp_per_hour": 3198.8407450795034,
+      "final_action_xp_per_hour": 25500.0,
+      "batches_per_final_batch": {
+        "MithrilCrossbow": 1,
+        "TeakTree": 3.0,
+        "MithrilCrossbowHead": 1.0,
+        "MithrilBar": 3.0,
+        "MithrilOre": 3.0,
+        "Coal": 6.0,
+        "Bowstring": 1.0,
+        "FlaxBush": 1.0
+      }
+    },
+    {
+      "recipe": "MithrilSpear",
+      "level": 41,
+      "seconds_per_chain": 77.6596543515625,
+      "fletching_xp_per_chain": 75.0,
+      "full_chain_xp_per_hour": 3476.7087524973986,
+      "final_action_xp_per_hour": 27000.0,
+      "batches_per_final_batch": {
+        "MithrilSpear": 1,
+        "MithrilSpearHead": 1.0,
+        "MithrilBar": 3.0,
+        "MithrilOre": 3.0,
+        "Coal": 6.0,
+        "TeakTree": 1.0
+      }
+    },
+    {
+      "recipe": "Mithril2HCrossbow",
+      "level": 44,
+      "seconds_per_chain": 181.31930870312502,
+      "fletching_xp_per_chain": 193.0,
+      "full_chain_xp_per_hour": 3831.914013843939,
+      "final_action_xp_per_hour": 38600.0,
+      "batches_per_final_batch": {
+        "Mithril2HCrossbow": 1,
+        "TeakTree": 6.0,
+        "MithrilCrossbowHead": 2.0,
+        "MithrilBar": 6.0,
+        "MithrilOre": 6.0,
+        "Coal": 12.0,
+        "Bowstring": 1.0,
+        "FlaxBush": 1.0
+      }
+    },
+    {
+      "recipe": "AdamantArrows",
+      "level": 45,
+      "seconds_per_chain": 17.794232040495718,
+      "fletching_xp_per_chain": 22.599999999999998,
+      "full_chain_xp_per_hour": 4572.268126820124,
+      "final_action_xp_per_hour": 18900.0,
+      "batches_per_final_batch": {
+        "AdamantArrows": 1,
+        "AdamantArrowtips": 0.4,
+        "AdamantiteBar": 0.4,
+        "AdamantiteOre": 0.4,
+        "Coal": 1.6,
+        "HeadlessArrows": 0.4,
+        "ArrowShaft": 0.2,
+        "NormalTree": 0.2,
+        "GiantChicken": 0.014545454545454545
+      }
+    },
+    {
+      "recipe": "MapleBow",
+      "level": 45,
+      "seconds_per_chain": 32.0,
+      "fletching_xp_per_chain": 58.0,
+      "full_chain_xp_per_hour": 6525.0,
+      "final_action_xp_per_hour": 17400.0,
+      "batches_per_final_batch": {
+        "MapleBow": 1,
+        "MapleTree": 2.0,
+        "Bowstring": 1.0,
+        "FlaxBush": 1.0
+      }
+    },
+    {
+      "recipe": "RubyBolts",
+      "level": 45,
+      "seconds_per_chain": 28.59501131974374,
+      "fletching_xp_per_chain": 29.0,
+      "full_chain_xp_per_hour": 3650.986489657931,
+      "final_action_xp_per_hour": 26100.0,
+      "batches_per_final_batch": {
+        "RubyBolts": 1,
+        "Ruby": 1.0,
+        "RubyVein": 1.0,
+        "HeadlessBolts": 0.3,
+        "IronBar": 0.3,
+        "IronOre": 0.3
+      }
+    },
+    {
+      "recipe": "AdamantJavelin",
+      "level": 46,
+      "seconds_per_chain": 22.835501628873825,
+      "fletching_xp_per_chain": 24.0,
+      "full_chain_xp_per_hour": 3783.582309869362,
+      "final_action_xp_per_hour": 21600.0,
+      "batches_per_final_batch": {
+        "AdamantJavelin": 1,
+        "MapleTree": 1.0,
+        "AdamantJavelinHeads": 0.375,
+        "AdamantiteBar": 0.375,
+        "AdamantiteOre": 0.375,
+        "Coal": 1.5
+      }
+    },
+    {
+      "recipe": "MapleBoomerang",
+      "level": 48,
+      "seconds_per_chain": 20.0,
+      "fletching_xp_per_chain": 26.0,
+      "full_chain_xp_per_hour": 4680.0,
+      "final_action_xp_per_hour": 23400.0,
+      "batches_per_final_batch": {
+        "MapleBoomerang": 1,
+        "MapleTree": 2.0
+      }
+    },
+    {
+      "recipe": "AdamantCrossbow",
+      "level": 49,
+      "seconds_per_chain": 130.6840130309906,
+      "fletching_xp_per_chain": 145.0,
+      "full_chain_xp_per_hour": 3994.3676957349953,
+      "final_action_xp_per_hour": 37285.71428571428,
+      "batches_per_final_batch": {
+        "AdamantCrossbow": 1,
+        "MapleTree": 3.0,
+        "AdamantCrossbowHead": 1.0,
+        "AdamantiteBar": 3.0,
+        "AdamantiteOre": 3.0,
+        "Coal": 12.0,
+        "Bowstring": 1.0,
+        "FlaxBush": 1.0
+      }
+    },
+    {
+      "recipe": "AdamantSpear",
+      "level": 51,
+      "seconds_per_chain": 108.6840130309906,
+      "fletching_xp_per_chain": 128.0,
+      "full_chain_xp_per_hour": 4239.813999770193,
+      "final_action_xp_per_hour": 38400.0,
+      "batches_per_final_batch": {
+        "AdamantSpear": 1,
+        "AdamantSpearHead": 1.0,
+        "AdamantiteBar": 3.0,
+        "AdamantiteOre": 3.0,
+        "Coal": 12.0,
+        "MapleTree": 1.0
+      }
+    },
+    {
+      "recipe": "Adamant2HCrossbow",
+      "level": 55,
+      "seconds_per_chain": 261.3680260619812,
+      "fletching_xp_per_chain": 345.0,
+      "full_chain_xp_per_hour": 4751.920189753701,
+      "final_action_xp_per_hour": 62100.0,
+      "batches_per_final_batch": {
+        "Adamant2HCrossbow": 1,
+        "MahoganyTree": 6.0,
+        "AdamantCrossbowHead": 2.0,
+        "AdamantiteBar": 6.0,
+        "AdamantiteOre": 6.0,
+        "Coal": 24.0,
+        "Bowstring": 1.0,
+        "FlaxBush": 1.0
+      }
+    },
+    {
+      "recipe": "RuneArrows",
+      "level": 55,
+      "seconds_per_chain": 21.45507979576364,
+      "fletching_xp_per_chain": 31.599999999999998,
+      "full_chain_xp_per_hour": 5302.240825152381,
+      "final_action_xp_per_hour": 27000.0,
+      "batches_per_final_batch": {
+        "RuneArrows": 1,
+        "RuneArrowtips": 0.4,
+        "RuniteBar": 0.4,
+        "RuniteOre": 0.4,
+        "Coal": 2.4000000000000004,
+        "HeadlessArrows": 0.4,
+        "ArrowShaft": 0.2,
+        "NormalTree": 0.2,
+        "GiantChicken": 0.014545454545454545
+      }
+    },
+    {
+      "recipe": "RuneJavelin",
+      "level": 58,
+      "seconds_per_chain": 28.2675463994375,
+      "fletching_xp_per_chain": 37.0,
+      "full_chain_xp_per_hour": 4712.117497493541,
+      "final_action_xp_per_hour": 33300.0,
+      "batches_per_final_batch": {
+        "RuneJavelin": 1,
+        "MahoganyTree": 1.0,
+        "RuneJavelinHeads": 0.375,
+        "RuniteBar": 0.375,
+        "RuniteOre": 0.375,
+        "Coal": 2.25
+      }
+    },
+    {
+      "recipe": "YewBow",
+      "level": 60,
+      "seconds_per_chain": 46.0,
+      "fletching_xp_per_chain": 118.0,
+      "full_chain_xp_per_hour": 9234.782608695652,
+      "final_action_xp_per_hour": 30342.85714285714,
+      "batches_per_final_batch": {
+        "YewBow": 1,
+        "YewTree": 2.0,
+        "Bowstring": 1.0,
+        "FlaxBush": 1.0
+      }
+    },
+    {
+      "recipe": "RuneCrossbow",
+      "level": 62,
+      "seconds_per_chain": 180.1403711955,
+      "fletching_xp_per_chain": 273.0,
+      "full_chain_xp_per_hour": 5455.745391650169,
+      "final_action_xp_per_hour": 61425.0,
+      "batches_per_final_batch": {
+        "RuneCrossbow": 1,
+        "YewTree": 3.0,
+        "RuneCrossbowHead": 1.0,
+        "RuniteBar": 3.0,
+        "RuniteOre": 3.0,
+        "Coal": 18.0,
+        "Bowstring": 1.0,
+        "FlaxBush": 1.0
+      }
+    },
+    {
+      "recipe": "YewBoomerang",
+      "level": 63,
+      "seconds_per_chain": 32.0,
+      "fletching_xp_per_chain": 54.0,
+      "full_chain_xp_per_hour": 6075.0,
+      "final_action_xp_per_hour": 48600.0,
+      "batches_per_final_batch": {
+        "YewBoomerang": 1,
+        "YewTree": 2.0
+      }
+    },
+    {
+      "recipe": "RuneSpear",
+      "level": 64,
+      "seconds_per_chain": 146.1403711955,
+      "fletching_xp_per_chain": 217.0,
+      "full_chain_xp_per_hour": 5345.545475281063,
+      "final_action_xp_per_hour": 55800.0,
+      "batches_per_final_batch": {
+        "RuneSpear": 1,
+        "RuneSpearHead": 1.0,
+        "RuniteBar": 3.0,
+        "RuniteOre": 3.0,
+        "Coal": 18.0,
+        "YewTree": 1.0
+      }
+    },
+    {
+      "recipe": "DawnsteelArrows",
+      "level": 65,
+      "seconds_per_chain": 24.967576120272938,
+      "fletching_xp_per_chain": 43.6,
+      "full_chain_xp_per_hour": 6286.5533780250735,
+      "final_action_xp_per_hour": 37800.0,
+      "batches_per_final_batch": {
+        "DawnsteelArrows": 1,
+        "DawnsteelArrowtips": 0.4,
+        "DawnsteelBar": 0.4,
+        "DawnsteelOre": 0.4,
+        "Coal": 3.2,
+        "HeadlessArrows": 0.4,
+        "ArrowShaft": 0.2,
+        "NormalTree": 0.2,
+        "GiantChicken": 0.014545454545454545
+      }
+    },
+    {
+      "recipe": "EmeraldBolts",
+      "level": 65,
+      "seconds_per_chain": 33.33471210982432,
+      "fletching_xp_per_chain": 57.0,
+      "full_chain_xp_per_hour": 6155.745378089645,
+      "final_action_xp_per_hour": 51300.0,
+      "batches_per_final_batch": {
+        "EmeraldBolts": 1,
+        "Emerald": 1.0,
+        "EmeraldVein": 1.0,
+        "HeadlessBolts": 0.3,
+        "IronBar": 0.3,
+        "IronOre": 0.3
+      }
+    },
+    {
+      "recipe": "Rune2HCrossbow",
+      "level": 70,
+      "seconds_per_chain": 346.280742391,
+      "fletching_xp_per_chain": 623.0,
+      "full_chain_xp_per_hour": 6476.825666116775,
+      "final_action_xp_per_hour": 101945.45454545454,
+      "batches_per_final_batch": {
+        "Rune2HCrossbow": 1,
+        "YewTree": 6.0,
+        "RuneCrossbowHead": 2.0,
+        "RuniteBar": 6.0,
+        "RuniteOre": 6.0,
+        "Coal": 36.0,
+        "Bowstring": 1.0,
+        "FlaxBush": 1.0
+      }
+    },
+    {
+      "recipe": "DawnsteelJavelin",
+      "level": 73,
+      "seconds_per_chain": 35.56051170366497,
+      "fletching_xp_per_chain": 59.0,
+      "full_chain_xp_per_hour": 5972.91742509176,
+      "final_action_xp_per_hour": 53100.0,
+      "batches_per_final_batch": {
+        "DawnsteelJavelin": 1,
+        "YewTree": 1.0,
+        "DawnsteelJavelinHeads": 0.375,
+        "DawnsteelBar": 0.375,
+        "DawnsteelOre": 0.375,
+        "Coal": 3.0
+      }
+    },
+    {
+      "recipe": "MagicBow",
+      "level": 75,
+      "seconds_per_chain": 60.0,
+      "fletching_xp_per_chain": 182.0,
+      "full_chain_xp_per_hour": 10920.0,
+      "final_action_xp_per_hour": 40950.0,
+      "batches_per_final_batch": {
+        "MagicBow": 1,
+        "MagicTree": 2.0,
+        "Bowstring": 1.0,
+        "FlaxBush": 1.0
+      }
+    },
+    {
+      "recipe": "DawnsteelCrossbow",
+      "level": 77,
+      "seconds_per_chain": 228.48409362931974,
+      "fletching_xp_per_chain": 420.0,
+      "full_chain_xp_per_hour": 6617.528493922151,
+      "final_action_xp_per_hour": 84000.0,
+      "batches_per_final_batch": {
+        "DawnsteelCrossbow": 1,
+        "MagicTree": 3.0,
+        "DawnsteelCrossbowHead": 1.0,
+        "DawnsteelBar": 3.0,
+        "DawnsteelOre": 3.0,
+        "Coal": 24.0,
+        "Bowstring": 1.0,
+        "FlaxBush": 1.0
+      }
+    },
+    {
+      "recipe": "MagicBoomerang",
+      "level": 78,
+      "seconds_per_chain": 44.0,
+      "fletching_xp_per_chain": 84.0,
+      "full_chain_xp_per_hour": 6872.727272727273,
+      "final_action_xp_per_hour": 75600.0,
+      "batches_per_final_batch": {
+        "MagicBoomerang": 1,
+        "MagicTree": 2.0
+      }
+    },
+    {
+      "recipe": "MeteoriteJavelin",
+      "level": 78,
+      "seconds_per_chain": 46.70101242985748,
+      "fletching_xp_per_chain": 69.0,
+      "full_chain_xp_per_hour": 5318.9425041498625,
+      "final_action_xp_per_hour": 41400.0,
+      "batches_per_final_batch": {
+        "MeteoriteJavelin": 1,
+        "MagicTree": 1.0,
+        "MeteoriteJavelinHead": 0.375,
+        "MeteoriteBar": 0.375,
+        "MeteoriteOre": 0.375,
+        "Coal": 3.75
+      }
+    },
+    {
+      "recipe": "DawnsteelSpear",
+      "level": 79,
+      "seconds_per_chain": 182.48409362931974,
+      "fletching_xp_per_chain": 329.0,
+      "full_chain_xp_per_hour": 6490.4287077528725,
+      "final_action_xp_per_hour": 74025.0,
+      "batches_per_final_batch": {
+        "DawnsteelSpear": 1,
+        "DawnsteelSpearHead": 1.0,
+        "DawnsteelBar": 3.0,
+        "DawnsteelOre": 3.0,
+        "Coal": 24.0,
+        "MagicTree": 1.0
+      }
+    }
+  ],
+  "excluded_quest_recipe": {
+    "recipe": "SeaGriffinArrows",
+    "quest_id": "MQ11",
+    "reason": "Quest-specific action and feathers"
+  },
+  "main_route": {
+    "stages": [
+      {
+        "level_start": 51,
+        "level_target": 60,
+        "recipe": "MapleBow",
+        "xp_start": 111943,
+        "xp_target": 273740,
+        "xp_gained": 161820,
+        "xp_after": 273763,
+        "xp_above_target": 23,
+        "final_batches": 2790,
+        "batches_by_action": {
+          "FlaxBush": 2790,
+          "Bowstring": 2790,
+          "MapleBow": 2790,
+          "MapleTree": 5580
+        },
+        "seconds_by_action": {
+          "FlaxBush": 5580.0,
+          "Bowstring": 5580.0,
+          "MapleBow": 33480.0,
+          "MapleTree": 44640.0
+        },
+        "inputs_for_final_craft": {
+          "MapleLog": 5580,
+          "Bowstring": 2790
+        },
+        "seconds": 89280.0,
+        "effective_xp_per_hour": 6525.0
+      },
+      {
+        "level_start": 60,
+        "level_target": 75,
+        "recipe": "YewBow",
+        "xp_start": 273763,
+        "xp_target": 1210418,
+        "xp_gained": 936684,
+        "xp_after": 1210447,
+        "xp_above_target": 29,
+        "final_batches": 7938,
+        "batches_by_action": {
+          "FlaxBush": 7938,
+          "Bowstring": 7938,
+          "YewBow": 7938,
+          "YewTree": 15876
+        },
+        "seconds_by_action": {
+          "FlaxBush": 15876.0,
+          "Bowstring": 15876.0,
+          "YewBow": 111132.0,
+          "YewTree": 222264.0
+        },
+        "inputs_for_final_craft": {
+          "YewLog": 15876,
+          "Bowstring": 7938
+        },
+        "seconds": 365148.0,
+        "effective_xp_per_hour": 9234.782608695652
+      },
+      {
+        "level_start": 75,
+        "level_target": 80,
+        "recipe": "MagicBow",
+        "xp_start": 1210447,
+        "xp_target": 1986065,
+        "xp_gained": 775684,
+        "xp_after": 1986131,
+        "xp_above_target": 66,
+        "final_batches": 4262,
+        "batches_by_action": {
+          "FlaxBush": 4262,
+          "Bowstring": 4262,
+          "MagicBow": 4262,
+          "MagicTree": 8524
+        },
+        "seconds_by_action": {
+          "FlaxBush": 8524.0,
+          "Bowstring": 8524.0,
+          "MagicBow": 68192.0,
+          "MagicTree": 170480.0
+        },
+        "inputs_for_final_craft": {
+          "MagicLog": 8524,
+          "Bowstring": 4262
+        },
+        "seconds": 255720.0,
+        "effective_xp_per_hour": 10920.0
+      }
+    ],
+    "raw_materials": {
+      "Flax": 14990,
+      "MapleLog": 5580,
+      "YewLog": 15876,
+      "MagicLog": 8524
+    },
+    "batches_by_action": {
+      "FlaxBush": 14990,
+      "Bowstring": 14990,
+      "MapleBow": 2790,
+      "MapleTree": 5580,
+      "YewBow": 7938,
+      "YewTree": 15876,
+      "MagicBow": 4262,
+      "MagicTree": 8524
+    },
+    "seconds_by_action": {
+      "FlaxBush": 29980.0,
+      "Bowstring": 29980.0,
+      "MapleBow": 33480.0,
+      "MapleTree": 44640.0,
+      "YewBow": 111132.0,
+      "YewTree": 222264.0,
+      "MagicBow": 68192.0,
+      "MagicTree": 170480.0
+    },
+    "seconds": 710148.0,
+    "fletching_xp_gained": 1874188,
+    "xp_after": 1986131,
+    "xp_above_target": 66
+  },
+  "alternatives": {
+    "bowstring_exchange": {
+      "stages": [
+        {
+          "level_start": 51,
+          "level_target": 60,
+          "recipe": "MapleBow",
+          "xp_start": 111943,
+          "xp_target": 273740,
+          "xp_gained": 161820,
+          "xp_after": 273763,
+          "xp_above_target": 23,
+          "final_batches": 2790,
+          "batches_by_action": {
+            "FlaxBush": 2790,
+            "MapleBow": 2790,
+            "MapleTree": 5580,
+            "BowstringExchange": 2790
+          },
+          "seconds_by_action": {
+            "FlaxBush": 5580.0,
+            "MapleBow": 33480.0,
+            "MapleTree": 44640.0,
+            "BowstringExchange": 0
+          },
+          "inputs_for_final_craft": {
+            "MapleLog": 5580,
+            "Bowstring": 2790
+          },
+          "seconds": 83700.0,
+          "effective_xp_per_hour": 6960.0
+        },
+        {
+          "level_start": 60,
+          "level_target": 75,
+          "recipe": "YewBow",
+          "xp_start": 273763,
+          "xp_target": 1210418,
+          "xp_gained": 936684,
+          "xp_after": 1210447,
+          "xp_above_target": 29,
+          "final_batches": 7938,
+          "batches_by_action": {
+            "FlaxBush": 7938,
+            "YewBow": 7938,
+            "YewTree": 15876,
+            "BowstringExchange": 7938
+          },
+          "seconds_by_action": {
+            "FlaxBush": 15876.0,
+            "YewBow": 111132.0,
+            "YewTree": 222264.0,
+            "BowstringExchange": 0
+          },
+          "inputs_for_final_craft": {
+            "YewLog": 15876,
+            "Bowstring": 7938
+          },
+          "seconds": 349272.0,
+          "effective_xp_per_hour": 9654.545454545454
+        },
+        {
+          "level_start": 75,
+          "level_target": 80,
+          "recipe": "MagicBow",
+          "xp_start": 1210447,
+          "xp_target": 1986065,
+          "xp_gained": 775684,
+          "xp_after": 1986131,
+          "xp_above_target": 66,
+          "final_batches": 4262,
+          "batches_by_action": {
+            "FlaxBush": 4262,
+            "MagicBow": 4262,
+            "MagicTree": 8524,
+            "BowstringExchange": 4262
+          },
+          "seconds_by_action": {
+            "FlaxBush": 8524.0,
+            "MagicBow": 68192.0,
+            "MagicTree": 170480.0,
+            "BowstringExchange": 0
+          },
+          "inputs_for_final_craft": {
+            "MagicLog": 8524,
+            "Bowstring": 4262
+          },
+          "seconds": 247196.0,
+          "effective_xp_per_hour": 11296.551724137931
+        }
+      ],
+      "raw_materials": {
+        "Flax": 14990,
+        "MapleLog": 5580,
+        "YewLog": 15876,
+        "MagicLog": 8524
+      },
+      "batches_by_action": {
+        "FlaxBush": 14990,
+        "MapleBow": 2790,
+        "MapleTree": 5580,
+        "BowstringExchange": 14990,
+        "YewBow": 7938,
+        "YewTree": 15876,
+        "MagicBow": 4262,
+        "MagicTree": 8524
+      },
+      "seconds_by_action": {
+        "FlaxBush": 29980.0,
+        "MapleBow": 33480.0,
+        "MapleTree": 44640.0,
+        "BowstringExchange": 0,
+        "YewBow": 111132.0,
+        "YewTree": 222264.0,
+        "MagicBow": 68192.0,
+        "MagicTree": 170480.0
+      },
+      "seconds": 680168.0,
+      "fletching_xp_gained": 1874188,
+      "xp_after": 1986131,
+      "xp_above_target": 66
+    },
+    "yew_bows_to_80": {
+      "stages": [
+        {
+          "level_start": 51,
+          "level_target": 60,
+          "recipe": "MapleBow",
+          "xp_start": 111943,
+          "xp_target": 273740,
+          "xp_gained": 161820,
+          "xp_after": 273763,
+          "xp_above_target": 23,
+          "final_batches": 2790,
+          "batches_by_action": {
+            "FlaxBush": 2790,
+            "Bowstring": 2790,
+            "MapleBow": 2790,
+            "MapleTree": 5580
+          },
+          "seconds_by_action": {
+            "FlaxBush": 5580.0,
+            "Bowstring": 5580.0,
+            "MapleBow": 33480.0,
+            "MapleTree": 44640.0
+          },
+          "inputs_for_final_craft": {
+            "MapleLog": 5580,
+            "Bowstring": 2790
+          },
+          "seconds": 89280.0,
+          "effective_xp_per_hour": 6525.0
+        },
+        {
+          "level_start": 60,
+          "level_target": 80,
+          "recipe": "YewBow",
+          "xp_start": 273763,
+          "xp_target": 1986065,
+          "xp_gained": 1712416,
+          "xp_after": 1986179,
+          "xp_above_target": 114,
+          "final_batches": 14512,
+          "batches_by_action": {
+            "FlaxBush": 14512,
+            "Bowstring": 14512,
+            "YewBow": 14512,
+            "YewTree": 29024
+          },
+          "seconds_by_action": {
+            "FlaxBush": 29024.0,
+            "Bowstring": 29024.0,
+            "YewBow": 203168.0,
+            "YewTree": 406336.0
+          },
+          "inputs_for_final_craft": {
+            "YewLog": 29024,
+            "Bowstring": 14512
+          },
+          "seconds": 667552.0,
+          "effective_xp_per_hour": 9234.782608695652
+        }
+      ],
+      "raw_materials": {
+        "Flax": 17302,
+        "MapleLog": 5580,
+        "YewLog": 29024
+      },
+      "batches_by_action": {
+        "FlaxBush": 17302,
+        "Bowstring": 17302,
+        "MapleBow": 2790,
+        "MapleTree": 5580,
+        "YewBow": 14512,
+        "YewTree": 29024
+      },
+      "seconds_by_action": {
+        "FlaxBush": 34604.0,
+        "Bowstring": 34604.0,
+        "MapleBow": 33480.0,
+        "MapleTree": 44640.0,
+        "YewBow": 203168.0,
+        "YewTree": 406336.0
+      },
+      "seconds": 756832.0,
+      "fletching_xp_gained": 1874236,
+      "xp_after": 1986179,
+      "xp_above_target": 114
+    },
+    "station_I_paid_from_initial_bows": {
+      "purchase": "FletchingStationI",
+      "additional_skip_step_chance": 0.03,
+      "normal_logs": 50,
+      "price_gp": 2000,
+      "maple_bow_sale_gp": 145,
+      "maple_bows_sold": 14,
+      "gp_from_sales": 2030,
+      "log_collection_seconds": 150.0,
+      "stages": [
+        {
+          "recipe": "MapleBow",
+          "unboosted_final_batches": 14,
+          "boosted_final_batches": 2776,
+          "mean_boosted_craft_seconds": 11.707041191399998,
+          "gross_seconds_saved": 813.2536526736046
+        },
+        {
+          "recipe": "YewBow",
+          "unboosted_final_batches": 0,
+          "boosted_final_batches": 7938,
+          "mean_boosted_craft_seconds": 13.648788764257999,
+          "gross_seconds_saved": 2787.9147893200056
+        },
+        {
+          "recipe": "MagicBow",
+          "unboosted_final_batches": 0,
+          "boosted_final_batches": 4262,
+          "mean_boosted_craft_seconds": 15.590536337072258,
+          "gross_seconds_saved": 1745.1341313980352
+        }
+      ],
+      "gross_seconds_saved": 5346.302573391646,
+      "net_seconds_saved": 5196.302573391646,
+      "expected_route_seconds": 704951.6974266083
+    },
+    "banked_or_faster_supplies": [
+      {
+        "recipe": "Adamant2HCrossbow",
+        "compared_with": "MapleBow",
+        "replaced_input": "AdamantCrossbowHead",
+        "free_input_xp_per_hour": 14785.714285714286,
+        "seconds_per_input_at_break_even": 53.172413793103445
+      },
+      {
+        "recipe": "Rune2HCrossbow",
+        "compared_with": "YewBow",
+        "replaced_input": "RuneCrossbowHead",
+        "free_input_xp_per_hour": 20389.090909090908,
+        "seconds_per_input_at_break_even": 66.4322033898305,
+        "seconds_per_runite_bar_at_break_even": 16.810734463276834,
+        "kelsarin_wastelander_seconds_per_kill_at_break_even": 13.983050847457624
+      },
+      {
+        "recipe": "Rune2HCrossbow",
+        "compared_with": "MagicBow",
+        "replaced_input": "RuneCrossbowHead",
+        "free_input_xp_per_hour": 20389.090909090908,
+        "seconds_per_input_at_break_even": 47.69230769230769,
+        "seconds_per_runite_bar_at_break_even": 10.564102564102564,
+        "kelsarin_wastelander_seconds_per_kill_at_break_even": 8.78714631025167
+      },
+      {
+        "recipe": "DawnsteelCrossbow",
+        "compared_with": "MagicBow",
+        "replaced_input": "DawnsteelCrossbowHead",
+        "free_input_xp_per_hour": 18439.024390243903,
+        "seconds_per_input_at_break_even": 56.46153846153845
+      },
+      {
+        "recipe": "DawnsteelSpear",
+        "compared_with": "MagicBow",
+        "replaced_input": "DawnsteelSpearHead",
+        "free_input_xp_per_hour": 32900.0,
+        "seconds_per_input_at_break_even": 72.46153846153847
+      },
+      {
+        "recipe": "EmeraldBolts",
+        "compared_with": "YewBow",
+        "replaced_input": "UncutEmerald",
+        "free_input_xp_per_hour": 21947.488833528398,
+        "seconds_per_input_at_break_even": 12.870749991050848,
+        "emerald_dragon_seconds_per_kill_at_break_even": 36.42665091806844
+      },
+      {
+        "recipe": "EmeraldBolts",
+        "compared_with": "MagicBow",
+        "replaced_input": "UncutEmerald",
+        "free_input_xp_per_hour": 21947.488833528398,
+        "seconds_per_input_at_break_even": 9.441619799208793,
+        "emerald_dragon_seconds_per_kill_at_break_even": 26.72156546945885
+      }
+    ],
+    "boomerang_effective_log_seconds": [
+      {
+        "bow": "MapleBow",
+        "boomerang": "MapleBoomerang",
+        "seconds_per_string": 4,
+        "seconds_per_log_at_break_even": 2.875
+      },
+      {
+        "bow": "MapleBow",
+        "boomerang": "MapleBoomerang",
+        "seconds_per_string": 2,
+        "seconds_per_log_at_break_even": 2.0625
+      },
+      {
+        "bow": "YewBow",
+        "boomerang": "YewBoomerang",
+        "seconds_per_string": 4,
+        "seconds_per_log_at_break_even": 3.90625
+      },
+      {
+        "bow": "YewBow",
+        "boomerang": "YewBoomerang",
+        "seconds_per_string": 2,
+        "seconds_per_log_at_break_even": 3.0625
+      },
+      {
+        "bow": "MagicBow",
+        "boomerang": "MagicBoomerang",
+        "seconds_per_string": 4,
+        "seconds_per_log_at_break_even": 4.857142857142857
+      },
+      {
+        "bow": "MagicBow",
+        "boomerang": "MagicBoomerang",
+        "seconds_per_string": 2,
+        "seconds_per_log_at_break_even": 4.0
+      }
+    ],
+    "dense_coal_already_unlocked": [
+      {
+        "recipe": "Rune2HCrossbow",
+        "level": 70,
+        "seconds_per_chain": 271.602500071,
+        "fletching_xp_per_chain": 623.0,
+        "full_chain_xp_per_hour": 8257.655947252719,
+        "final_action_xp_per_hour": 101945.45454545454,
+        "batches_per_final_batch": {
+          "Rune2HCrossbow": 1,
+          "YewTree": 6.0,
+          "RuneCrossbowHead": 2.0,
+          "RuniteBar": 6.0,
+          "RuniteOre": 6.0,
+          "DenseCoal": 12.0,
+          "Bowstring": 1.0,
+          "FlaxBush": 1.0
+        }
+      },
+      {
+        "recipe": "DawnsteelCrossbow",
+        "level": 77,
+        "seconds_per_chain": 178.69859874931973,
+        "fletching_xp_per_chain": 420.0,
+        "full_chain_xp_per_hour": 8461.17434933583,
+        "final_action_xp_per_hour": 84000.0,
+        "batches_per_final_batch": {
+          "DawnsteelCrossbow": 1,
+          "MagicTree": 3.0,
+          "DawnsteelCrossbowHead": 1.0,
+          "DawnsteelBar": 3.0,
+          "DawnsteelOre": 3.0,
+          "DenseCoal": 8.0,
+          "Bowstring": 1.0,
+          "FlaxBush": 1.0
+        }
+      },
+      {
+        "recipe": "DawnsteelArrows",
+        "level": 65,
+        "seconds_per_chain": 18.329510136272937,
+        "fletching_xp_per_chain": 43.6,
+        "full_chain_xp_per_hour": 8563.240306645519,
+        "final_action_xp_per_hour": 37800.0,
+        "batches_per_final_batch": {
+          "DawnsteelArrows": 1,
+          "DawnsteelArrowtips": 0.4,
+          "DawnsteelBar": 0.4,
+          "DawnsteelOre": 0.4,
+          "DenseCoal": 1.0666666666666667,
+          "HeadlessArrows": 0.4,
+          "ArrowShaft": 0.2,
+          "NormalTree": 0.2,
+          "GiantChicken": 0.014545454545454545
+        }
+      },
+      {
+        "recipe": "DawnsteelSpear",
+        "level": 79,
+        "seconds_per_chain": 132.69859874931973,
+        "fletching_xp_per_chain": 329.0,
+        "full_chain_xp_per_hour": 8925.489878287593,
+        "final_action_xp_per_hour": 74025.0,
+        "batches_per_final_batch": {
+          "DawnsteelSpear": 1,
+          "DawnsteelSpearHead": 1.0,
+          "DawnsteelBar": 3.0,
+          "DawnsteelOre": 3.0,
+          "DenseCoal": 8.0,
+          "MagicTree": 1.0
+        }
+      }
+    ],
+    "ironsteel_bolt_pack_already_unlocked": [
+      {
+        "recipe": "RubyBolts",
+        "level": 45,
+        "seconds_per_chain": 28.140468458143744,
+        "fletching_xp_per_chain": 29.0,
+        "full_chain_xp_per_hour": 3709.959560740256,
+        "final_action_xp_per_hour": 26100.0,
+        "batches_per_final_batch": {
+          "RubyBolts": 1,
+          "Ruby": 1.0,
+          "RubyVein": 1.0,
+          "HeadlessBoltPack": 0.12,
+          "IronsteelBar": 0.12,
+          "IronOre": 0.36,
+          "Coal": 0.12
+        }
+      },
+      {
+        "recipe": "EmeraldBolts",
+        "level": 65,
+        "seconds_per_chain": 32.88016924822433,
+        "fletching_xp_per_chain": 57.0,
+        "full_chain_xp_per_hour": 6240.843787964433,
+        "final_action_xp_per_hour": 51300.0,
+        "batches_per_final_batch": {
+          "EmeraldBolts": 1,
+          "Emerald": 1.0,
+          "EmeraldVein": 1.0,
+          "HeadlessBoltPack": 0.12,
+          "IronsteelBar": 0.12,
+          "IronOre": 0.36,
+          "Coal": 0.12
+        }
+      }
+    ],
+    "parallel_farming": [
+      {
+        "item": "YewLog",
+        "level": 60,
+        "growth_seconds": 129600.0,
+        "raw_inputs": {
+          "YewTreeSeed": 1
+        },
+        "base_yield_per_plot": 250,
+        "cutting_seconds_displaced_per_plot": 3500.0
+      },
+      {
+        "item": "MagicLog",
+        "level": 75,
+        "growth_seconds": 172800.0,
+        "raw_inputs": {
+          "MagicTreeSeed": 1
+        },
+        "base_yield_per_plot": 250,
+        "cutting_seconds_displaced_per_plot": 5000.0
+      }
+    ],
+    "base_thieving_supply_checks": [
+      {
+        "target": "Craftsman",
+        "level": 17,
+        "item": "Bowstring",
+        "base_successful_stage_seconds": 3.0,
+        "drop_chance_per_successful_stage": 0.015,
+        "expected_items_per_successful_stage": 0.11249999999999999,
+        "items_per_hour_at_100_percent_success": 134.99999999999997
+      },
+      {
+        "target": "BanditWoodcutter",
+        "level": 50,
+        "item": "YewLog",
+        "base_successful_stage_seconds": 3.0,
+        "drop_chance_per_successful_stage": 0.00545,
+        "expected_items_per_successful_stage": 0.068125,
+        "items_per_hour_at_100_percent_success": 81.75000000000001
+      },
+      {
+        "target": "Carpenter",
+        "level": 72,
+        "item": "MagicLog",
+        "base_successful_stage_seconds": 3.0,
+        "drop_chance_per_successful_stage": 0.0075,
+        "expected_items_per_successful_stage": 0.0225,
+        "items_per_hour_at_100_percent_success": 27.0
+      }
+    ],
+    "combat_mean_items_per_kill": [
+      {
+        "enemy": "GiantChicken",
+        "item": "Feathers",
+        "expected_quantity": 27.5
+      },
+      {
+        "enemy": "EmeraldDragon",
+        "item": "UncutEmerald",
+        "expected_quantity": 2.8301886792452833
+      },
+      {
+        "enemy": "KelsarinWastelander",
+        "item": "RuniteBar",
+        "expected_quantity": 0.8317929759704251
+      }
+    ]
+  }
+}

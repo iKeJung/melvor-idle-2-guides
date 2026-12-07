@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "id": "fletching-51-80",
+  "game": "Melvor Idle 2",
+  "skill": "Fletching",
+  "slug": "fletching",
+  "level_start": 51,
+  "level_end": 80,
+  "title": "Fletching from level 51 to 80",
+  "summary": "Make Maple, Yew, and Magic Bows in about 197 h 16 min at base rates, including logs and Bowstrings. Compare banked components and the Bowstring exchange.",
+  "updated_on": "2026-12-06",
+  "status": "reference",
+  "artifact": "guide.html",
+  "calculations": "calculations.json",
+  "tags": [
+    "gathering included",
+    "base rates",
+    "bows",
+    "no starting stock"
+  ]
+}
