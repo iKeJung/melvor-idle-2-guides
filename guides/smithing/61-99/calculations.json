@@ -23,7 +23,7 @@
     "Start by selling two Runite Ore to buy sand. Sell lanterns in lots to buy more sand. Fund upgrade fees with route sales, then mine and sell extra Dragonite Ore for any shortfall. Interaction time is excluded.",
     "Choose by steady-state full-chain XP/h, then round to whole batches and carry leftover XP and intermediate items. Upgrade rates use mean preservation and doubling. Expected resource needs can be fractional.",
     "Star Forge requires Iridan Major 2. Meteorite Ore and Golden Stardust need the respective Sightings Logs. Repair kit comparisons grant raw string ingredients for free and include string crafting time.",
-    "Core rates are hypothetical sustainable kills per hour including combat downtime and consumable gathering. Core scenarios count Coal and ores from the same kills once, omit other loot and start burning Blessed Iron Cores at level 82.",
+    "Core rates are hypothetical sustainable kills per hour including combat downtime and consumable gathering. Access to Blackstone Golems in Blackstone Basin requires Slayer 50 and the Copper Slayer Permit. Core scenarios count Coal and ores from the same kills once, omit other loot and start burning Blessed Iron Cores at Firemaking and Smithing 82.",
     "Upgrade scenarios credit XP for the bars used to buy upgrades. Other tool equipment, mastery bonuses, Astrology, incidental drops and potion supply are excluded unless explicitly modeled."
   ],
   "experience_thresholds": {
@@ -130,6 +130,13 @@
       "accessed_on": "2026-12-08",
       "steam_build": null,
       "note": "Guaranteed iron cores, other drops and the Dense Cave map."
+    },
+    {
+      "title": "Blackstone Basin",
+      "url": "https://melvor2wiki.github.io/combatarea-blackstone-basin/",
+      "accessed_on": "2026-12-08",
+      "steam_build": null,
+      "note": "Slayer level and permit required to fight Blackstone Golems in the basin."
     },
     {
       "title": "Agility courses",
@@ -5505,6 +5512,53 @@
     "coal_switch_items_per_hour_at_base_ore_rates": 1471.6098454973026,
     "dense_cave_trail_seconds_per_clear": 103.0,
     "dense_cave_trail_clears": 50,
+    "dense_cave_trail_requirements": [
+      {
+        "Type": "MelvorBase:Level",
+        "Data": {
+          "Component": {
+            "Entity": "MelvorBase:Agility",
+            "Component": "Experience"
+          },
+          "Level": 80,
+          "IsOr": false
+        }
+      },
+      {
+        "Type": "MelvorBase:ItemStatistic",
+        "Data": {
+          "Value": 1,
+          "Statistic": "MelvorBase:BankItemFound",
+          "Item": "MelvorBase:MapToDenseCave",
+          "IsOr": false
+        }
+      }
+    ],
+    "blackstone_basin_requirements": [
+      {
+        "Type": "MelvorBase:Level",
+        "Data": {
+          "Component": {
+            "Entity": "MelvorBase:Slayer",
+            "Component": "Experience"
+          },
+          "Level": 50,
+          "IsOr": false
+        }
+      },
+      {
+        "Type": "MelvorBase:ShopPurchase",
+        "Data": {
+          "Component": {
+            "Entity": "MelvorBase:Shop",
+            "Component": "Shop"
+          },
+          "ShopPurchase": "MelvorBase:CopperSlayerPermit",
+          "Amount": 1,
+          "IsOr": false
+        }
+      }
+    ],
     "dense_cave_map_base_expected_kills": 3001.0,
     "dense_cave_expected_payback_kills_per_hour": 29.457733721043777,
     "golem_drops": {
