@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A gathering-inclusive route using Fishing and Slow potions, with seed, crop, vial, and combat supply costs.">
+  <title>Herblore 1–60 · Melvor Idle 2</title>
+  <link rel="stylesheet" href="../../assets/guide.css">
+  <script src="../../assets/guide.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-content">Skip to guide content</a>
+<header class="guide-cover">
+  <div class="guide-wrap">
+    <div class="guide-masthead">
+      <span class="guide-wordmark">Melvor Idle 2</span>
+      <a href="../../index.html">Route library</a>
+    </div>
+    <div class="guide-heading">
+      <div>
+        <h1>Herblore from level 1 to 60</h1>
+        <p class="guide-lead"><strong>Start with Fishing, Runecrafting, and Slow potions. Switch to Fishing Potion P2-A at 30 and add Slow Potion P2-A at 55.</strong></p>
+        <p class="guide-context">Start at 0 XP, 0 GP, and empty ingredient stock. This route assumes Fishing 55 for Sea Edge and four herb plots bought during the run. Start growing herbs while gathering the other ingredients.</p>
+      </div>
+      <dl class="guide-facts">
+        <div><dt>Elapsed with gathering and growth</dt><dd>≈ 68 h 43 min</dd></div>
+        <div><dt>Brewing time</dt><dd>≈ 17 h 48 min</dd></div>
+        <div><dt>Level 60 threshold</dt><dd>273,740 XP</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+<main class="guide-wrap guide-layout">
+  <aside class="guide-sidebar">
+    <p id="guide-contents">On this page</p>
+    <nav aria-labelledby="guide-contents">
+      <a class="guide-primary" href="#route">Recommended route</a>
+      <details class="guide-jump" open>
+        <summary>More sections and files</summary>
+        <div class="guide-secondary">
+          <a href="#materials">Materials by stage</a>
+          <a href="#supplies">Seeds, plots, and other supplies</a>
+          <a href="#alternatives">Alternatives</a>
+          <a href="#adjustments">Stock and bonuses</a>
+          <a href="#method">Worked calculation</a>
+          <a href="#sources">Sources</a>
+        </div>
+        <div class="guide-resources">
+          <a href="calculations.json">Calculations JSON</a>
+          <button class="print-button" type="button" hidden>Print / save as PDF</button>
+        </div>
+      </details>
+    </nav>
+  </aside>
+  <article class="guide-article" id="guide-content" tabindex="-1">
+    <section id="route">
+      <h2>Recommended route</h2>
+      <div class="table-wrap table-wrap--wide" role="region" aria-label="Recommended Herblore route by level" tabindex="0"><table>
+        <thead><tr><th scope="col">Level</th><th scope="col">Potion</th><th scope="col" class="num">Bottling ticks</th><th scope="col" class="num">XP at switch</th><th scope="col" class="num">Effective XP/h</th><th scope="col" class="num">Active time</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1 → 15</th><td>Fishing Potion P1-A</td><td class="num">345</td><td class="num">2,415</td><td class="num">1,509</td><td class="num">1 h 36 min</td></tr>
+          <tr><th scope="row">15 → 25</th><td>Runecrafting Potion P1-A</td><td class="num">776</td><td class="num">7,847</td><td class="num">1,678</td><td class="num">3 h 14 min</td></tr>
+          <tr><th scope="row">25 → 30</th><td>Slow Potion P1-A</td><td class="num">502</td><td class="num">13,369</td><td class="num">2,601</td><td class="num">2 h 07 min</td></tr>
+          <tr><th scope="row">30 → 55</th><td>Fishing Potion P2-A</td><td class="num">5,109</td><td class="num">166,639</td><td class="num">4,102</td><td class="num">37 h 22 min</td></tr>
+          <tr><th scope="row">55 → 56</th><td>Slow Potion P2-A</td><td class="num">775</td><td class="num">192,989</td><td class="num">6,079</td><td class="num">4 h 20 min</td></tr>
+          <tr><th scope="row">56 → 60</th><td>Fishing Potion P2-A</td><td class="num">2,692</td><td class="num">273,749</td><td class="num">4,099</td><td class="num">19 h 42 min</td></tr>
+        </tbody>
+      </table></div>
+      <p>At 55, run Slow Potion P2-A for <strong>775 bottling ticks</strong>, then switch back to Fishing Potion P2-A at <strong>192,989 XP</strong>. With four plots, this uses the early Mantalyme harvests and leaves enough plots devoted to the faster-growing Penril.</p>
+      <p class="small">Stage rates include allocated seed gathering, shopping inputs, mining, combat, and processing. The elapsed total includes about 21 min of uncovered crop wait in the modeled schedule and averages 3,984 XP/h. Actual harvest check-ins, drop luck, and gathering speeds change that total.</p>
+    </section>
+    <section id="materials">
+      <h2>Materials by stage</h2>
+      <div class="table-wrap" role="region" aria-label="Herblore potion output and materials by stage" tabindex="0"><table>
+        <thead><tr><th scope="col">Potion</th><th scope="col" class="num">Finished potions</th><th scope="col">Materials for this step</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Fishing Potion P1-A</th><td class="num">1,035</td><td>345 Pack of Vials, 345 Penril Herb, 345 Seaweed</td></tr>
+          <tr><th scope="row">Runecrafting Potion P1-A</th><td class="num">7,760</td><td>776 Pack of Vials, 776 Sourweed Herb, 776 Mind Rune</td></tr>
+          <tr><th scope="row">Slow Potion P1-A</th><td class="num">10,040</td><td>502 Pack of Vials, 502 Mantalyme Herb, 502 Slime</td></tr>
+          <tr><th scope="row">Fishing Potion P2-A</th><td class="num">20,436</td><td>5,109 Pack of Vials, 5,109 Penril Herb, 10,218 Seaweed, 5,109 Attuned Essence</td></tr>
+          <tr><th scope="row">Slow Potion P2-A</th><td class="num">19,375</td><td>775 Pack of Vials, 775 Mantalyme Herb, 1,550 Slime, 775 Crushed Bone</td></tr>
+          <tr><th scope="row">Fishing Potion P2-A</th><td class="num">10,768</td><td>2,692 Pack of Vials, 2,692 Penril Herb, 5,384 Seaweed, 2,692 Attuned Essence</td></tr>
+        </tbody>
+      </table></div>
+      <p>Each tick uses one Pack of Vials. For an exact switch, set a stop goal if available or brew with just the listed amount of a limiting ingredient. Carry the XP surplus to the next step.</p>
+      <p>Fishing Potion P2-A requires level 30 and <strong>250 Fishing Potion P1-A produced in Herblore</strong>. Slow Potion P2-A requires level 55 and <strong>2,500 Slow Potion P1-A produced in Herblore</strong>. The route has produced 1,035 and 10,040 respectively by those unlocks. The requirements track production, so you can use or sell the earlier potions.</p>
+    </section>
+    <section id="supplies">
+      <h2>Seeds, plots, and other supplies</h2>
+      <p>Unlock Herblore at Woodcutting 5, Crafting 10, and Farming 5 by harvesting Penril yourself. The supply route uses Farming 30 for the fourth plot, Thieving 38 for the Herbalist, Fishing 55 for Sea Edge, Mining 42 for Attuned Essence, Smithing 2 for Molten Glass, and Beastcrafting 20 for Crushed Bone. Beastcrafting opens at Hunting 15 after you trap a Bushland Rabbit. If Runecrafting is still locked, kill five Mind Golbins after reaching Mining 8 and Crafting 5. Save their Bones.</p>
+      <h3>Start the herb plots while thieving</h3>
+      <p>Pickpocket the <strong>Herbalist at Farmers Market</strong> for all three seeds, Packs of Vials, and GP from the same session. At the assumed <strong>300 successful rolls per hour</strong>, plan on about 4,556 successful rolls or 15 h 11 min. Use the seed totals below as stop targets. The Penril quota sets the modeled duration.</p>
+      <div class="table-wrap" role="region" aria-label="Herb farming quantities" tabindex="0"><table>
+        <thead><tr><th scope="col">Herb</th><th scope="col" class="num">Harvests</th><th scope="col" class="num">Seeds</th><th scope="col" class="num">Growth per harvest</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Penril Herb</th><td class="num">82</td><td class="num">164</td><td class="num">2 h 00 min</td></tr>
+          <tr><th scope="row">Sourweed Herb</th><td class="num">8</td><td class="num">16</td><td class="num">3 h 00 min</td></tr>
+          <tr><th scope="row">Mantalyme Herb</th><td class="num">13</td><td class="num">26</td><td class="num">4 h 00 min</td></tr>
+        </tbody>
+      </table></div>
+      <p>Buy Herb 1, 2, and 3 as your cumulative plot budget reaches 4,000, 14,000, and 74,000 GP. Start each plot as soon as you have its first seeds. Buy Herb 4 once fish sales bring the cumulative plot budget to 224,000 GP. Keep a separate 3,770 GP budget for buying sand.</p>
+      <details>
+        <summary>Four-plot planting order</summary>
+        <p>Each number is one 100-herb harvest. Finish the listed harvests of each crop before moving to the next crop in that plot. The estimate assumes you harvest and replant promptly.</p>
+        <div class="table-wrap" role="region" aria-label="Planting order in each herb plot" tabindex="0"><table>
+        <thead><tr><th scope="col">Plot</th><th scope="col">Planting order</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Herb 1</th><td>2 Penril → 3 Sourweed → 2 Mantalyme → 13 Penril → 2 Mantalyme → 6 Penril</td></tr>
+          <tr><th scope="row">Herb 2</th><td>2 Penril → 3 Sourweed → 2 Mantalyme → 12 Penril → 2 Mantalyme → 6 Penril</td></tr>
+          <tr><th scope="row">Herb 3</th><td>2 Sourweed → 2 Mantalyme → 12 Penril → 2 Mantalyme → 7 Penril</td></tr>
+          <tr><th scope="row">Herb 4</th><td>14 Penril → 1 Mantalyme → 8 Penril</td></tr>
+        </tbody>
+      </table></div>
+      </details>
+      <h3>Gather and process during growth</h3>
+      <ul>
+        <li><strong>Seaweed and GP.</strong> Fish Sea Edge at Lemvor Pier until you have 160 Seaweed Clumps. They open into 16,000 Seaweed, enough for the 15,947 required. At 3% per cast and 14 s per cast on average, fishing takes about 20 h 45 min. Sell Raw Sea Bream from those casts for 84 GP each. At expected Herbalist drops and zero starting GP, 1,155 Raw Sea Bream cover the remaining plot and sand costs. Use your actual GP balance to decide how many to sell.</li>
+        <li><strong>Packs of Vials.</strong> You need 10,199 packs in total. With the expected 2,665 from the Herbalist, craft 7,540 more from 754 Molten Glass. Smelt one glass per Bucket of Sand in 2.5 s and craft 20 Packs of Vials from two glass in 4 s. Count your actual vial drops, round the shortfall up to batches of 20, then buy the required Buckets of Sand for 5 GP each under Items &amp; Materials.</li>
+        <li><strong>Runes and essence.</strong> Mine 776 Rune Essence and craft 776 Mind Runes. Subtract any Mind Runes dropped by the Mind Golbins used to unlock Runecrafting. Mine 7,801 Attuned Essence separately. The two chains together take about 11 h 42 min with base mining and no rune drops credited.</li>
+        <li><strong>Slime and bones.</strong> Fight Green Slime in Slime Forest for 2,052 Slime. At 3.5 Slime per kill on average, budget about 587 kills. Gather 155 Bones from Golbins in Golbin Forest, including any Mind Golbin Bones. Make 155 Crushed Bone batches at five per batch. The reference uses 9 s per Green Slime and 6 s per Golbin, including respawn and supplies.</li>
+      </ul>
+    </section>
+    <section id="alternatives">
+      <h2>Alternatives</h2>
+      <div class="table-wrap" role="region" aria-label="Herblore route scenarios" tabindex="0"><table>
+        <thead><tr><th scope="col">Scenario</th><th scope="col">What changes</th><th scope="col" class="num">Active time</th><th scope="col" class="num">Elapsed</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Four plots, Fishing P2-A to 60</th><td>Keep the same route to 55, then finish with Fishing Potion P2-A. Skips Crushed Bone.</td><td class="num">73 h 01 min</td><td class="num">73 h 01 min</td></tr>
+          <tr><th scope="row">Four plots, Slow P2-A at 55</th><td>Use Slow Potion P2-A for the entire final stretch. Extra Mantalyme growth blocks the route in this scenario.</td><td class="num">54 h 22 min</td><td class="num">78 h 44 min</td></tr>
+          <tr><th scope="row">Five plots already owned</th><td>At 55, use 2,800 Slow Potion P2-A ticks, then return to Fishing Potion P2-A. Five plots require Farming 40 and cost 574,000 GP in total.</td><td class="num">56 h 26 min</td><td class="num">56 h 58 min</td></tr>
+          <tr><th scope="row">Six plots already owned</th><td>At 55, use 3,151 Slow Potion P2-A ticks. Six plots require Farming 50 and cost 1,374,000 GP in total.</td><td class="num">54 h 22 min</td><td class="num">54 h 22 min</td></tr>
+          <tr><th scope="row">Dock Waters instead of Sea Edge</th><td>Same potions. Fishing 18 supplies the clumps at a 0.7% base chance.</td><td class="num">117 h 28 min</td><td class="num">117 h 28 min</td></tr>
+          <tr><th scope="row">No Seaweed or Attuned Essence</th><td>Woodcutting P1-A to 15, Runecrafting P1-A to 25, Slow P1-A to 35, Prayer P1-A to 55, then Slow P2-A. Requires 12,487 Mantalyme Herb before bonuses.</td><td class="num">63 h 00 min</td><td class="num">146 h 06 min</td></tr>
+          <tr><th scope="row">Slower Herbalist</th><td>Same route and plots at 200 sustainable successful rolls/h.</td><td class="num">75 h 57 min</td><td class="num">75 h 57 min</td></tr>
+          <tr><th scope="row">Faster Herbalist</th><td>Same route and plots at 450 sustainable successful rolls/h.</td><td class="num">63 h 18 min</td><td class="num">66 h 12 min</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><strong>Levels 1–15.</strong> With scarce Seaweed, 804 Woodcutting Potion P1-A ticks reach 15. Gather Sticks from Ambervine Bush at Woodcutting 20, averaging one Stick per two one-second hits. Mining Potion P1-A gives the same XP and takes longer at base Clay mining rates. Brew at least 84 Fishing Potion P1-A ticks before level 30 if you plan to unlock either Fishing P2 variant.</li>
+        <li><strong>Levels 15–30.</strong> With Sourweed on hand, Illness Cure Potion P1-A beats Runecrafting Potion P1-A if Honey costs under 2.87 s per unit, including the cost of feeding Ranching Bees if applicable. Bees produce Honey and Beeswax in the same hourly cycle. Use Resilience P1-A at 25 if two Poisonous Stems cost less than one Slime. If you plan to use either Slow P2 variant, first make at least 2,500 Slow Potion P1-A to meet its quota. At base output this takes 125 bottling ticks. Bog Bloomer's Toxic Bog route requires Slayer 25 and the Copper Slayer Permit.</li>
+        <li><strong>Levels 30–45.</strong> Fishing Potion P2-B is a Seaweed substitute when you have Mantalyme and Raw Mackerel. With herbs banked and other inputs gathered at base rates, P2-A gives about 4,948 XP/h and P2-B about 3,324 XP/h. Prayer Potion P1-A at 35 is faster than P2-A in that same comparison if your Bones take under 9.65 s each. Plant enough Mantalyme before committing to Prayer, since base Mantalyme takes four hours per crop.</li>
+        <li><strong>Level 45 onward.</strong> Melee Potion P2-B can reach about 8,253 XP/h with Nomel banked, a 12 s Bug Swarm cycle, and the 1,000 Melee P1-A production quota cleared. Farming Potion P2-A can reach about 7,554 XP/h with Sourweed and Lettuce banked, after making 20 Farming P1-A. Growing all the Lettuce adds separate allotment time. Ward Breaker P1-A is another option with stock from Nightreed allotments and a Nomel supply.</li>
+        <li><strong>Level 55 onward.</strong> Slow Potion P2-B uses Oxilyme, Spider Silk, and Crushed Bone and shares P2-A's Slow P1-A quota. Use it when those ingredients are already available. Resilience P2-B is another high-rate option with Oxilyme and Poisonous Glands after producing 800 Resilience P1-A.</li>
+      </ul>
+    </section>
+    <section id="adjustments">
+      <h2>Stock and bonuses</h2>
+      <ul>
+        <li><strong>Use existing ingredients first.</strong> Subtract banked items from each supply target. Count Seaweed Clumps as 100 Seaweed each and banked Vials as one tick each. Recalculate each switch using current XP. Account for whole ticks and keep any XP surplus.</li>
+        <li><strong>Plan from the harvest yield shown in your game.</strong> Divide remaining herb demand by effective yield and round up to whole plantings. Farming Potion P1-A grants +10% product quantity, and P2-A grants +25%, while charges last. Include the potion inputs if you brew them solely for this route.</li>
+        <li><strong>Check the phase affected by each upgrade.</strong> Heating I costs 20,000 GP at Herblore 15 and Firemaking 15 and cuts normal skilling potion heating by 10%. It removes 3.5 s from each 70 s Fishing P2-A cycle, saving about 46 minutes of brewing across this route before any overlapping crop waits. Deduct that saving only after funding the upgrade. Preparation I can save ingredients. Doubling and product quantity help unlock P2 faster through output quotas.</li>
+        <li><strong>Equip Mortar and Pestle if it drops.</strong> The Herbalist drop grants +2% Herblore XP, +3% doubling chance, and 1% shorter preparing. Recalculate bottling counts with the observed XP per tick and check your actual production totals.</li>
+        <li><strong>Exchange or craft vials.</strong> Cedric's Crafting Counter exchanges two Molten Glass for 20 Packs of Vials after Skilled Crafter. The exchange saves 4 s of Crafting per batch. Retain the cost of obtaining the glass.</li>
+      </ul>
+    </section>
+    <section id="method">
+      <h2>Worked calculation</h2>
+      <p>Fishing Potion P2-A spends <strong>10.5 s preparing, 35 s heating, and 19.5 s stirring</strong>. Then ten 0.5 s bottling ticks complete a full 70 s cycle. <strong>Each bottling tick</strong> rolls preservation for one recipe's ingredients and gives 30 XP and four potions on success. A full cycle therefore consumes ten Packs of Vials, ten Penril, twenty Seaweed, and ten Attuned Essence at base rates. It gives 300 XP and 40 potions.</p>
+      <p>At 30 the reference has 13,369 XP. Level 55 needs 166,634 XP. Round (166,634 − 13,369) ÷ 30 up to <strong>5,109 ticks</strong>. Start 511 cycles and use nine bottling ticks in the last cycle. Brewing alone takes 511 × 65 + 5,109 × 0.5 = <strong>35,769.5 s</strong>. Allocating the shared supply time to this stage gives about <strong>4,102 effective XP/h</strong>.</p>
+      <p>Effective XP/h divides the XP awarded by the time spent brewing and acquiring inputs, multiplied by 3,600. Farming runs in parallel. The elapsed schedule adds only the growth that blocks brewing. It allocates the single Herbalist session by crop plot-hours and the vial processing by packs consumed. GP, extra seeds, and dropped vials from pickpocketing share the same time. Fishing covers both clump and fish supply with one action.</p>
+      <p>The installed Thieving formulas give around 336 successful rolls/h at level 38 before food or other downtime. The 300/h reference is a sustainable throughput assumption. Combat cycles are scenarios. Timings assume continuous active game actions and prompt plot interactions.</p>
+    </section>
+    <section id="sources">
+      <h2>Sources</h2>
+      <p>Checked on 7 December 2026 against the installed Windows Early Access package and action logic for <strong>0.11.8-alpha, Steam build 27079290</strong>. The installed action confirms the ingredient and XP award at each bottling tick. The community training calculator uses one recipe XP award with the full ten-tick cycle, so it displays lower brewing rates. Community datasets without a build label are cross-checks for the installed inputs.</p>
+      <ul>
+        <li>Public build and release channel. <a href="https://steamdb.info/app/3218350/depots/#branches">SteamDB public branch</a></li>
+        <li>Release notes and the new Blessed Core glass sources. <a href="https://news.melvoridle.com/game-update-v0-11-8-alpha/">Official v0.11.8-alpha patch notes</a></li>
+        <li>Recipe inputs, output fields, phases, quotas, and equipment. <a href="https://melvor2wiki.github.io/skill-herblore/">Herblore recipes and equipment</a></li>
+        <li>Uses one recipe XP award per ten-tick cycle. The installed action awards recipe XP on each successful bottling tick. <a href="https://melvor2wiki.github.io/training-herblore/">Herblore training calculator</a></li>
+        <li>Cumulative thresholds through level 60, cross-checked against the installed curve. <a href="https://melvor2.com/xp-table/">Melvor 2 XP table</a></li>
+        <li>Herb plot costs, growing times, quantities, and alternative crops. <a href="https://melvor2wiki.github.io/skill-farming/">Farming plots and crops</a></li>
+        <li>Herbalist seeds, vial and GP drops, and target requirements. <a href="https://melvor2wiki.github.io/skill-thieving/">Thieving targets and drops</a></li>
+        <li>Sea Edge and Dock Waters cast lengths and catches. <a href="https://melvor2wiki.github.io/skill-fishing/">Fishing locations and catches</a></li>
+        <li>Clump chances and guaranteed Seaweed yield. <a href="https://melvor2wiki.github.io/item-seaweed-clump/">Seaweed Clump</a></li>
+        <li>5 GP shop price and the Smithing recipe. <a href="https://melvor2wiki.github.io/item-bucket-of-sand/">Bucket of Sand</a></li>
+        <li>Crafting batch and rank-gated exchange. <a href="https://melvor2wiki.github.io/item-pack-of-vials/">Pack of Vials</a></li>
+        <li>Mind Rune material chain. <a href="https://melvor2wiki.github.io/item-mind-rune/">Mind Rune</a></li>
+        <li>Mining level and alternate sources. <a href="https://melvor2wiki.github.io/item-attuned-essence/">Attuned Essence</a></li>
+        <li>Guaranteed Bone in Golbin Forest. <a href="https://melvor2wiki.github.io/enemy-golbin/">Golbin</a></li>
+        <li>Guaranteed Slime ×2–5 in Slime Forest. <a href="https://melvor2wiki.github.io/enemy-green-slime/">Green Slime</a></li>
+        <li>Skill unlock and bone processing. <a href="https://melvor2wiki.github.io/skill-beastcrafting/">Beastcrafting</a></li>
+        <li>Combat and passive Ranching supply. <a href="https://melvor2wiki.github.io/item-honey/">Honey</a></li>
+        <li>Guaranteed Bug Dust for Melee Potion P2-B. <a href="https://melvor2wiki.github.io/enemy-bug-swarm/">Bug Swarm</a></li>
+        <li>Herbalist rare drop and its bonuses. <a href="https://melvor2wiki.github.io/item-mortar-and-pestle/">Mortar and Pestle</a></li>
+      </ul>
+    </section>
+  </article>
+</main>
+</body>
+</html>
