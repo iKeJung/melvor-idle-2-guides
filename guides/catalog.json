@@ -34,7 +34,7 @@
       "level_end": 60,
       "title": "Cooking from level 1 to 60",
       "summary": "A fish-based leveling route with gathering time, failed cooks, Cookstation costs and ingredient alternatives.",
-      "updated_on": "2026-12-07",
+      "updated_on": "2026-12-08",
       "status": "reference",
       "artifact": "cooking/1-60/guide.html",
       "calculations": "cooking/1-60/calculations.json",

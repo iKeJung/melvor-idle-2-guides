@@ -1078,6 +1078,8 @@
       "ore": {
         "CopperOre": 25
       },
+      "mining_level": 5,
+      "smithing_level": 5,
       "smelting_seconds": 62.5,
       "mining_seconds": 94.9875,
       "funding_casts": 26.666666666666664,
@@ -1097,6 +1099,8 @@
       "ore": {
         "IronOre": 50
       },
+      "mining_level": 10,
+      "smithing_level": 10,
       "smelting_seconds": 125.0,
       "mining_seconds": 233.264832,
       "funding_casts": 198.88888888888889,
@@ -1118,6 +1122,8 @@
         "IronOre": 100,
         "Coal": 100
       },
+      "mining_level": 25,
+      "smithing_level": 25,
       "smelting_seconds": 250.0,
       "mining_seconds": 829.479114,
       "funding_casts": 662.2222222222222,
@@ -1138,6 +1144,8 @@
         "MithrilOre": 150,
         "Coal": 300
       },
+      "mining_level": 35,
+      "smithing_level": 35,
       "smelting_seconds": 375.0,
       "mining_seconds": 2107.9827175781247,
       "funding_casts": 1323.3333333333333,
@@ -1159,6 +1167,8 @@
         "AdamantiteOre": 200,
         "Coal": 800
       },
+      "mining_level": 45,
+      "smithing_level": 45,
       "smelting_seconds": 500.0,
       "mining_seconds": 4478.93420206604,
       "funding_casts": 3307.777777777778,
@@ -1180,6 +1190,8 @@
         "RuniteOre": 350,
         "Coal": 2100
       },
+      "mining_level": 55,
+      "smithing_level": 55,
       "smelting_seconds": 875.0,
       "mining_seconds": 11041.376639475,
       "funding_casts": 6614.444444444444,
@@ -4049,6 +4061,8 @@
         "ore": {
           "CopperOre": 25
         },
+        "mining_level": 5,
+        "smithing_level": 5,
         "smelting_seconds": 62.5,
         "mining_seconds": 94.9875,
         "funding_casts": 18.88888888888889,
@@ -4074,6 +4088,8 @@
         "ore": {
           "IronOre": 50
         },
+        "mining_level": 10,
+        "smithing_level": 10,
         "smelting_seconds": 125.0,
         "mining_seconds": 233.264832,
         "funding_casts": 178.88888888888889,
@@ -4102,6 +4118,8 @@
           "IronOre": 100,
           "Coal": 100
         },
+        "mining_level": 25,
+        "smithing_level": 25,
         "smelting_seconds": 250.0,
         "mining_seconds": 829.479114,
         "funding_casts": 411.1111111111111,
@@ -4132,6 +4150,8 @@
           "MithrilOre": 150,
           "Coal": 300
         },
+        "mining_level": 35,
+        "smithing_level": 35,
         "smelting_seconds": 375.0,
         "mining_seconds": 2107.9827175781247,
         "funding_casts": 696.6666666666666,
@@ -4411,6 +4431,8 @@
           "ore": {
             "CopperOre": 25
           },
+          "mining_level": 5,
+          "smithing_level": 5,
           "smelting_seconds": 62.5,
           "mining_seconds": 94.9875,
           "funding_casts": 50.0,
@@ -4436,6 +4458,8 @@
           "ore": {
             "IronOre": 50
           },
+          "mining_level": 10,
+          "smithing_level": 10,
           "smelting_seconds": 125.0,
           "mining_seconds": 233.264832,
           "funding_casts": 483.0,
@@ -4464,6 +4488,8 @@
             "IronOre": 100,
             "Coal": 100
           },
+          "mining_level": 25,
+          "smithing_level": 25,
           "smelting_seconds": 250.0,
           "mining_seconds": 829.479114,
           "funding_casts": 1109.0,
@@ -4494,6 +4520,8 @@
             "MithrilOre": 150,
             "Coal": 300
           },
+          "mining_level": 35,
+          "smithing_level": 35,
           "smelting_seconds": 375.0,
           "mining_seconds": 2107.9827175781247,
           "funding_casts": 1883.0,
@@ -5264,6 +5292,8 @@
             "ore": {
               "CopperOre": 25
             },
+            "mining_level": 5,
+            "smithing_level": 5,
             "smelting_seconds": 62.5,
             "mining_seconds": 94.9875,
             "funding_casts": 18.88888888888889,
@@ -5289,6 +5319,8 @@
             "ore": {
               "IronOre": 50
             },
+            "mining_level": 10,
+            "smithing_level": 10,
             "smelting_seconds": 125.0,
             "mining_seconds": 233.264832,
             "funding_casts": 178.88888888888889,
@@ -5317,6 +5349,8 @@
               "IronOre": 100,
               "Coal": 100
             },
+            "mining_level": 25,
+            "smithing_level": 25,
             "smelting_seconds": 250.0,
             "mining_seconds": 829.479114,
             "funding_casts": 411.1111111111111,
@@ -5347,6 +5381,8 @@
               "MithrilOre": 150,
               "Coal": 300
             },
+            "mining_level": 35,
+            "smithing_level": 35,
             "smelting_seconds": 375.0,
             "mining_seconds": 2107.9827175781247,
             "funding_casts": 696.6666666666666,
@@ -5635,6 +5671,8 @@
             "ore": {
               "CopperOre": 25
             },
+            "mining_level": 5,
+            "smithing_level": 5,
             "smelting_seconds": 62.5,
             "mining_seconds": 94.9875,
             "funding_casts": 18.88888888888889,
@@ -5660,6 +5698,8 @@
             "ore": {
               "IronOre": 50
             },
+            "mining_level": 10,
+            "smithing_level": 10,
             "smelting_seconds": 125.0,
             "mining_seconds": 233.264832,
             "funding_casts": 178.88888888888889,
@@ -5688,6 +5728,8 @@
               "IronOre": 100,
               "Coal": 100
             },
+            "mining_level": 25,
+            "smithing_level": 25,
             "smelting_seconds": 250.0,
             "mining_seconds": 829.479114,
             "funding_casts": 390.0,
@@ -5718,6 +5760,8 @@
               "MithrilOre": 150,
               "Coal": 300
             },
+            "mining_level": 35,
+            "smithing_level": 35,
             "smelting_seconds": 375.0,
             "mining_seconds": 2107.9827175781247,
             "funding_casts": 728.8888888888889,
@@ -6004,6 +6048,8 @@
             "ore": {
               "CopperOre": 25
             },
+            "mining_level": 5,
+            "smithing_level": 5,
             "smelting_seconds": 62.5,
             "mining_seconds": 94.9875,
             "funding_casts": 18.88888888888889,
@@ -6029,6 +6075,8 @@
             "ore": {
               "IronOre": 50
             },
+            "mining_level": 10,
+            "smithing_level": 10,
             "smelting_seconds": 125.0,
             "mining_seconds": 233.264832,
             "funding_casts": 178.88888888888889,
@@ -6057,6 +6105,8 @@
               "IronOre": 100,
               "Coal": 100
             },
+            "mining_level": 25,
+            "smithing_level": 25,
             "smelting_seconds": 250.0,
             "mining_seconds": 829.479114,
             "funding_casts": 390.0,
@@ -6127,6 +6177,18 @@
       "url": "https://melvoridle.wiki/melvor-idle-2/mechanics/fishing",
       "scope": "Demo 0.11.2. Weighted catches, uniform cast time and special product rules checked against the installed implementation and data.",
       "accessed_on": "2026-12-07"
+    },
+    {
+      "name": "Melvor 2 Wiki Mining",
+      "url": "https://melvor2wiki.github.io/skill-mining/",
+      "scope": "Ore unlocks cross-checked against the installed Mining recipes.",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "name": "Melvor 2 Wiki Smithing",
+      "url": "https://melvor2wiki.github.io/skill-smithing/",
+      "scope": "Bar unlocks cross-checked against the installed Smithing recipes.",
+      "accessed_on": "2026-12-08"
     },
     {
       "name": "Melvor 2 Wiki Cooking training",
