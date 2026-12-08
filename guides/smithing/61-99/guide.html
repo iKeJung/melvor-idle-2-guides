@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Smithing 61–99 route for Melvor Idle 2, with full-chain XP rates, Dense Coal, and self-funded upgrades.">
+  <title>Smithing 61–99 · Melvor Idle 2</title>
+  <link rel="stylesheet" href="../../assets/guide.css">
+  <script src="../../assets/guide.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-content">Skip to guide content</a>
+<header class="guide-cover">
+  <div class="guide-wrap">
+    <div class="guide-masthead">
+      <span class="guide-wordmark">Melvor Idle 2</span>
+      <a href="../../index.html">Route library</a>
+    </div>
+    <div class="guide-heading">
+      <div>
+        <h1>Smithing from level 61 to 99</h1>
+        <p class="guide-lead"><strong>Make Rune Lanterns to 73, then Dawnsteel Lanterns to 99.</strong> With Dense Coal at base rates, switch to Dragon Lanterns at 88. Shop upgrades cut gathering time further.</p>
+        <p class="guide-context">Start at 302,286 XP with no materials or GP. The regular-coal route needs Mining 70 and Crafting 30. The funded route needs Mining 85, and Dense Coal has a separate trail unlock.</p>
+      </div>
+      <dl class="guide-facts">
+        <div><dt>Regular Coal, base rates</dt><dd>≈ 852 h 43 min</dd></div>
+        <div><dt>Dense Coal, funded tools</dt><dd>≈ 417 h 38 min</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+<main class="guide-wrap guide-layout">
+  <aside class="guide-sidebar">
+    <p id="guide-contents">On this page</p>
+    <nav aria-labelledby="guide-contents">
+      <a class="guide-primary" href="#route">Recommended route</a>
+      <details class="guide-jump" open>
+        <summary>More sections and files</summary>
+        <div class="guide-secondary">
+          <a href="#materials">Materials</a>
+          <a href="#upgrades">Funded upgrades</a>
+          <a href="#comparison">Recipe comparison</a>
+          <a href="#supplies">Other supply sources</a>
+          <a href="#adjustments">Stock and bonuses</a>
+          <a href="#method">Method</a>
+          <a href="#sources">Sources</a>
+        </div>
+        <div class="guide-resources">
+          <a href="calculations.json">Calculations JSON</a>
+          <button class="print-button" type="button" hidden>Print / save as PDF</button>
+        </div>
+      </details>
+    </nav>
+  </aside>
+  <article class="guide-article" id="guide-content" tabindex="-1">
+    <section id="route">
+      <h2>Recommended route</h2>
+      <p>Buy Bucket of Sand, smelt Molten Glass and craft Empty Lanterns. Smelt the bars and use them to fill the lanterns. Sell the finished lanterns unlit to buy more sand.</p>
+      <div class="table-wrap table-wrap--wide" role="region" aria-label="Smithing with regular Coal" tabindex="0"><table>
+        <thead><tr><th scope="col">Level</th><th scope="col">Final recipe</th><th scope="col" class="num">Batches</th><th scope="col" class="num">Chain XP/h</th><th scope="col" class="num">Stage time</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">61 → 73</th><td>Rune Lantern</td><td class="num">3,361</td><td class="num">12,717</td><td class="num">54 h 19 min</td></tr>
+          <tr><th scope="row">73 → 99</th><td>Dawnsteel Lantern</td><td class="num">42,929</td><td class="num">15,082</td><td class="num">798 h 24 min</td></tr>
+        </tbody>
+      </table></div>
+      <h3>If Dense Coal is already unlocked</h3>
+      <p>Use Dense Coal from the start. It needs Mining 80 and 50 clears of Dense Cave Trail. To enter the trail, reach Agility 80 and find the Map to Dense Cave from Blackstone Golem. Mine Dragonite Ore at Mining 85 for the last stage.</p>
+      <div class="table-wrap table-wrap--wide" role="region" aria-label="Smithing with Dense Coal at base rates" tabindex="0"><table>
+        <thead><tr><th scope="col">Level</th><th scope="col">Final recipe</th><th scope="col" class="num">Batches</th><th scope="col" class="num">Chain XP/h</th><th scope="col" class="num">Stage time</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">61 → 73</th><td>Rune Lantern</td><td class="num">3,361</td><td class="num">16,178</td><td class="num">42 h 42 min</td></tr>
+          <tr><th scope="row">73 → 88</th><td>Dawnsteel Lantern</td><td class="num">12,096</td><td class="num">20,052</td><td class="num">169 h 12 min</td></tr>
+          <tr><th scope="row">88 → 99</th><td>Dragon Lantern</td><td class="num">25,252</td><td class="num">20,723</td><td class="num">417 h 21 min</td></tr>
+        </tbody>
+      </table></div>
+      <p>Allow <strong>629 h 15 min</strong> with Dense Coal at base rates. If Mining 85 is still ahead of you, keep making Dawnsteel Lanterns. If Mining is below 70, continue Rune Lanterns until you can mine Dawnsteel.</p>
+    </section>
+    <section id="materials">
+      <h2>Materials and sand budget</h2>
+      <div class="table-wrap table-wrap--wide" role="region" aria-label="Regular-coal stage materials" tabindex="0"><table>
+        <thead><tr><th scope="col">Level</th><th scope="col">Mined ingredients</th><th scope="col" class="num">Bars</th><th scope="col" class="num">Sand / glass</th><th scope="col" class="num">Empty Lanterns made</th><th scope="col" class="num">Filled lanterns made</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">61 → 73</th><td>3,361 Runite Ore + 20,166 Coal</td><td class="num">3,361</td><td class="num">21,010</td><td class="num">33,616</td><td class="num">33,610</td></tr>
+          <tr><th scope="row">73 → 99</th><td>42,929 Dawnsteel Ore + 343,432 Coal</td><td class="num">42,929</td><td class="num">268,305</td><td class="num">429,288</td><td class="num">429,290</td></tr>
+        </tbody>
+      </table></div>
+      <p>For the regular-coal route, mine <strong>3,363 Runite Ore, 42,929 Dawnsteel Ore and 363,598 Coal</strong>, and buy <strong>289,315 Bucket of Sand</strong>. Each bucket makes one Molten Glass. At Crafting 30, five glass make eight Empty Lanterns in two seconds.</p>
+      <p>At zero GP, sell the first two Runite Ore for 60 GP. Buy ten sand for 50 GP and craft two batches of Empty Lanterns. Fill the first Rune Lantern batch and sell its ten lanterns for 70 GP. Reinvest the proceeds until you can afford larger lots. The sand costs <strong>1,446,575 GP</strong> across the route. Carry six Empty Lanterns from the Rune stage and finish with four. <a href="https://melvor2wiki.github.io/item-bucket-of-sand/">Bucket of Sand</a>.</p>
+      <p>The Dense Coal base-rate route uses 3,363 Runite Ore, 12,096 Dawnsteel Ore, 25,252 Dragonite Ore, 419,958 Coal and 254,435 sand. The Coal total includes whole Dense Coal breaks and surplus carried forward.</p>
+    </section>
+    <section id="upgrades">
+      <h2>Fund the Mining and Smithing upgrades</h2>
+      <p>With Mining 85, start by mining Dragonite Ore to sell for 97 GP each. Buy Pickaxe Heads through Rune and Anvils through Rune at Smithing 61, then the Dawnsteel Pickaxe Head at 70 and the Dragon Pickaxe Head at 85. Spend the GP from finished gear and lanterns before mining more ore for fees.</p>
+      <p>The same purchases take <strong>520 h 57 min</strong> with regular Coal. Make Rune Lanterns through 73, Dawnsteel Lanterns through 88 and Dragon Lanterns through 99. If you have Dense Coal, follow these milestones.</p>
+      <div class="table-wrap table-wrap--wide" role="region" aria-label="Funded upgrade route with Dense Coal" tabindex="0"><table>
+        <thead><tr><th scope="col">Level</th><th scope="col">Final recipe</th><th scope="col" class="num">Batches</th><th scope="col" class="num">Chain XP/h</th><th scope="col" class="num">Stage time</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">61 → 70</th><td>Rune Lantern</td><td class="num">2,082</td><td class="num">22,751</td><td class="num">18 h 18 min</td></tr>
+          <tr><th scope="row">70 → 73</th><td>Dawnsteel Dagger</td><td class="num">1,477</td><td class="num">26,578</td><td class="num">9 h 24 min</td></tr>
+          <tr><th scope="row">73 → 85</th><td>Dawnsteel Lantern</td><td class="num">8,308</td><td class="num">31,029</td><td class="num">73 h 01 min</td></tr>
+          <tr><th scope="row">85 → 88</th><td>Dawnsteel Lantern</td><td class="num">4,059</td><td class="num">32,096</td><td class="num">34 h 29 min</td></tr>
+          <tr><th scope="row">88 → 99</th><td>Dragon Lantern</td><td class="num">26,089</td><td class="num">35,706</td><td class="num">242 h 14 min</td></tr>
+        </tbody>
+      </table></div>
+      <p>Stage times cover training batches. The <strong>417 h 38 min</strong> total also includes 34 h 57 min mining for fees and 5 h 15 min making upgrade bars. Smelting those bars also earns Smithing XP. The quantities below are for the Dense Coal plan.</p>
+      <div class="table-wrap table-wrap--wide" role="region" aria-label="Shop purchases and funding for the Dense Coal plan" tabindex="0"><table>
+        <thead><tr><th scope="col">Smithing level</th><th scope="col">Buy in order</th><th scope="col">Bars to hand in</th><th scope="col" class="num">GP cost</th><th scope="col" class="num">Extra Dragonite Ore to sell</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">61</th><td>Copper through Rune Pickaxe Heads</td><td>15 Copper Bar, 25 Iron Bar, 40 Steel Bar, 50 Mithril Bar, 75 Adamantite Bar, 125 Runite Bar</td><td class="num">276,000</td><td class="num">2,846</td></tr>
+          <tr><th scope="row">61</th><td>Copper through Rune Anvils</td><td>25 Copper Bar, 50 Iron Bar, 100 Steel Bar, 150 Mithril Bar, 200 Adamantite Bar, 350 Runite Bar</td><td class="num">917,000</td><td class="num">9,453</td></tr>
+          <tr><th scope="row">70</th><td>Dawnsteel Pickaxe Head</td><td>150 Dawnsteel Bar</td><td class="num">500,000</td><td class="num">4,040</td></tr>
+          <tr><th scope="row">85</th><td>Dragon Pickaxe Head</td><td>350 Dragonite Bar</td><td class="num">2,000,000</td><td class="num">0</td></tr>
+        </tbody>
+      </table></div>
+      <p>Plan for about 359,364 Coal, 203,524 sand and 2,122 Runite Ore, 11,249 Dawnsteel Ore, 37,597 Dragonite Ore, 40 Copper Ore, 212 Iron Ore, 196 Mithril Ore, 261 Adamantite Ore. The Dragonite Ore total includes 16,339 to sell. The Anvil purchases through Rune give a cumulative 15% skip, 6% preservation and 10% doubling. Check actual supplies and XP before queuing the next lot.</p>
+      <p>With Dense Coal, stopping the heads at Dawnsteel takes 427 h 37 min. Adding Dawnsteel Anvil to the recommended purchases raises the total to 442 h 45 min. Adding both Dawnsteel and Dragon Anvils raises it to 504 h 11 min. Owned upgrades can be used immediately without the purchase costs. <a href="https://melvor2wiki.github.io/skill-mining/">Mining actions and Pickaxe Heads</a> · <a href="https://melvor2wiki.github.io/skill-smithing/">Smithing recipes and bonuses</a>.</p>
+      <p>Dense Coal saves 103 h 18 min between the funded routes before unlock time. At base intervals the 50 trail clears take 1 h 26 min. The map averages 3,001 Golem kills. With the levels already met, roughly 29 sustained kills per hour is the expected break-even for farming the map. The actual drop can arrive earlier or later, and those kills also yield usable loot. <a href="https://melvor2wiki.github.io/enemy-blackstone-golem/">Blackstone Golem</a> · <a href="https://melvor2wiki.github.io/skill-agility/">Agility courses</a>.</p>
+    </section>
+    <section id="comparison">
+      <h2>Compare complete recipe chains</h2>
+      <p>Rates include mining and intermediate Smithing XP. The Repair Kit rows give the chain free raw string ingredients to test its best case. Ironsteel, Meteorite, Dragonrune and Refined Meteorite bars require Iridan Major 2. Mining Meteorite Ore or Golden Stardust also needs a Sightings Log.</p>
+      <div class="table-wrap" role="region" aria-label="Recipe alternatives at base ore rates" tabindex="0"><table>
+        <thead><tr><th scope="col">Recipe</th><th scope="col" class="num">Unlock level</th><th scope="col" class="num">Coal XP/h</th><th scope="col" class="num">Dense Coal XP/h</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Rune Lantern</th><td class="num">58</td><td class="num">12,718</td><td class="num">16,179</td></tr>
+          <tr><th scope="row">Rune Dagger</th><td class="num">55</td><td class="num">9,694</td><td class="num">13,286</td></tr>
+          <tr><th scope="row">Ironsteel Platebody</th><td class="num">60</td><td class="num">9,893</td><td class="num">10,841</td></tr>
+          <tr><th scope="row">Ironsteel Repair Kit</th><td class="num">57</td><td class="num">11,131</td><td class="num">12,004</td></tr>
+          <tr><th scope="row">Dawnsteel Dagger</th><td class="num">70</td><td class="num">11,086</td><td class="num">15,659</td></tr>
+          <tr><th scope="row">Dawnsteel Lantern</th><td class="num">73</td><td class="num">15,082</td><td class="num">20,052</td></tr>
+          <tr><th scope="row">Meteorite Morning Star</th><td class="num">75</td><td class="num">10,404</td><td class="num">14,858</td></tr>
+          <tr><th scope="row">Meteorite Rod</th><td class="num">75</td><td class="num">6,970</td><td class="num">11,424</td></tr>
+          <tr><th scope="row">Dragon Lantern</th><td class="num">88</td><td class="num">14,610</td><td class="num">20,723</td></tr>
+          <tr><th scope="row">Dragonrune Repair Kit</th><td class="num">93</td><td class="num">10,543</td><td class="num">12,338</td></tr>
+          <tr><th scope="row">Refined Meteorite Rod</th><td class="num">94</td><td class="num">7,847</td><td class="num">11,108</td></tr>
+          <tr><th scope="row">Dragonrune Lantern</th><td class="num">95</td><td class="num">11,056</td><td class="num">13,874</td></tr>
+        </tbody>
+      </table></div>
+      <p>Without Crafting 30, mine and forge Rune Daggers to 70 and Dawnsteel Daggers to 99 with regular Coal. Allow 1,154 h 08 min. With Iridan Major 2 already unlocked, Ironsteel Platebodies give a small improvement through 70.</p>
+      <p>With base ore and forge rates, Dragon Lantern overtakes Dawnsteel Lantern at about <strong>1,472 Coal/h</strong>. Regular Coal gives about 992/h and Dense Coal gives about 2,315/h. Recheck the crossover if your ore rates or production bonuses differ. Star Forge recipes trail the best lanterns with mined inputs. <a href="https://melvor2wiki.github.io/skill-smithing/">Smithing recipes and bonuses</a> · <a href="https://melvor2wiki.github.io/skill-mining/">Mining actions and Pickaxe Heads</a>.</p>
+    </section>
+    <section id="supplies">
+      <h2>Get glass, Coal and GP</h2>
+      <h3>Burn cores if you can sustain the kills</h3>
+      <p>At Firemaking and Smithing 72, burn a Blessed Core for 20 Molten Glass in 12 seconds. At level 82 in both skills, a Blessed Iron Core makes 40 glass in 12 seconds. This removes the sand cost and the 2 Smithing XP per glass. At base Dawnsteel rates, directly supplied glass needs to arrive at about 1,780 glass/h to save time. With one Blessed Iron Core per kill, this takes about 52 kills/h including burn time and excluding Coal and ore credit. <a href="https://news.melvoridle.com/game-update-v0-11-8-alpha/">Official 0.11.8-alpha patch notes</a> · <a href="https://melvor2wiki.github.io/item-molten-glass/">Molten Glass</a>.</p>
+      <p>These examples switch the glass supply at 82. Use your sustainable Blackstone Golem kills per hour after accounting for food, ammo and runes. The model credits expected Coal and ores from the same kills once. The funded example at 120 kills/h burns 5,050 cores. It assumes Dense Coal has already been unlocked. <a href="https://melvor2wiki.github.io/enemy-blackstone-golem/">Blackstone Golem</a>.</p>
+      <div class="table-wrap" role="region" aria-label="Blackstone Golem combat scenarios" tabindex="0"><table>
+        <thead><tr><th scope="col">Sustained rate</th><th scope="col" class="num">Regular Coal, base tools</th><th scope="col" class="num">Dense Coal, funded tools</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">60 kills/h</th><td class="num">828 h 04 min</td><td class="num">396 h 17 min</td></tr>
+          <tr><th scope="row">120 kills/h</th><td class="num">776 h 30 min</td><td class="num">354 h 12 min</td></tr>
+          <tr><th scope="row">240 kills/h</th><td class="num">750 h 43 min</td><td class="num">333 h 10 min</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Buy sand and exchange glass</h3>
+      <p>At Skilled Crafter, Cedric’s Crafting Counter exchanges five Molten Glass for eight Empty Lanterns. This has the same base yield as Crafting and removes the Crafting action. With the rank already earned, the regular-coal base route takes 820 h 34 min and the funded Dense Coal plan takes 391 h 11 min. Compare the shop with your actual Crafting doubling and preservation. <a href="https://melvor2wiki.github.io/skill-crafting/">Crafting recipes and ranks</a>.</p>
+      <p>Buying sand is covered by route sales. Sand Spitter drops about 1.42 sand per kill at base rates. The Ore Stall tops out at 367 Coal/h at base intervals with every attempt succeeding. Deep Mine tops out at 2,160 Coal/h under the same assumption. Combat, Thieving and geodes can still provide useful stock. Use the measured combined supply from one activity and credit the time once. <a href="https://melvor2wiki.github.io/item-bucket-of-sand/">Bucket of Sand</a> · <a href="https://melvor2wiki.github.io/skill-thieving/">Thieving targets and loot</a> · <a href="https://melvor2wiki.github.io/skill-mining/">Mining actions and Pickaxe Heads</a>.</p>
+      <p>If another activity earns more net GP per hour than selling Dragonite Ore, use it for shop shortfalls. Dragonite Ore is about 24,568 GP/h at base or 59,500 GP/h after buying through Dawnsteel Head. Include consumable costs when comparing income. The modeled production chain runs sequentially. Treat materials gained alongside other activities as stock once they arrive.</p>
+    </section>
+    <section id="adjustments">
+      <h2>Use existing stock and bonuses</h2>
+      <ul>
+        <li>Subtract your current Smithing XP from <strong>13,034,427</strong>. At each milestone, count the XP from the smelting and forging you still need to perform.</li>
+        <li>Use banked bars, glass and Empty Lanterns before gathering more. With both inputs banked, Dawnsteel Lantern gives 227 XP in six seconds. With bars banked and no glass, compare armour too. One Dawnsteel Platebody gives 381 XP in 22 seconds at base rates.</li>
+        <li>Apprentice Smith adds 10% Smithing XP and takes the regular-coal base route to 775 h 12 min if already unlocked. Journeyman Smith adds doubling and preservation. Veteran Smith adds another 10% XP and a faster smelting interval.</li>
+        <li>If Iridan Major 1 is unlocked and you would sell the finished items, use Sacrificial Anvil on the final lantern recipe. The modeled base route takes 819 h 32 min with the expected XP roll. Keep bars and glass in normal production so you receive the ingredients for the later steps. <a href="https://melvor2wiki.github.io/sacrificial-anvil/">Sacrificial Anvil</a>.</li>
+        <li>Use actual Mining yield per hour after equipment and Shatter. Skip Step Chance shortens multi-step recipes. The last step cannot skip another step. Preservation reduces expected inputs, and doubling changes how many intermediate batches you need. Final-product doubling increases sales and leaves Smithing XP per batch unchanged.</li>
+      </ul>
+    </section>
+    <section id="method">
+      <h2>Reproduce the XP rate</h2>
+      <p>Four Dawnsteel Lantern batches avoid fractions in the glass and Empty Lantern supply. Buy 25 sand and smelt 25 glass for 50 Smithing XP in 62.5 seconds. Turn the glass into 40 Empty Lanterns in five Crafting batches taking 10 seconds. Mine four Dawnsteel Ore and 32 Coal in 161.31 expected seconds. Smelt four bars for 164 XP in 10 seconds, then fill four lantern batches for 908 XP in 24 seconds.</p>
+      <p>That gives 1,122 Smithing XP in 267.81 seconds, or <strong>15,082 XP/h</strong>. A completed rock takes 3.63 expected seconds for regular Coal and 4.67 for Dense Coal, which gives three at a time. The 1.5-second interval measures one swing. Prospecting accumulates after a swing fails to break the rock. The next rock starts without a separate respawn delay.</p>
+      <p>Progress from 302,286 XP to 13,034,427 XP requires 12,732,141 XP. Plans round batches up and carry the resulting XP and materials into the next stage. Times represent action time and exclude interaction time and auxiliary leveling. The calculation file includes unrounded values and explicit inputs.</p>
+    </section>
+    <section id="sources">
+      <h2>Sources and build</h2>
+      <p>Checked December 8, 2026 against the installed Windows Early Access package for 0.11.8-alpha, Steam public build 27079290. Recipes, rates, prices and XP mechanics use the installed build. Community pages cross-check the game data and seldom identify an exact build. The guide uses the installed XP formula where values differ.</p>
+      <ul>
+        <li>Public Windows build 27079290. <a href="https://steamdb.info/app/3218350/depots/#branches">SteamDB public branch</a></li>
+        <li>December 2 update and the new use for Blessed Cores. <a href="https://news.melvoridle.com/game-update-v0-11-8-alpha/">Official 0.11.8-alpha patch notes</a></li>
+        <li>Recipe inputs, XP, upgrades and ranks. <a href="https://melvor2wiki.github.io/skill-smithing/">Smithing recipes and bonuses</a></li>
+        <li>Cross-check for the base lantern route. It lists 13,034,431 XP for level 99, four XP above the installed formula. <a href="https://melvor2wiki.github.io/training-smithing/">Community Smithing training reference</a></li>
+        <li>Ore and Coal rock data, head bonuses and Dense Coal requirements. <a href="https://melvor2wiki.github.io/skill-mining/">Mining actions and Pickaxe Heads</a></li>
+        <li>Empty Lantern and Skilled Crafter access to Cedric’s Crafting Counter. <a href="https://melvor2wiki.github.io/skill-crafting/">Crafting recipes and ranks</a></li>
+        <li>Shop price and loot sources. <a href="https://melvor2wiki.github.io/item-bucket-of-sand/">Bucket of Sand</a></li>
+        <li>Smithing, Firemaking and loot sources. <a href="https://melvor2wiki.github.io/item-molten-glass/">Molten Glass</a></li>
+        <li>Guaranteed iron cores, other drops and the Dense Cave map. <a href="https://melvor2wiki.github.io/enemy-blackstone-golem/">Blackstone Golem</a></li>
+        <li>Dense Cave Trail entry requirements. <a href="https://melvor2wiki.github.io/skill-agility/">Agility courses</a></li>
+        <li>Ore Stall, Deep Mine and direct bar sources. <a href="https://melvor2wiki.github.io/skill-thieving/">Thieving targets and loot</a></li>
+        <li>Iridan unlock and reward probabilities. <a href="https://melvor2wiki.github.io/sacrificial-anvil/">Sacrificial Anvil</a></li>
+        <li>Matches the installed cumulative thresholds at levels 61 and 99. <a href="https://melvor2.com/xp-table/">Melvor2 experience table</a></li>
+      </ul>
+      <p>Earlier range <a href="../1-60/guide.html">Smithing from level 1 to 60</a>.</p>
+    </section>
+  </article>
+</main>
+</body>
+</html>

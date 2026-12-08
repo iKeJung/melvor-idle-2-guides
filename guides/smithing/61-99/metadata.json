@@ -1,0 +1,20 @@
+{
+  "schema_version": 2,
+  "id": "smithing-61-99",
+  "game": "Melvor Idle 2",
+  "skill": "Smithing",
+  "slug": "smithing",
+  "level_start": 61,
+  "level_end": 99,
+  "title": "Smithing from level 61 to 99",
+  "summary": "Forge Rune and Dawnsteel Lanterns, with Dragon Lanterns when Coal is fast enough. Includes self-funded upgrades and combat-supplied glass.",
+  "updated_on": "2026-12-08",
+  "status": "reference",
+  "artifact": "guide.html",
+  "calculations": "calculations.json",
+  "tags": [
+    "gathering included",
+    "base rates",
+    "self-funded"
+  ]
+}
