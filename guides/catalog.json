@@ -170,7 +170,7 @@
       "level_end": 60,
       "title": "Herblore from level 1 to 60",
       "summary": "A gathering-inclusive route using Fishing and Slow potions, with seed, crop, vial, and combat supply costs.",
-      "updated_on": "2026-12-07",
+      "updated_on": "2026-12-08",
       "status": "reference",
       "artifact": "herblore/1-60/guide.html",
       "calculations": "herblore/1-60/calculations.json",

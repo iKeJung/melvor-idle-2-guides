@@ -1858,6 +1858,7 @@
     "seaweed_clumps_target": 160,
     "seaweed_expected": 16001.999999999998,
     "fish_gp_per_cast": 75.60000000000001,
+    "funding_fish_to_sell": 1155,
     "slime_kills": 587,
     "bones_total": 155,
     "bone_processing_batches": 155,
@@ -2427,6 +2428,8 @@
         "output": {
           "FishingPotionP1A": 1035
         },
+        "start_level": 1,
+        "end_level": 15,
         "target_level": 15,
         "brew_schedule_start_seconds": 182000.47433398,
         "brew_schedule_end_seconds": 184447.97433398,
@@ -2462,6 +2465,8 @@
         "output": {
           "RunecraftingPotionP1A": 7760
         },
+        "start_level": 15,
+        "end_level": 25,
         "target_level": 25,
         "brew_schedule_start_seconds": 184447.97433398,
         "brew_schedule_end_seconds": 187565.97433398,
@@ -2497,6 +2502,8 @@
         "output": {
           "SlowPotionP1A": 10040
         },
+        "start_level": 25,
+        "end_level": 30,
         "target_level": 30,
         "brew_schedule_start_seconds": 187565.97433398,
         "brew_schedule_end_seconds": 189091.97433398,
@@ -2533,6 +2540,8 @@
         "output": {
           "FishingPotionP2A": 20436
         },
+        "start_level": 30,
+        "end_level": 55,
         "target_level": 55,
         "brew_schedule_start_seconds": 189091.97433398,
         "brew_schedule_end_seconds": 224861.47433398,
@@ -2557,7 +2566,7 @@
         "cycles_started": 78,
         "start_xp": 166639,
         "end_xp": 192989,
-        "target_xp": 273740,
+        "target_xp": 192989,
         "herblore_xp": 26350,
         "brew_seconds": 2337.5,
         "ingredients": {
@@ -2569,7 +2578,9 @@
         "output": {
           "SlowPotionP2A": 19375
         },
-        "target_level": 60,
+        "start_level": 55,
+        "end_level": 56,
+        "target_level": 56,
         "brew_schedule_start_seconds": 224861.47433398,
         "brew_schedule_end_seconds": 227198.97433398,
         "latest_required_harvest_seconds": 199680.0,
@@ -2605,6 +2616,8 @@
         "output": {
           "FishingPotionP2A": 10768
         },
+        "start_level": 56,
+        "end_level": 60,
         "target_level": 60,
         "brew_schedule_start_seconds": 227198.97433398,
         "brew_schedule_end_seconds": 247364.0,
@@ -2668,11 +2681,12 @@
         30948.0,
         75288.0
       ],
-      "initial_fishing_casts_for_gp": 1093,
+      "initial_fishing_casts_for_gp": 1094,
       "seaweed_casts_total": 5934,
       "seaweed_clumps_target": 178,
       "seaweed_expected": 17802.0,
       "fish_gp_per_cast": 75.60000000000001,
+      "funding_fish_to_sell": 984,
       "slime_kills": 144,
       "bones_total": 0,
       "bone_processing_batches": 0,
@@ -3252,6 +3266,8 @@
           "output": {
             "FishingPotionP1A": 1035
           },
+          "start_level": 1,
+          "end_level": 15,
           "target_level": 15,
           "brew_schedule_start_seconds": 194934.74393398,
           "brew_schedule_end_seconds": 197382.24393398,
@@ -3287,6 +3303,8 @@
           "output": {
             "RunecraftingPotionP1A": 7760
           },
+          "start_level": 15,
+          "end_level": 25,
           "target_level": 25,
           "brew_schedule_start_seconds": 197382.24393398,
           "brew_schedule_end_seconds": 200500.24393398,
@@ -3322,6 +3340,8 @@
           "output": {
             "SlowPotionP1A": 10040
           },
+          "start_level": 25,
+          "end_level": 30,
           "target_level": 30,
           "brew_schedule_start_seconds": 200500.24393398,
           "brew_schedule_end_seconds": 202026.24393398,
@@ -3358,6 +3378,8 @@
           "output": {
             "FishingPotionP2A": 20436
           },
+          "start_level": 30,
+          "end_level": 55,
           "target_level": 55,
           "brew_schedule_start_seconds": 202026.24393398,
           "brew_schedule_end_seconds": 237795.74393398,
@@ -3394,6 +3416,8 @@
           "output": {
             "FishingPotionP2A": 14284
           },
+          "start_level": 55,
+          "end_level": 60,
           "target_level": 60,
           "brew_schedule_start_seconds": 237795.74393398,
           "brew_schedule_end_seconds": 262851.24393398,
@@ -3462,6 +3486,7 @@
       "seaweed_clumps_target": 106,
       "seaweed_expected": 10602.0,
       "fish_gp_per_cast": 75.60000000000001,
+      "funding_fish_to_sell": 1671,
       "slime_kills": 1944,
       "bones_total": 631,
       "bone_processing_batches": 631,
@@ -4016,6 +4041,8 @@
           "output": {
             "FishingPotionP1A": 1035
           },
+          "start_level": 1,
+          "end_level": 15,
           "target_level": 15,
           "brew_schedule_start_seconds": 143403.33353398,
           "brew_schedule_end_seconds": 145850.83353398,
@@ -4051,6 +4078,8 @@
           "output": {
             "RunecraftingPotionP1A": 7760
           },
+          "start_level": 15,
+          "end_level": 25,
           "target_level": 25,
           "brew_schedule_start_seconds": 145850.83353398,
           "brew_schedule_end_seconds": 148968.83353398,
@@ -4086,6 +4115,8 @@
           "output": {
             "SlowPotionP1A": 10040
           },
+          "start_level": 25,
+          "end_level": 30,
           "target_level": 30,
           "brew_schedule_start_seconds": 148968.83353398,
           "brew_schedule_end_seconds": 150494.83353398,
@@ -4122,6 +4153,8 @@
           "output": {
             "FishingPotionP2A": 20436
           },
+          "start_level": 30,
+          "end_level": 55,
           "target_level": 55,
           "brew_schedule_start_seconds": 150494.83353398,
           "brew_schedule_end_seconds": 186264.33353398,
@@ -4158,6 +4191,8 @@
           "output": {
             "SlowPotionP2A": 78775
           },
+          "start_level": 55,
+          "end_level": 60,
           "target_level": 60,
           "brew_schedule_start_seconds": 186264.33353398,
           "brew_schedule_end_seconds": 283453.5,
@@ -4227,6 +4262,7 @@
       "seaweed_clumps_target": 114,
       "seaweed_expected": 11400.0,
       "fish_gp_per_cast": 75.60000000000001,
+      "funding_fish_to_sell": 0,
       "slime_kills": 1744,
       "bones_total": 560,
       "bone_processing_batches": 560,
@@ -4789,6 +4825,8 @@
           "output": {
             "FishingPotionP1A": 1035
           },
+          "start_level": 1,
+          "end_level": 15,
           "target_level": 15,
           "brew_schedule_start_seconds": 149105.16633397999,
           "brew_schedule_end_seconds": 151552.66633397999,
@@ -4824,6 +4862,8 @@
           "output": {
             "RunecraftingPotionP1A": 7760
           },
+          "start_level": 15,
+          "end_level": 25,
           "target_level": 25,
           "brew_schedule_start_seconds": 151552.66633397999,
           "brew_schedule_end_seconds": 154670.66633397999,
@@ -4859,6 +4899,8 @@
           "output": {
             "SlowPotionP1A": 10040
           },
+          "start_level": 25,
+          "end_level": 30,
           "target_level": 30,
           "brew_schedule_start_seconds": 154670.66633397999,
           "brew_schedule_end_seconds": 156196.66633397999,
@@ -4895,6 +4937,8 @@
           "output": {
             "FishingPotionP2A": 20436
           },
+          "start_level": 30,
+          "end_level": 55,
           "target_level": 55,
           "brew_schedule_start_seconds": 156196.66633397999,
           "brew_schedule_end_seconds": 191966.16633397999,
@@ -4919,7 +4963,7 @@
           "cycles_started": 280,
           "start_xp": 166639,
           "end_xp": 261839,
-          "target_xp": 273740,
+          "target_xp": 261839,
           "herblore_xp": 95200,
           "brew_seconds": 8400.0,
           "ingredients": {
@@ -4931,7 +4975,9 @@
           "output": {
             "SlowPotionP2A": 70000
           },
-          "target_level": 60,
+          "start_level": 55,
+          "end_level": 59,
+          "target_level": 59,
           "brew_schedule_start_seconds": 191966.16633397999,
           "brew_schedule_end_seconds": 202302.0,
           "latest_required_harvest_seconds": 202272.0,
@@ -4967,6 +5013,8 @@
           "output": {
             "FishingPotionP2A": 1588
           },
+          "start_level": 59,
+          "end_level": 60,
           "target_level": 60,
           "brew_schedule_start_seconds": 202302.0,
           "brew_schedule_end_seconds": 205100.5,
@@ -5037,6 +5085,7 @@
       "seaweed_clumps_target": 106,
       "seaweed_expected": 10602.0,
       "fish_gp_per_cast": 75.60000000000001,
+      "funding_fish_to_sell": 0,
       "slime_kills": 1944,
       "bones_total": 631,
       "bone_processing_batches": 631,
@@ -5597,6 +5646,8 @@
           "output": {
             "FishingPotionP1A": 1035
           },
+          "start_level": 1,
+          "end_level": 15,
           "target_level": 15,
           "brew_schedule_start_seconds": 143403.33353398,
           "brew_schedule_end_seconds": 145850.83353398,
@@ -5632,6 +5683,8 @@
           "output": {
             "RunecraftingPotionP1A": 7760
           },
+          "start_level": 15,
+          "end_level": 25,
           "target_level": 25,
           "brew_schedule_start_seconds": 145850.83353398,
           "brew_schedule_end_seconds": 148968.83353398,
@@ -5667,6 +5720,8 @@
           "output": {
             "SlowPotionP1A": 10040
           },
+          "start_level": 25,
+          "end_level": 30,
           "target_level": 30,
           "brew_schedule_start_seconds": 148968.83353398,
           "brew_schedule_end_seconds": 150494.83353398,
@@ -5703,6 +5758,8 @@
           "output": {
             "FishingPotionP2A": 20436
           },
+          "start_level": 30,
+          "end_level": 55,
           "target_level": 55,
           "brew_schedule_start_seconds": 150494.83353398,
           "brew_schedule_end_seconds": 186264.33353398,
@@ -5739,6 +5796,8 @@
           "output": {
             "SlowPotionP2A": 78775
           },
+          "start_level": 55,
+          "end_level": 60,
           "target_level": 60,
           "brew_schedule_start_seconds": 186264.33353398,
           "brew_schedule_end_seconds": 195739.83353398,
@@ -5807,6 +5866,7 @@
       "seaweed_clumps_target": 160,
       "seaweed_expected": 16000.6,
       "fish_gp_per_cast": 20.8,
+      "funding_fish_to_sell": 3732,
       "slime_kills": 587,
       "bones_total": 155,
       "bone_processing_batches": 155,
@@ -6376,6 +6436,8 @@
           "output": {
             "FishingPotionP1A": 1035
           },
+          "start_level": 1,
+          "end_level": 15,
           "target_level": 15,
           "brew_schedule_start_seconds": 358762.47433398,
           "brew_schedule_end_seconds": 361209.97433398,
@@ -6411,6 +6473,8 @@
           "output": {
             "RunecraftingPotionP1A": 7760
           },
+          "start_level": 15,
+          "end_level": 25,
           "target_level": 25,
           "brew_schedule_start_seconds": 361209.97433398,
           "brew_schedule_end_seconds": 364327.97433398,
@@ -6446,6 +6510,8 @@
           "output": {
             "SlowPotionP1A": 10040
           },
+          "start_level": 25,
+          "end_level": 30,
           "target_level": 30,
           "brew_schedule_start_seconds": 364327.97433398,
           "brew_schedule_end_seconds": 365853.97433398,
@@ -6482,6 +6548,8 @@
           "output": {
             "FishingPotionP2A": 20436
           },
+          "start_level": 30,
+          "end_level": 55,
           "target_level": 55,
           "brew_schedule_start_seconds": 365853.97433398,
           "brew_schedule_end_seconds": 401623.47433398,
@@ -6506,7 +6574,7 @@
           "cycles_started": 78,
           "start_xp": 166639,
           "end_xp": 192989,
-          "target_xp": 273740,
+          "target_xp": 192989,
           "herblore_xp": 26350,
           "brew_seconds": 2337.5,
           "ingredients": {
@@ -6518,7 +6586,9 @@
           "output": {
             "SlowPotionP2A": 19375
           },
-          "target_level": 60,
+          "start_level": 55,
+          "end_level": 56,
+          "target_level": 56,
           "brew_schedule_start_seconds": 401623.47433398,
           "brew_schedule_end_seconds": 403960.97433398,
           "latest_required_harvest_seconds": 206880.0,
@@ -6554,6 +6624,8 @@
           "output": {
             "FishingPotionP2A": 10768
           },
+          "start_level": 56,
+          "end_level": 60,
           "target_level": 60,
           "brew_schedule_start_seconds": 403960.97433398,
           "brew_schedule_end_seconds": 422856.97433398,
@@ -6622,6 +6694,7 @@
       "seaweed_clumps_target": 0,
       "seaweed_expected": 0.0,
       "fish_gp_per_cast": 75.60000000000001,
+      "funding_fish_to_sell": 0,
       "slime_kills": 2179,
       "bones_total": 8643,
       "bone_processing_batches": 630,
@@ -7386,6 +7459,8 @@
           "output": {
             "WoodcuttingPotionP1A": 12060
           },
+          "start_level": 1,
+          "end_level": 15,
           "target_level": 15,
           "brew_schedule_start_seconds": 183785.71193398,
           "brew_schedule_end_seconds": 186212.71193398,
@@ -7421,6 +7496,8 @@
           "output": {
             "RunecraftingPotionP1A": 7760
           },
+          "start_level": 15,
+          "end_level": 25,
           "target_level": 25,
           "brew_schedule_start_seconds": 186212.71193398,
           "brew_schedule_end_seconds": 189330.71193398,
@@ -7456,6 +7533,8 @@
           "output": {
             "SlowPotionP1A": 26480
           },
+          "start_level": 25,
+          "end_level": 35,
           "target_level": 35,
           "brew_schedule_start_seconds": 189330.71193398,
           "brew_schedule_end_seconds": 193317.71193398,
@@ -7491,6 +7570,8 @@
           "output": {
             "PrayerPotionP1A": 80130
           },
+          "start_level": 35,
+          "end_level": 55,
           "target_level": 55,
           "brew_schedule_start_seconds": 193317.71193398,
           "brew_schedule_end_seconds": 412802.5,
@@ -7527,6 +7608,8 @@
           "output": {
             "SlowPotionP2A": 78750
           },
+          "start_level": 55,
+          "end_level": 60,
           "target_level": 60,
           "brew_schedule_start_seconds": 412802.5,
           "brew_schedule_end_seconds": 525930.0,
@@ -7595,6 +7678,7 @@
       "seaweed_clumps_target": 160,
       "seaweed_expected": 16001.999999999998,
       "fish_gp_per_cast": 75.60000000000001,
+      "funding_fish_to_sell": 1155,
       "slime_kills": 587,
       "bones_total": 155,
       "bone_processing_batches": 155,
@@ -8164,6 +8248,8 @@
           "output": {
             "FishingPotionP1A": 1035
           },
+          "start_level": 1,
+          "end_level": 15,
           "target_level": 15,
           "brew_schedule_start_seconds": 209336.47433398,
           "brew_schedule_end_seconds": 211783.97433398,
@@ -8199,6 +8285,8 @@
           "output": {
             "RunecraftingPotionP1A": 7760
           },
+          "start_level": 15,
+          "end_level": 25,
           "target_level": 25,
           "brew_schedule_start_seconds": 211783.97433398,
           "brew_schedule_end_seconds": 214901.97433398,
@@ -8234,6 +8322,8 @@
           "output": {
             "SlowPotionP1A": 10040
           },
+          "start_level": 25,
+          "end_level": 30,
           "target_level": 30,
           "brew_schedule_start_seconds": 214901.97433398,
           "brew_schedule_end_seconds": 216427.97433398,
@@ -8270,6 +8360,8 @@
           "output": {
             "FishingPotionP2A": 20436
           },
+          "start_level": 30,
+          "end_level": 55,
           "target_level": 55,
           "brew_schedule_start_seconds": 216427.97433398,
           "brew_schedule_end_seconds": 252197.47433398,
@@ -8294,7 +8386,7 @@
           "cycles_started": 78,
           "start_xp": 166639,
           "end_xp": 192989,
-          "target_xp": 273740,
+          "target_xp": 192989,
           "herblore_xp": 26350,
           "brew_seconds": 2337.5,
           "ingredients": {
@@ -8306,7 +8398,9 @@
           "output": {
             "SlowPotionP2A": 19375
           },
-          "target_level": 60,
+          "start_level": 55,
+          "end_level": 56,
+          "target_level": 56,
           "brew_schedule_start_seconds": 252197.47433398,
           "brew_schedule_end_seconds": 254534.97433398,
           "latest_required_harvest_seconds": 211320.0,
@@ -8342,6 +8436,8 @@
           "output": {
             "FishingPotionP2A": 10768
           },
+          "start_level": 56,
+          "end_level": 60,
           "target_level": 60,
           "brew_schedule_start_seconds": 254534.97433398,
           "brew_schedule_end_seconds": 273430.97433398,
@@ -8410,6 +8506,7 @@
       "seaweed_clumps_target": 160,
       "seaweed_expected": 16001.999999999998,
       "fish_gp_per_cast": 75.60000000000001,
+      "funding_fish_to_sell": 1155,
       "slime_kills": 587,
       "bones_total": 155,
       "bone_processing_batches": 155,
@@ -8979,6 +9076,8 @@
           "output": {
             "FishingPotionP1A": 1035
           },
+          "start_level": 1,
+          "end_level": 15,
           "target_level": 15,
           "brew_schedule_start_seconds": 163776.47433398,
           "brew_schedule_end_seconds": 166223.97433398,
@@ -9014,6 +9113,8 @@
           "output": {
             "RunecraftingPotionP1A": 7760
           },
+          "start_level": 15,
+          "end_level": 25,
           "target_level": 25,
           "brew_schedule_start_seconds": 166223.97433398,
           "brew_schedule_end_seconds": 169341.97433398,
@@ -9049,6 +9150,8 @@
           "output": {
             "SlowPotionP1A": 10040
           },
+          "start_level": 25,
+          "end_level": 30,
           "target_level": 30,
           "brew_schedule_start_seconds": 169341.97433398,
           "brew_schedule_end_seconds": 170867.97433398,
@@ -9085,6 +9188,8 @@
           "output": {
             "FishingPotionP2A": 20436
           },
+          "start_level": 30,
+          "end_level": 55,
           "target_level": 55,
           "brew_schedule_start_seconds": 170867.97433398,
           "brew_schedule_end_seconds": 206637.47433398,
@@ -9109,7 +9214,7 @@
           "cycles_started": 78,
           "start_xp": 166639,
           "end_xp": 192989,
-          "target_xp": 273740,
+          "target_xp": 192989,
           "herblore_xp": 26350,
           "brew_seconds": 2337.5,
           "ingredients": {
@@ -9121,7 +9226,9 @@
           "output": {
             "SlowPotionP2A": 19375
           },
-          "target_level": 60,
+          "start_level": 55,
+          "end_level": 56,
+          "target_level": 56,
           "brew_schedule_start_seconds": 206637.47433398,
           "brew_schedule_end_seconds": 208974.97433398,
           "latest_required_harvest_seconds": 191920.0,
@@ -9157,6 +9264,8 @@
           "output": {
             "FishingPotionP2A": 10768
           },
+          "start_level": 56,
+          "end_level": 60,
           "target_level": 60,
           "brew_schedule_start_seconds": 208974.97433398,
           "brew_schedule_end_seconds": 238320.0,
@@ -9457,11 +9566,11 @@
       "accessed_on": "2026-12-07"
     },
     {
-      "name": "Official Steam news",
-      "url": "https://steamcommunity.com/app/3218350/allnews/",
+      "name": "Official v0.11.8-alpha patch notes",
+      "url": "https://news.melvoridle.com/game-update-v0-11-8-alpha/",
       "known_version_or_build": "0.11.8-alpha",
       "used_for": "Release notes and the new Blessed Core glass sources.",
-      "accessed_on": "2026-12-07"
+      "accessed_on": "2026-12-08"
     },
     {
       "name": "Herblore recipes and equipment",
