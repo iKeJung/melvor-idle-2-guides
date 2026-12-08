@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cooking 1–60 reference guide for Melvor Idle 2, including fishing, failed cooks, Cookstations and ingredient alternatives.">
+  <title>Cooking 1–60 · Melvor Idle 2</title>
+  <link rel="stylesheet" href="../../assets/guide.css">
+  <script src="../../assets/guide.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-content">Skip to guide content</a>
+<header class="guide-cover">
+  <div class="guide-wrap">
+    <div class="guide-masthead">
+      <span class="guide-wordmark">Melvor Idle 2</span>
+      <a href="../../index.html">Route library</a>
+    </div>
+    <div class="guide-heading">
+      <div>
+        <h1>Cooking from level 1 to 60</h1>
+        <p class="guide-lead"><strong>Cook your mixed catches through 49, then use Glowfin to 60.</strong> Sell some of the cooked fish to fund Cookstations through Mithril.</p>
+        <p class="guide-context">Starts at 0 Cooking XP with an empty bank and 0 GP. The route uses Fishing 49 for Glowfin and Fishing 55 to help fund the stations. It also uses Mining and Smithing 35.</p>
+      </div>
+      <dl class="guide-facts">
+        <div><dt>Fishing, cooking and setup</dt><dd>≈ 66 h 16 min</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+<main class="guide-wrap guide-layout">
+  <aside class="guide-sidebar">
+    <p id="guide-contents">On this page</p>
+    <nav aria-labelledby="guide-contents">
+      <a class="guide-primary" href="#route">Recommended route</a>
+      <details class="guide-jump" open>
+        <summary>More sections and files</summary>
+        <div class="guide-secondary">
+          <a href="#materials">Materials</a>
+          <a href="#cookstations">Cookstations</a>
+          <a href="#alternatives">Ingredient alternatives</a>
+          <a href="#adjustments">Bonuses and banked ingredients</a>
+          <a href="#method">How the estimates work</a>
+          <a href="#sources">Sources</a>
+        </div>
+        <div class="guide-resources">
+          <a href="calculations.json">Calculations JSON</a>
+          <button class="print-button" type="button" hidden>Print / save as PDF</button>
+        </div>
+      </details>
+    </nav>
+  </aside>
+  <article class="guide-article" id="guide-content" tabindex="-1">
+    <section id="route">
+      <h2>Recommended route</h2>
+      <p>Catch <strong>20 Raw Shrimp</strong> at Shallow Pools to unlock Cooking. Those shrimp count toward the first stage's target. In mixed spots, cook both catches. When nearing the next unlock, check your XP and finish with whichever fish you have left.</p>
+      <div class="table-wrap" role="region" aria-label="Recommended route by level" tabindex="0"><table>
+        <thead><tr><th scope="col">Range</th><th scope="col">Fishing spot and recipe</th><th scope="col" class="num">Effective XP/h</th><th scope="col" class="num">Stage time</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1 → 6</th><td>Shallow Pools<br><strong>Shrimp</strong></td><td class="num">1,273</td><td class="num">24 min</td></tr>
+          <tr><th scope="row">6 → 18</th><td>Calm Shallows<br><strong>Sardine + Shrimp</strong></td><td class="num">2,007</td><td class="num">1 h 30 min</td></tr>
+          <tr><th scope="row">18 → 23</th><td>Dock Waters<br><strong>Perch</strong></td><td class="num">2,239</td><td class="num">1 h 14 min</td></tr>
+          <tr><th scope="row">23 → 27</th><td>Pebble Bank<br><strong>Herring + Trout</strong></td><td class="num">2,599</td><td class="num">1 h 19 min</td></tr>
+          <tr><th scope="row">27 → 32</th><td>Windswept Shores<br><strong>Mackerel</strong></td><td class="num">2,908</td><td class="num">2 h 19 min</td></tr>
+          <tr><th scope="row">32 → 39</th><td>Pier Walk<br><strong>Perch + Pike</strong></td><td class="num">3,313</td><td class="num">5 h 11 min</td></tr>
+          <tr><th scope="row">39 → 49</th><td>Rapid Runs<br><strong>Trout + Salmon</strong></td><td class="num">4,202</td><td class="num">13 h 49 min</td></tr>
+          <tr><th scope="row">49 → 60</th><td>Shimmering Depths<br><strong>Glowfin</strong></td><td class="num">5,312</td><td class="num">34 h 16 min</td></tr>
+        </tbody>
+      </table></div>
+      <p>The route table covers fishing and cooking. Add <strong>6 h 13 min</strong> for the Cookstations at levels 5, 10, 25 and 35. Use the <strong>Reach Level</strong> stop condition at those four checkpoints and at the end of each band.</p>
+      <p class="small"><a href="https://melvor2wiki.github.io/skill-cooking/">Melvor 2 Wiki Cooking</a> · <a href="https://melvor2wiki.github.io/skill-fishing/">Melvor 2 Wiki Fishing</a> · <a href="https://melvor2.com/xp-table/">Melvor2 XP Table</a></p>
+    </section>
+
+    <section id="materials">
+      <h2>Materials to prepare</h2>
+      <p>These are rounded-up expected ingredients for each band, including burns and the active stations' preservation. The two counts at a mixed spot are planning quantities. Use the catch you have, then keep fishing and cooking if you fall short of the next level.</p>
+      <div class="table-wrap" role="region" aria-label="Expected materials and successful cooking batches by stage" tabindex="0"><table>
+        <thead><tr><th scope="col">Range</th><th scope="col">Expected raw ingredients</th><th scope="col">Successful batches</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1 → 6</th><td>139 Raw Shrimp</td><td>103 Shrimp</td></tr>
+          <tr><th scope="row">6 → 18</th><td>206 Raw Sardine + 205 Raw Shrimp</td><td>198 Sardine + 206 Shrimp</td></tr>
+          <tr><th scope="row">18 → 23</th><td>264 Raw Perch</td><td>198 Perch</td></tr>
+          <tr><th scope="row">23 → 27</th><td>128 Raw Herring + 161 Raw Trout</td><td>111 Herring + 111 Trout</td></tr>
+          <tr><th scope="row">27 → 32</th><td>847 Raw Mackerel</td><td>611 Mackerel</td></tr>
+          <tr><th scope="row">32 → 39</th><td>514 Raw Perch + 515 Raw Pike</td><td>508 Perch + 360 Pike</td></tr>
+          <tr><th scope="row">39 → 49</th><td>1,129 Raw Trout + 1,696 Raw Salmon</td><td>1,039 Trout + 1,250 Salmon</td></tr>
+          <tr><th scope="row">49 → 60</th><td>12,146 Raw Glowfin</td><td>8,274 Glowfin</td></tr>
+        </tbody>
+      </table></div>
+      <p>Gather <strong>25 Copper Ore + 150 Iron Ore + 400 Coal + 150 Mithril Ore</strong> to smelt the station bars. Sell cooked fish from the successful batches above. Catch the raw funding fish in the next table separately.</p>
+    </section>
+
+    <section id="cookstations">
+      <h2>Buy Cookstations through Mithril</h2>
+      <p>Buy each station when it unlocks. The bonuses accumulate. Copper and Iron give +20 Proficiency together, Iron also gives +5 percentage points of preservation, and Steel and Mithril bring the total to +45 Proficiency. Mithril's doubling gives extra cooked food and the same XP per successful batch.</p>
+      <div class="table-wrap table-wrap--wide" role="region" aria-label="Cookstation costs, funding and acquisition timing" tabindex="0"><table>
+        <thead><tr><th scope="col">Level</th><th scope="col">Buy and pay</th><th scope="col">Sell at the checkpoint</th><th scope="col" class="num">Setup time</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">5</th><td><strong>Copper Cookstation</strong><br>25 Copper Bar + 2,000 GP</td><td>78 Shrimp + 17 Raw Sea Bream</td><td class="num">7 min</td></tr>
+          <tr><th scope="row">10</th><td><strong>Iron Cookstation</strong><br>50 Iron Bar + 15,000 GP</td><td>42 Sardine + 69 Shrimp + 161 Raw Sea Bream</td><td class="num">48 min</td></tr>
+          <tr><th scope="row">25</th><td><strong>Steel Cookstation</strong><br>100 Steel Bar + 50,000 GP</td><td>50 Trout + 198 Perch + 50 Herring + 156 Sardine + 162 Shrimp + 370 Raw Sea Bream</td><td class="num">1 h 54 min</td></tr>
+          <tr><th scope="row">35</th><td><strong>Mithril Cookstation</strong><br>150 Mithril Bar + 100,000 GP</td><td>125 Pike + 61 Trout + 175 Perch + 611 Mackerel + 61 Herring + 627 Raw Sea Bream</td><td class="num">3 h 24 min</td></tr>
+        </tbody>
+      </table></div>
+      <p>Sell the listed cooked fish or equivalent banked value. Buy each station as soon as the shop cost is covered, even if your actual sale quantities differ. Extra Sea Edge catches sell for 84 GP each, for about 19,440 GP/h from the ordinary catch at base. If Fishing is 49–54, you can sell Raw Glowfin from Shimmering Depths for 28 GP each instead, yielding a total of <strong>68 h 02 min</strong> for the same cooking plan.</p>
+      <div class="table-wrap" role="region" aria-label="Route time with different station purchases" tabindex="0"><table>
+        <thead><tr><th scope="col">Last station bought</th><th scope="col" class="num">Sell food as needed</th><th scope="col" class="num">Keep all cooked food</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">None</th><td class="num">84 h 45 min</td><td class="num">84 h 45 min</td></tr>
+          <tr><th scope="row">Copper Cookstation</th><td class="num">78 h 08 min</td><td class="num">78 h 10 min</td></tr>
+          <tr><th scope="row">Iron Cookstation</th><td class="num">70 h 35 min</td><td class="num">70 h 41 min</td></tr>
+          <tr><th scope="row">Steel Cookstation</th><td class="num">68 h 01 min</td><td class="num">69 h 06 min</td></tr>
+          <tr><th scope="row">Mithril Cookstation</th><td class="num">66 h 16 min</td><td class="num">69 h 47 min</td></tr>
+          <tr><th scope="row">Adamant Cookstation</th><td class="num">68 h 24 min</td><td class="num">79 h 08 min</td></tr>
+          <tr><th scope="row">Rune Cookstation</th><td class="num">80 h 39 min</td><td class="num">106 h 51 min</td></tr>
+        </tbody>
+      </table></div>
+      <p>Use Steel as the stopping point for the station upgrades if you intend to keep all the cooked food and fund every purchase at Sea Edge. The Adamant and Rune scenarios assume Mining and Smithing 45 and 55, respectively, to source their bars. With GP and bars already available, subtract the avoided sourcing time and reconsider the higher tiers.</p>
+      <p class="small"><a href="https://melvor2wiki.github.io/skill-cooking/">Melvor 2 Wiki Cooking</a> · <a href="https://melvor2wiki.github.io/skill-fishing/">Melvor 2 Wiki Fishing</a> · <a href="https://melvor2wiki.github.io/skill-mining/">Melvor 2 Wiki Mining</a> · <a href="https://melvor2wiki.github.io/skill-smithing/">Melvor 2 Wiki Smithing</a></p>
+    </section>
+
+    <section id="alternatives">
+      <h2>When other ingredients are faster</h2>
+      <p>The table gives the maximum extra sourcing and blocking wait per final cooking attempt that lets a dish beat the reference fish route at its listed level. A negative budget means the known supply chain already takes longer. Rates include Cooking XP from making the recipe base, 5 GP per Bucket of Water where used, and full fishing time for the main fish where applicable. It gives a conservative comparison for sushi and sandwiches if you also use their co-catches.</p>
+      <div class="table-wrap" role="region" aria-label="Ingredient supply budgets compared with fishing" tabindex="0"><table>
+        <thead><tr><th scope="col">Recipe and Cooking level</th><th scope="col">Ingredients still to source</th><th scope="col" class="num">Budget per attempt</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Chicken Sandwich · 20</th><td>Flour, Milk, Raw Chicken, Lettuce, Onion</td><td class="num">36.3 s</td></tr>
+          <tr><th scope="row">Strawberry Cake · 23</th><td>Flour, Egg, Milk, Sugar, Strawberry</td><td class="num">65.5 s</td></tr>
+          <tr><th scope="row">Trout Sushi · 23</th><td>Grain, Seaweed</td><td class="num">13.2 s</td></tr>
+          <tr><th scope="row">Banana Pancake · 36</th><td>Flour, Egg, Milk, Sugar, Honey, Banana</td><td class="num">68.6 s</td></tr>
+          <tr><th scope="row">Salmon Soup · 39</th><td>Onion, Garlic</td><td class="num">8.8 s</td></tr>
+          <tr><th scope="row">Salmon Sushi · 39</th><td>Grain, Seaweed</td><td class="num">8.2 s</td></tr>
+          <tr><th scope="row">Lobster Sandwich · 49</th><td>Flour, Milk, Lettuce, Onion</td><td class="num">22.9 s</td></tr>
+          <tr><th scope="row">Apple Pie · 50</th><td>Flour, Egg, Milk, Sugar, Apple</td><td class="num">59.2 s</td></tr>
+          <tr><th scope="row">Apple Pancake · 51</th><td>Flour, Egg, Milk, Sugar, Honey, Apple</td><td class="num">61.0 s</td></tr>
+          <tr><th scope="row">Sea Bream Soup · 58</th><td>Onion, Garlic</td><td class="num">18.6 s</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Apples and bananas.</strong> Use Apple Pie from 50 or Apple Pancake from 51 if you have a steady supply. Each attempt uses Sweet Dough and two apples. Pancakes also use honey. A new apple tree requires Farming 50 and an Orchard plot, takes two days for its first base harvest of 200 apples, and can regrow every eight hours. Fruit from a running orchard can overlap Fishing and Cooking. The 48-hour startup matters when the fruit is needed before it ripens.</p>
+      <p><strong>Milk, eggs, flour and sugar.</strong> Cows and chickens make milk and eggs alongside other products. Account for feed, enclosure upkeep, and any wait after other work runs out. Flour and sugar mill in batches of 50 using 10 Wheat or Sugarcane. The Grain Mill costs 750 each of Oak Logs, Stone and Molten Glass. Recipe-base purchases require Skilled Chef and the same inputs, and forgo Cooking XP from the base. The Cooking Stall at Thieving 12 drops several bases and ingredients in the same session, but even at 100% success the base six-second action yields one Sweet Dough per 20 attempts on average. Consider what is already banked before farming or stealing recipe materials from scratch.</p>
+      <p><strong>Combat and Hunting.</strong> At Cooking 10, Magic Cow Beef requires a kill cycle under roughly 7 s to beat the reference. At 15 the Giant Chicken threshold for plain Chicken is about 12 s. Both thresholds include respawn and replenishing supplies. Wild Cow and Wild Chicken also supply raw meat, with surveying, tracking and capture time. Keep raw meat or hunt coproducts for recipes if you already gather them for another skill. Quest rations at Cooking 40 depend on the active Sand in the Wind quest step and its supplies.</p>
+      <p><strong>Seaweed.</strong> Open the Seaweed Clumps from Sea Edge while funding your stations. Each gives 100 Seaweed. Use that supply for Sushi Base if you already mill grain. An extra dedicated Sea Edge session also produces Raw Sea Bream, so count its time once when evaluating both products.</p>
+      <p class="small"><a href="https://melvor2wiki.github.io/skill-farming/">Melvor 2 Wiki Farming</a> · <a href="https://melvor2wiki.github.io/skill-ranching/">Melvor 2 Wiki Ranching</a> · <a href="https://melvor2wiki.github.io/skill-thieving/">Melvor 2 Wiki Thieving</a> · <a href="https://melvor2wiki.github.io/enemy-magic-cow/">Magic Cow</a> · <a href="https://melvor2wiki.github.io/enemy-giant-chicken/">Giant Chicken</a> · <a href="https://melvor2wiki.github.io/item-seaweed-clump/">Seaweed Clump</a></p>
+    </section>
+
+    <section id="adjustments">
+      <h2>Bonuses and banked ingredients</h2>
+      <ul>
+        <li><strong>Chef's Hat.</strong> Equip it in the Cooking toolbelt for +10 Proficiency and +1 percentage point of preservation. The Chef at Seashade Port requires Thieving 30. At base Thieving 30, the expected hunt for the hat is 1 h 01 min including stuns. The modeled Mithril route with the hat takes <strong>63 h 20 min</strong>, including acquisition. Go back to Mackerel for 36–39 and keep the other recipe bands. The estimate assumes you can sustain Thieving and excludes its GP rewards.</li>
+        <li><strong>Rabbit Oven Mitts.</strong> At Beastcrafting 11, one Rabbit Fur makes 25 mitts in six seconds. Budget one mitt for every eligible attempt, including burns. With Mitts and Mithril, the model uses 669 fur and takes <strong>65 h 34 min</strong> at 40 seconds per fur including retries and traps. With the hat and mitts, the best modeled station is Steel. That route takes <strong>63 h 28 min</strong> using 679 fur at the same rate. Gathering fur faster than about 39 seconds per unit makes the combined setup faster than the hat setup. Bushland Rabbit opens at Hunting 15. Trapless requires Hunting 55 and Strength 45.</li>
+        <li><strong>Mastery and other bonuses.</strong> Apprentice Chef adds 10% Cooking XP and Journeyman Chef adds 30 Proficiency. Apply them once the relevant ranks are earned. Fishing catch chance, cast time and doubling change raw fish per hour. Basic Bait adds 3 percentage points of fish chance and has no catch-rate benefit at Shimmering Depths, where every cast already catches a fish.</li>
+        <li><strong>Use your bank first if it saves time.</strong> With fish already banked, compare XP per successful batch × success chance ÷ three seconds. For example, at 55 with the reference stations, banked Sea Bream gives about 31,361 cooking XP/h and is faster to cook than banked Glowfin. With neither fish banked, Glowfin still leads because it is faster to catch. If you lack Fishing 49, Rapid Runs is available at Fishing 39. A no-station route limited to Fishing 39 takes about 94 h 02 min in the model.</li>
+      </ul>
+      <p class="small"><a href="https://melvor2wiki.github.io/item-chef-s-hat/">Chef&#x27;s Hat</a> · <a href="https://melvor2wiki.github.io/item-rabbit-oven-mitts/">Rabbit Oven Mitts</a> · <a href="https://melvor2wiki.github.io/skill-hunting/">Melvor 2 Wiki Hunting</a> · <a href="https://news.melvoridle.com/game-update-v0-11-7-alpha/">Official v0.11.7-alpha patch notes</a> · <a href="https://melvor2wiki.github.io/skill-fishing/">Melvor 2 Wiki Fishing</a></p>
+    </section>
+
+    <section id="method">
+      <h2>How the estimates work</h2>
+      <p>Expected XP per attempt is base XP × success chance. At Cooking level <var>L</var>, success is the smaller of 100% and (69 + <var>L</var> + added Proficiency) ÷ (69 + recipe difficulty). A failed attempt still takes time and normally uses the ingredients. The reference calculates at every level with whole successful batches and carries XP and expected spare fish forward. It charges the same cast only once when two fish come from the same spot.</p>
+      <p><strong>Worked example at 49.</strong> Glowfin has difficulty 192, worth 22 XP on success. With +45 Proficiency its success chance starts at 163 ÷ 261 = 62.45%. On average an attempt costs 3 seconds to cook and 0.95 × 7 seconds to replace the Raw Glowfin after Iron's preservation, for about 5,126 XP/h at 49. Through the full 49–60 band, rising proficiency brings the average to 5,312 XP/h. Stop at 273,740 total Cooking XP.</p>
+      <p><strong>Worked example at 58.</strong> Sea Bream Soup succeeds about 52.0% of the time. One soup attempt averages 60.0 XP including Soup Base XP, with fishing, water and cooking time of 21.3 seconds. To beat Glowfin, Onion and Garlic together must cost under 18.6 seconds per soup attempt on average, including seed and setup time and any remaining wait after overlap. A stock of Soup Base avoids its crafting time and XP.</p>
+      <p>Effective XP/h is Cooking XP gained × 3,600 ÷ total chain seconds. Fishing, Mining, Smithing and other auxiliary XP are excluded from the numerator. These are planning estimates from the installed base data. Actual catches, burns and preservation vary.</p>
+      <p class="small"><a href="https://melvoridle.wiki/melvor-idle-2/mechanics/cooking">Cooking mechanics reference</a> · <a href="https://melvoridle.wiki/melvor-idle-2/mechanics/fishing">Fishing mechanics reference</a> · <a href="https://melvor2.com/xp-table/">Melvor2 XP Table</a></p>
+    </section>
+
+    <section id="sources">
+      <h2>Sources and version</h2>
+      <p>Checked December 7, 2026 against Windows Steam Early Access v0.11.8-alpha, public build 27079290. Recipes, drops, shop effects and requirements come from the installed <code>Data/Packages/MelvorBase.json</code>. Cooking, Fishing, shop bonus stacking and the XP curve were checked against the game implementation. The JSON gives the package hash and per-level calculations.</p>
+      <ul>
+        <li>The official notes document the current build's Cooking recipe sort and recipe-completion stop-condition fixes. <a href="https://steamdb.info/app/3218350/depots/#branches">SteamDB public branch</a> · <a href="https://news.melvoridle.com/game-update-v0-11-8-alpha/">Official v0.11.8-alpha patch notes</a></li>
+        <li>Published recipe, catch and XP references used to cross-check the installed data. The community training route uses different supply and recipe choices. <a href="https://melvor2wiki.github.io/">Melvor 2 Wiki build information</a> · <a href="https://melvor2wiki.github.io/skill-cooking/">Melvor 2 Wiki Cooking</a> · <a href="https://melvor2wiki.github.io/skill-fishing/">Melvor 2 Wiki Fishing</a> · <a href="https://melvor2wiki.github.io/training-cooking/">Melvor 2 Wiki Cooking training</a> · <a href="https://melvor2.com/xp-table/">Melvor2 XP Table</a></li>
+        <li>The demo mechanics references explain the underlying rolls. The formulas used above were checked in the Early Access implementation. <a href="https://melvoridle.wiki/melvor-idle-2/mechanics/cooking">Cooking mechanics reference</a> · <a href="https://melvoridle.wiki/melvor-idle-2/mechanics/fishing">Fishing mechanics reference</a></li>
+      </ul>
+    </section>
+  </article>
+</main>
+</body>
+</html>
