@@ -1,6 +1,6 @@
 # Character state
 
-Read the latest local **Melvor Idle 2 Steam/Windows** autosave without opening windows or controlling the UI. The reader accepts save versions v31, v32, v33, and v34 (tested with save v32 on Steam build 26886380 and verified against live v33 and v34 saves); other save versions are rejected.
+Read the latest local **Melvor Idle 2 Steam/Windows** autosave without opening windows or controlling the UI. The reader accepts save versions v31, v32, v33, and v34 (tested with save v32 on Steam build 26886380 and verified against live v33 and v34 saves); versions below v31 are rejected. Newer saves are read tentatively with a warning. Extraction stops on component decoding errors, missing bank inventory or skills, or a skill total that differs from the header. Passing these checks cannot rule out silent layout changes.
 
 ## Setup
 
@@ -90,7 +90,7 @@ Limitations: Ranching animals/enclosures, internal Astrology events, Thieving di
 .\.venv\Scripts\python.exe -m unittest discover -s tools\character_state -p 'test_*.py' -v
 ```
 
-Synthetic tests cover v32–v34 bank tab icons, v31 compatibility, version guard checks (accepting v31–v34 and rejecting unsupported versions), XP boundaries, invalid regions, two-handed equipment, contextual/uncertain/global separation, set piece thresholds, Bonfire activation/duration, and query failures without an implicit cache fallback. Real-save extraction was checked against the header's total level; it was not visually verified inside the game.
+Synthetic tests cover v32–v34 bank tab icons, v31 compatibility, version guard checks (accepting compatible newer layouts with a warning and rejecting older or incompatible saves), XP boundaries, invalid regions, two-handed equipment, contextual/uncertain/global separation, set piece thresholds, Bonfire activation/duration, and query failures without an implicit cache fallback. Real-save extraction was checked against the header's total level; it was not visually verified inside the game.
 
 The reader is adapted from the MIT project [melvor2sim](https://github.com/jtwilli/melvor2sim). See [provenance and modifications](vendor/melvor2sim/PROVENANCE.md).
 

@@ -6,7 +6,7 @@ License: MIT, preserved in `LICENSE`.
 
 `paths.py` and `unpack_melvor.py` are unchanged upstream copies. `bonus_sources.py` contains `name_of` and `collect_bonuses` from `build_tables.py`, together with their helpers. Local adaptations to `read_save.py`:
 
-- Accept only saves v31/v32/v33/v34.
+- Reject saves older than v31. Attempt versions beyond v34 with additional consistency checks and an unverified format warning.
 - Read each bank tab's optional icon in v32+.
 - Propagate the version to region readers and validate region boundaries.
 - Ignore equipment slots occupied by another slot (two-handed weapons) and items without quantity, preventing duplicate bonuses.

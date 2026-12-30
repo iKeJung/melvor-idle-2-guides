@@ -65,7 +65,7 @@ class ExtractionTests(unittest.TestCase):
         self.assertEqual(tabs[0]["icon"], "MelvorBase:OakLog")
         self.assertEqual(reader.left, 0)
 
-    def _compressed_save(self, version):
+    def _compressed_save(self, version, total=1, xp_payload=struct.pack("<d", 0.0)):
         def tab(label, icon):
             tail = (struct.pack("?", bool(icon)) + (string(icon) if icon else b"")) if version >= 32 else b""
             return struct.pack("<iii??i", 20, 1, 100, True, False, 0) + string(label) + struct.pack("<i", 0) + tail
@@ -73,15 +73,17 @@ class ExtractionTests(unittest.TestCase):
         header = (
             struct.pack("<i", version) + (b"\x01" * 16) + string("Foxyez") + string("Test")
             + struct.pack("<q", 0) + string("Mining") + string("icon1")
-            + string("Silver Ore") + string("icon2") + struct.pack("<iqq?", 766, 0, 0, False)
+            + string("Silver Ore") + string("icon2") + struct.pack("<iqq?", total, 0, 0, False)
         )
         bank_payload = struct.pack("<ii", 0, 2) + tab("Materials", "MelvorBase:OakLog") + tab("Other", None)
         comp_block = string("Inventory") + struct.pack("<i", len(bank_payload)) + bank_payload
         ent_body = struct.pack("<i", 1) + comp_block
-        entities = struct.pack("<i", 1) + string("MelvorBase:Bank") + struct.pack("<i", len(ent_body)) + ent_body
+        skill = struct.pack("<i", 1) + string("Experience") + struct.pack("<i", len(xp_payload)) + xp_payload
+        entities = struct.pack("<i", 2) + string("MelvorBase:Bank") + struct.pack("<i", len(ent_body)) + ent_body
+        entities += string("MelvorBase:Mining") + struct.pack("<i", len(skill)) + skill
         return d.brotli.compress(header + entities)
 
-    def test_parse_save_decodes_v31_to_v34_bank_tabs_and_rejects_v35(self):
+    def test_parse_save_decodes_v31_to_v34_bank_tabs(self):
         with tempfile.TemporaryDirectory() as tmp:
             for version in (31, 32, 33, 34):
                 save_path = Path(tmp) / f"v{version}.sav"
@@ -94,10 +96,28 @@ class ExtractionTests(unittest.TestCase):
                 self.assertIsNone(state["bank_tabs"][1]["icon"])
                 self.assertEqual(state["warnings"], [])
 
-            bad_path = Path(tmp) / "v35.sav"
-            bad_path.write_bytes(self._compressed_save(35))
-            with self.assertRaisesRegex(ValueError, "unsupported save version 35; expected 31, 32, 33, or 34"):
-                d.parse_save(bad_path)
+    def test_future_save_preserves_version_and_warns(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "future.sav"
+            version = d.LATEST_VERIFIED_VERSION + 2
+            path.write_bytes(self._compressed_save(version))
+            state = d.parse_save(path)
+            self.assertEqual(state["header"]["version"], version)
+            self.assertEqual(state["bank_tabs"][0]["icon"], "MelvorBase:OakLog")
+            self.assertIn(f"Unverified save version {version}", state["warnings"][0])
+
+    def test_reject_old_or_incompatible_saves(self):
+        future = d.LATEST_VERIFIED_VERSION + 1
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "invalid.sav"
+            for blob, message in (
+                (self._compressed_save(30), "unsupported save version 30"),
+                (self._compressed_save(future, total=2), "skill total differs"),
+                (self._compressed_save(future, xp_payload=b""), "could not decode Mining/Experience"),
+            ):
+                with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                    path.write_bytes(blob)
+                    d.parse_save(path)
 
     def test_invalid_regions_fail(self):
         for count in (-1, 100):

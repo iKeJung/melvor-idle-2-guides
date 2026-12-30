@@ -26,8 +26,8 @@ ROOT = Path(__file__).parent
 TABLES = ROOT / "data" / "tables"
 OUT = ROOT / "data" / "save"
 NS = "MelvorBase:"
-SUPPORTED_VERSION = 34
-SUPPORTED_VERSIONS = (31, 32, 33, 34)
+MIN_SAVE_VERSION = 31
+LATEST_VERIFIED_VERSION = 34
 
 
 def short(i):
@@ -37,7 +37,7 @@ def short(i):
 class Reader:
     """Little-endian reader for the save's binary layout."""
 
-    def __init__(self, buf, pos=0, end=None, version=SUPPORTED_VERSION):
+    def __init__(self, buf, pos=0, end=None, version=LATEST_VERIFIED_VERSION):
         self.buf, self.pos, self.end = buf, pos, len(buf) if end is None else end
         self.version = version
         if not 0 <= self.pos <= self.end <= len(buf):
@@ -518,9 +518,8 @@ def parse_save(path):
     r = Reader(buf)
     header = read_header(r)
     r.version = header["version"]
-    if r.version not in SUPPORTED_VERSIONS:
-        expected = ", ".join(str(v) for v in SUPPORTED_VERSIONS[:-1]) + f", or {SUPPORTED_VERSIONS[-1]}"
-        raise ValueError(f"unsupported save version {r.version}; expected {expected}")
+    if r.version < MIN_SAVE_VERSION:
+        raise ValueError(f"unsupported save version {r.version}; minimum is {MIN_SAVE_VERSION}")
     entities = read_entities(r)
     warnings = []
 
@@ -584,6 +583,17 @@ def parse_save(path):
                                    for t, xp in tech.items()}
     state["agility_food"] = (try_decode(d_food, get("Agility", "Food"), "Agility/Food", warnings) or {}).get("food")
     state["components_present"] = {e: {c: rd.end - rd.pos for c, rd in comps.items()} for e, comps in entities.items()}
+    if r.version > LATEST_VERIFIED_VERSION:
+        label = f"Unverified save version {r.version}"
+        if warnings:
+            raise ValueError(f"{label}: {' | '.join(warnings)}")
+        if get("Bank", "Inventory") is None:
+            raise ValueError(f"{label}: missing Bank/Inventory")
+        total = sum(skill["level"] for skill in state["skills"].values())
+        if not state["skills"] or total != header["total_level"]:
+            raise ValueError(f"{label}: missing skills or skill total differs from the save header")
+        warnings.append(f"{label} (last verified: {LATEST_VERIFIED_VERSION}). "
+                        "The layout may have changed. Verify results in game.")
     state["warnings"] = warnings
     return state
 
