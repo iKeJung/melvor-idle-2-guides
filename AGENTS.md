@@ -32,9 +32,10 @@ Run `.\extract-character.ps1` to refresh all files.
 See [AGENT-FORMAT.md](tools/character_state/AGENT-FORMAT.md) for the format, examples, and limitations, and the [tool README](tools/character_state/README.md) for setup and interpretation.
 Personal saves and snapshots must remain ignored by Git, including outputs created before the English migration.
 
-## Project skill
+## Project skills
 
 - **route** — Research a skill and level range, calculate the material chain, and deliver a reference artifact. Entry point: [.agents/skills/route/SKILL.md](.agents/skills/route/SKILL.md).
+- **gear-compare** — Compare Melvor Idle 2 equipment, upgrades, and armor sets using installed game data and the player's live local save. Entry point: [.agents/skills/gear-compare/SKILL.md](.agents/skills/gear-compare/SKILL.md).
 
 ## Research sources for Melvor Idle 2
 
