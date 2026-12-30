@@ -55,6 +55,16 @@ class ExtractionTests(unittest.TestCase):
         self.assertEqual(tabs[0]["icon"], "MelvorBase:OakLog")
         self.assertEqual(reader.left, 0)
 
+    def test_bank_v34_tab_icon_does_not_desync_next_tab(self):
+        def tab(label, icon):
+            return struct.pack("<iii??i", 20, 1, 100, True, False, 0) + string(label) + struct.pack("<i?", 0, bool(icon)) + (string(icon) if icon else b"")
+        blob = struct.pack("<ii", 0, 2) + tab("Materials", "MelvorBase:OakLog") + tab("Other", None)
+        reader = d.Reader(blob, version=34)
+        tabs = d.d_bank(reader)
+        self.assertEqual([t["label"] for t in tabs], ["Materials", "Other"])
+        self.assertEqual(tabs[0]["icon"], "MelvorBase:OakLog")
+        self.assertEqual(reader.left, 0)
+
     def _compressed_save(self, version):
         def tab(label, icon):
             tail = (struct.pack("?", bool(icon)) + (string(icon) if icon else b"")) if version >= 32 else b""
@@ -71,9 +81,9 @@ class ExtractionTests(unittest.TestCase):
         entities = struct.pack("<i", 1) + string("MelvorBase:Bank") + struct.pack("<i", len(ent_body)) + ent_body
         return d.brotli.compress(header + entities)
 
-    def test_parse_save_decodes_v31_to_v33_bank_tabs_and_rejects_v34(self):
+    def test_parse_save_decodes_v31_to_v34_bank_tabs_and_rejects_v35(self):
         with tempfile.TemporaryDirectory() as tmp:
-            for version in (31, 32, 33):
+            for version in (31, 32, 33, 34):
                 save_path = Path(tmp) / f"v{version}.sav"
                 save_path.write_bytes(self._compressed_save(version))
                 state = d.parse_save(save_path)
@@ -84,9 +94,9 @@ class ExtractionTests(unittest.TestCase):
                 self.assertIsNone(state["bank_tabs"][1]["icon"])
                 self.assertEqual(state["warnings"], [])
 
-            bad_path = Path(tmp) / "v34.sav"
-            bad_path.write_bytes(self._compressed_save(34))
-            with self.assertRaisesRegex(ValueError, "unsupported save version 34; expected 31, 32, or 33"):
+            bad_path = Path(tmp) / "v35.sav"
+            bad_path.write_bytes(self._compressed_save(35))
+            with self.assertRaisesRegex(ValueError, "unsupported save version 35; expected 31, 32, 33, or 34"):
                 d.parse_save(bad_path)
 
     def test_invalid_regions_fail(self):

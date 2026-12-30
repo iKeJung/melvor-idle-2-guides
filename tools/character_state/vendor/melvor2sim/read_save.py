@@ -26,8 +26,8 @@ ROOT = Path(__file__).parent
 TABLES = ROOT / "data" / "tables"
 OUT = ROOT / "data" / "save"
 NS = "MelvorBase:"
-SUPPORTED_VERSION = 33
-SUPPORTED_VERSIONS = (31, 32, 33)
+SUPPORTED_VERSION = 34
+SUPPORTED_VERSIONS = (31, 32, 33, 34)
 
 
 def short(i):
